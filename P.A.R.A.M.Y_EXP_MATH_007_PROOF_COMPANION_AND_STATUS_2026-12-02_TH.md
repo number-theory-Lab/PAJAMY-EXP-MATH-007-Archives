@@ -153,18 +153,20 @@ https://users.aalto.fi/~pat/patric_pub.html
 https://users.aalto.fi/~pat/old/square/
 
 Directory แสดงไฟล์สำหรับกรณี 25 จุด:
-- ไฟล์ 25 ขนาดประมาณ 6.3 KB
-- ไฟล์ 25.dat ขนาด 928 bytes
+- ไฟล์ `25` ขนาดประมาณ 6.3 KB
+- ไฟล์ `25.dat` ขนาด 928 bytes
 - วันที่แก้ไขใน directory คือ 2014-10-24
 
-ไฟล์ listing 25 เปิดอ่านได้ที่:
+ไฟล์ listing `25` เปิดอ่านได้ที่:
 https://users.aalto.fi/~pat/old/square/25
 
-ไฟล์ 25 แสดงรายการ combination rank และ binary string 136 รายการ (ข้อมูลบรรทัด L0–L135 ในหน้าที่เปิดได้) และบรรทัดสุดท้าย 75112674 ซึ่งตรงกับค่า \(T=75,112,674\) ใน Table 3
+ไฟล์ `25` แสดงรายการ combination rank และ binary string 136 รายการ (บรรทัด L0–L135 ในหน้าที่เปิดได้) โดย rank แรกคือ `397525108` และ rank สุดท้ายคือ `401151969`; จากนั้นมีบรรทัด footer `75112674` ซึ่งตรงกับค่า (T=75,112,674) ใน Table 3. รายการ Appendix ของบทความแยกหัวข้อ n=25 เป็น “Optimal combinations” และให้ rank ชุดเดียวกัน โดยส่วนต้นและท้ายตรงกับ author-hosted listing
 
-ไฟล์ 25.dat ปรากฏใน directory แต่การเปิดเนื้อหาผ่านเครื่องมือที่ใช้ในรอบตรวจนี้ยังไม่สำเร็จ จึงยังไม่อ้างว่าตรวจข้อมูลภายในไฟล์นั้นแล้ว
+**ต้องแยกจำนวนให้ชัด:** Table 3 ให้ (T'=136) เป็นจำนวน combinations หลัง initial elimination; บทความอธิบายว่าหลัง advanced elimination เหลือเฉพาะ optimal combinations และ Appendix แสดงรายการ optimal ranks สำหรับ n=25. เว็บไซต์ของผู้เขียนเปิดเผย listing 136 records ที่ตรงกับรายการนี้ จึงมีข้อมูลต้นทางที่ช่วยตรวจสอบรายการ optimal combinations ได้ ไม่ใช่เพียงข้อความสรุปใน Table 3
 
-**ความหมาย:** เราไม่ได้มีเพียงตัวเลข 136 combinations ใน Table 3 แต่พบรายการ rank/bitstring ที่ผู้เขียนเผยแพร่ให้ตรวจได้จริงแล้ว อย่างไรก็ดี P.A.R.A.M.Y ยังไม่ได้ rerun การคำนวณ 75,112,674 combinations หรืออ่าน 25.dat สำเร็จ
+ไฟล์ `25.dat` ปรากฏใน directory ขนาด 928 bytes แต่การเปิดเนื้อหาผ่านเครื่องมือที่ใช้ในรอบตรวจนี้ยังไม่สำเร็จ จึงยังไม่อ้างว่าตรวจข้อมูลภายในไฟล์นั้นแล้ว
+
+**ความหมาย:** เรามีรายการ rank/bitstring จากผู้เขียนและ Appendix ของบทความที่ตรวจเทียบได้ในระดับรายการต้นและท้ายและจำนวน 136 records แล้ว อย่างไรก็ดี P.A.R.A.M.Y ยังไม่ได้ parse/ตรวจทุก binary string ด้วย verifier ของตนเอง ยังไม่ได้ rerun การคำนวณ 75,112,674 combinations และยังไม่ได้อ่าน `25.dat`
 
 ### B5. หลักฐานทบทวนภายนอก
 
@@ -378,7 +380,7 @@ V0.20 เพิ่ม finite rational point sets T8–T16. verifier ใช้ Fr
 2. อ่าน NO99 ต้นฉบับในส่วน Introduction, Sections 2.1–2.5, Table 2–3, Conclusion และ Appendix
 3. ใช้ screenshot ของหน้าที่มี Theorem 3, Table 3, Figure 5 และ Appendix ประกอบการตรวจ
 4. ยืนยันว่า Table 3 ให้ \(T=75,112,674\), \(T'=136\) สำหรับ \(n=25\)
-5. เปิดรายการ search data จากหน้า publication ของผู้เขียนเอง และอ่านไฟล์ 25 ซึ่งให้ rank/bitstring 136 รายการ พร้อมค่า 75112674 ที่ตรงกับ T ใน Table 3
+5. เปิดรายการ search data จากหน้า publication ของผู้เขียนเอง และอ่านไฟล์ 25 ซึ่งให้ optimal-combination rank/bitstring 136 รายการ; rank แรก/สุดท้ายสอดคล้องกับ Appendix และ footer 75112674 ตรงกับ T ใน Table 3
 6. ยืนยันจาก Markót (2021) ว่ามีการจัดประเภท computer-assisted optimality proofs สำหรับ \(21\le n\le27\), ซึ่งครอบคลุม \(n=25\)
 7. ปรับสถานะใน theorem dependency audit, README และ Literature Audit ให้ P25-EQ เป็น published computer-assisted proof basis แทนการพึ่ง Wengerodt เพียงแหล่งเดียว
 
