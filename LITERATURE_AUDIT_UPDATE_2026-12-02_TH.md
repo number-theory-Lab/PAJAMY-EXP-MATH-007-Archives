@@ -2,6 +2,10 @@
 
 This note supplements, but does not overwrite, the historical V0.1–V0.23 packages. It records the current source audit for the imported 25-point square-packing result and Oler (1966).
 
+## Project Proof Companion
+
+The integrated Proof Companion and current project-status report is available here: [`P.A.R.A.M.Y_EXP_MATH_007_PROOF_COMPANION_AND_STATUS_2026-12-02_TH.md`](P.A.R.A.M.Y_EXP_MATH_007_PROOF_COMPANION_AND_STATUS_2026-12-02_TH.md). It explains the problem model, why P25-EQ is decisive, how the imported theorem is applied, the V0.17–V0.23 development history, current exact results, remaining bound-only ranges, and the reproducibility tasks.
+
 ## 1. Correction: what MR1453444 actually identifies
 
 **MR1453444 is the Mathematical Reviews record for:**
