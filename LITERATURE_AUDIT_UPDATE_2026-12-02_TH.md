@@ -37,7 +37,19 @@ Relevant statements in the paper:
 
 **P25-EQ conclusion:** taken together, the complete tile-combination search at a threshold strictly below (1/4), the local uniqueness result in each remaining error-square neighborhood, the global comparison of the remaining n=25 combinations, and the authors' statement that all remaining combinations lead to the 5×5 packing provide a published computer-assisted global uniqueness basis for the equality configuration. This is stronger than merely citing (d_{25}=1/4) or (d_{26}<1/4), and it gives an alternative proof route that does not rely solely on Wengerodt (1987).
 
-**Reproducibility/source-completeness limitation:** NO99 explicitly points to its proceedings paper [17] for the proof of correctness of the Theorem 3 procedure. The proceedings bibliographic record is verified as K. Nurmela & P. Östergård (1999), “Optimal packings of equal circles in a square,” pp. 671–680, New Issues Press (Aalto Research Portal record), but its full text has not yet been retrieved. The data directory (n=6\ldots27) referenced by NO99 is also currently inaccessible, and this project has not rerun the original 75-million-combination computation. The appropriate status is therefore *published computer-assisted proof basis, source-audited, not independently re-executed*.
+**Reproducibility/source-completeness limitation:** NO99 explicitly points to its proceedings paper [17] for the proof of correctness of the Theorem 3 procedure. The proceedings bibliographic record is verified as K. Nurmela & P. Östergård (1999), “Optimal packings of equal circles in a square,” pp. 671–680, New Issues Press (Aalto Research Portal record), but its full text has not yet been retrieved. The author's old search-data directory is now accessible: the `25` listing has 136 rank/binary-string entries (lines L0–L135) and ends with the total `75112674`, matching Table 3's (T=75,112,674). The paper's Appendix independently labels the n=25 list as “Optimal combinations” and gives the ranks corresponding to this listing. The companion file `25.dat` is visible in the directory (928 bytes), but its contents have not yet been accessed. This project has not parsed/validated all 136 records with its own script and has not rerun the original 75-million-combination computation. The appropriate status is therefore *published computer-assisted proof basis, source-audited with author-hosted combination listing inspected, not independently re-executed*.
+
+### Author-hosted n=25 search data (newly located)
+
+The publication list of Patric R. J. Östergård links to a search-data directory on the author's Aalto website:
+- Publication list: https://users.aalto.fi/~pat/patric_pub.html
+- Directory: https://users.aalto.fi/~pat/old/square/
+- n=25 listing: https://users.aalto.fi/~pat/old/square/25
+- supplementary data file (listed but not yet inspected): https://users.aalto.fi/~pat/old/square/25.dat
+
+The directory records `25` as 6.3 KB and `25.dat` as 928 bytes. The text listing `25` has 136 rank/binary-string entries, from first rank `397525108` to final rank `401151969`, followed by the footer `75112674`. The footer matches the Table 3 total (T=75,112,674). The journal Appendix has a dedicated n=25 “Optimal combinations” list whose first and last ranks match the author-hosted listing. This is direct author-hosted supporting data for the optimal-combination ranks reported in the paper; it is not a rerun of the search.
+
+**Important distinction:** Table 3's (T'=136) is the count remaining after initial elimination. The paper then states that after advanced elimination only optimal combinations remain, and labels the n=25 Appendix list “Optimal combinations.” The author-hosted `25` listing and the Appendix therefore provide an inspectable record of the n=25 optimal combination ranks. P.A.R.A.M.Y has not yet independently parsed every record, checked all bitstrings, or reconstructed the elimination computation.
 
 ### Consequence for V0.17–V0.20
 
@@ -101,7 +113,7 @@ A version-by-version mathematical audit of V0.17–V0.20 has now been added: [`V
 | MR1453444 bibliographic identity | Correctly identified as the review of Nurmela–Östergård (1997) |
 | Exact text of R. Blind's MR review | Not obtained; precise gap remains unknown |
 | Wengerodt 1987 proof route | Historical theoretical route; secondary literature reports gaps; not used as the sole basis because NO99 supplies a later computer-assisted route |
-| P25-UB and P25-EQ | Supported by the published computer-assisted global proof route in Nurmela–Östergård (1999); source audited, computation not re-executed |
+| P25-UB and P25-EQ | Supported by the published computer-assisted global proof route in Nurmela–Östergård (1999); author-hosted n=25 optimal-combination listing accessed; original computation not re-executed |
 | Oler (1966) | Bibliography verified; full text not obtained; theorem audit remains open |
 | GitHub README | Corrected and verified |
 | GitHub repository Description field | Updated and verified on 2026-12-02 |
