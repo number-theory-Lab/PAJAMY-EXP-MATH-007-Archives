@@ -34,7 +34,7 @@ These statuses distinguish a proved mathematical argument, an imported theorem d
 
 ## Latest literature-audit update
 
-See [`LITERATURE_AUDIT_UPDATE_2026-12-02_TH.md`](LITERATURE_AUDIT_UPDATE_2026-12-02_TH.md) for the corrected MR1453444 identification, the later Nurmela–Östergård (1999) computer-assisted proof route for the 25-point square problem, the unresolved full-text audit of Oler (1966), and the remaining repository-description change.
+See [`LITERATURE_AUDIT_UPDATE_2026-12-02_TH.md`](LITERATURE_AUDIT_UPDATE_2026-12-02_TH.md) for the corrected MR1453444 identification, the later Nurmela–Östergård (1999) computer-assisted proof route for the 25-point square problem, the unresolved full-text audit of Oler (1966), and confirmation that the repository-level Description was updated on 2026-12-02.
 
 ## Important separation of project lines
 
