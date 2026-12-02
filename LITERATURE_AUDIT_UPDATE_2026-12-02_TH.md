@@ -83,15 +83,11 @@ Until the source is obtained, keep Oler (1966) marked **bibliography confirmed /
 
 The repository root README was corrected on 2026-12-02 to identify this as the **P.A.R.A.M.Y EXP-MATH-007 mathematical research archive**, and to separate EXP-MATH-005, FLP, and PROUVÉ Spatial from the main research line.
 
-README commit: `c7aad90c54ce418471908f7d40b0b47615267071`.
-
-The GitHub repository-level Description field was not editable through the available GitHub connector action. It still needs to be changed manually in GitHub:
-- Open repository **Settings → General**.
-- Replace Description with:
+The GitHub repository-level **Description field has now also been updated and verified** through the public repository metadata on 2026-12-02. Its current text is:
 
 `P.A.R.A.M.Y EXP-MATH-007 mathematical research archive: proofs, exact certificates, computational validation, and version history (V0.1–V0.23).`
 
-Do not change or delete the versioned ZIP archives as part of this metadata correction.
+The repository metadata and README now agree. No versioned ZIP archives were changed as part of this metadata correction.
 
 ## 5. Audit status summary
 
@@ -103,6 +99,6 @@ Do not change or delete the versioned ZIP archives as part of this metadata corr
 | 25-point square packing result | Later computer-assisted proof route found in Nurmela–Östergård (1999); source examined, computation not re-executed |
 | Oler (1966) | Bibliography verified; full text not obtained; theorem audit remains open |
 | GitHub README | Corrected and verified |
-| GitHub repository Description field | Manual edit still required |
+| GitHub repository Description field | Updated and verified on 2026-12-02 |
 | V0.23 (N^*(2)=16) | Separate proof; no Oler/Wengerodt dependency |
 | V0.6 (q=16) optimum 24 | Exact finite-grid certificate; not a continuous-domain theorem |
