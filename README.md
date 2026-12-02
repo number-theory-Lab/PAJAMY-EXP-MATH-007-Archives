@@ -1,2 +1,61 @@
-# PAJAMY-EXP-MATH-007-Archives
-PROUVE Spatial V0.5.2 Development Validation
+# P.A.R.A.M.Y — EXP-MATH-007 Archive
+
+**Mathematical research archive:** continuous and finite point-packing in a square with a circular excluded region.
+
+This repository preserves the versioned mathematical development, proof notes, exact certificates, source audits, and computational records for **EXP-MATH-007**. It is not the PROUVÉ Spatial V0.5.2 software-validation repository.
+
+## Main research line
+
+The central model is a square region with a circular open hole removed. We seek the maximum cardinality of a set of points in the permitted region such that every pair of distinct points is at Euclidean distance at least 1.
+
+The archive contains the development from the early candidate/witness and area-bound packages through the continuous-bound, annular-complex, augmentation, and exact-(t=2) work.
+
+### Current mathematical status recorded in the archive
+
+- **Finite grid (q=16):** V0.6 contains an exact weighted-clique-cover certificate giving optimum 24 on that finite grid. This is not, by itself, a continuous-domain optimum proof.
+- **Base continuous case (t=1):** the archived V0.17–V0.20 route claims an exact value of 24 by importing the 25-point square-packing/equality result attributed to Wengerodt (1987). That dependency is under literature/proof audit because a later source reports gaps in the historical proofs for 25- and 36-circle packings. Treat this result as conditional until the specific criticism and applicability of the imported equality case are independently resolved.
+- **Continuous case (t=2):** V0.23 records a domain-specific proof of (N^*(2)=16), based on lobe-capacity, seam-proximity, clearance lemmas, seam-case enumeration, and a 16-point witness. The V0.23 proof states that it does not depend on Oler or Wengerodt.
+- **Oler (1966), “Packings with lacunae”:** bibliographic identity is confirmed, but the full text has not yet been obtained and audited. No theorem from that paper is asserted here.
+- **Novelty:** the archive does not claim this is the first result on packing with holes/lacunae. A broader literature comparison remains open.
+
+These statuses distinguish a proved mathematical argument, an imported theorem dependency, an exact finite certificate, and an uncompleted literature audit. Historical reports are retained as historical records and should not override later corrections.
+
+## Archive contents
+
+| Package / versions | Purpose |
+|---|---|
+| EXP-MATH-007 V0.1–V0.3 | Initial witness, feasibility certificates, and area-packing bound |
+| EXP-MATH-007 V0.4–V0.6 | Candidate search, symmetry/clique methods, and exact finite-grid certificate |
+| EXP-MATH-007 V0.7–V0.10 | Continuous bounds, hole study, literature/source audits |
+| EXP-MATH-007 V0.11–V0.15 | Annular complexes, uniform control, boundary decomposition, triangulation studies |
+| EXP-MATH-007 V0.16–V0.20 | Convex-hull containment, Wengerodt-based reductions, parameter and augmentation bounds |
+| EXP-MATH-007 V0.21–V0.23 | (t=2) lobe decomposition, seam interaction, corrected clearance lemmas, exact-(t=2) proof |
+| Supporting archives | Development history, REDLOG kit, CAD/test harness, and related historical project packages |
+
+## Important separation of project lines
+
+This repository is an archive with EXP-MATH-007 as its main research line. Some uploaded supporting packages are separate historical workstreams and must not be merged into the EXP-MATH-007 theorem statements:
+
+- **EXP-MATH-005 U-shape** is a separate geometry problem.
+- **FLP** is a separate agricultural/facility lattice-planning mathematical line.
+- **PROUVÉ Spatial** is a separate agricultural software-development line.
+
+Their packages are retained for provenance only.
+
+## Recommended reading order
+
+1. Read the relevant version's `README` and `RESULTS_REPORT`.
+2. Read the proof document before relying on any claim.
+3. Inspect `CLAIM_STATUS`, source registers, and limitations.
+4. Run the included verifier where its dependencies and execution instructions are provided.
+5. Distinguish exact arithmetic checks from the analytic proof they accompany. A passing script does not automatically validate an imported theorem or a global continuous claim.
+
+## Citation and reproducibility
+
+Each ZIP is preserved as a versioned package. Where included, checksums, manifests, CSV witnesses, scripts, and run logs should be kept together with the corresponding proof version. Do not silently replace historical claims; record corrections in a new version and identify the exact earlier statement being superseded.
+
+---
+
+**Suggested GitHub repository description**
+
+`P.A.R.A.M.Y EXP-MATH-007 mathematical research archive: proofs, exact certificates, computational validation, and version history (V0.1–V0.23).`
