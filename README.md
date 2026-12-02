@@ -36,6 +36,10 @@ These statuses distinguish a proved mathematical argument, an imported theorem d
 
 See [`LITERATURE_AUDIT_UPDATE_2026-12-02_TH.md`](LITERATURE_AUDIT_UPDATE_2026-12-02_TH.md) for the corrected MR1453444 identification, the later Nurmela–Östergård (1999) computer-assisted proof route for the 25-point square problem, the unresolved full-text audit of Oler (1966), and confirmation that the repository-level Description was updated on 2026-12-02.
 
+## Theorem dependency audit for V0.17–V0.20
+
+See [`V0_17_TO_V0_20_THEOREM_DEPENDENCY_AUDIT_2026-12-02_TH.md`](V0_17_TO_V0_20_THEOREM_DEPENDENCY_AUDIT_2026-12-02_TH.md) for a version-by-version audit of the 25-point square theorem, the distinction between the upper-bound result and equality rigidity, the imported computer-assisted Nurmela–Östergård (1999) results, the augmentation lemmas, and the exact scope of the V0.17–V0.20 verifiers.
+
 ## Important separation of project lines
 
 This repository is an archive with EXP-MATH-007 as its main research line. Some uploaded supporting packages are separate historical workstreams and must not be merged into the EXP-MATH-007 theorem statements:
