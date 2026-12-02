@@ -27,24 +27,25 @@ K. J. Nurmela and P. R. J. Östergård, “More Optimal Packings of Equal Circle
 Publisher PDF: https://link.springer.com/content/pdf/10.1007/PL00009472.pdf
 
 Relevant statements in the paper:
-- The introduction says the authors verify earlier computer-aided results and extend the optimality proofs to packings with up to 27 circles.
-- The method is explicitly computer-assisted: tiling, symmetry reduction, polygonal active-area reduction, elimination of impossible combinations, and interval Newton/bisection for existence of exact configurations.
-- The proof of uniqueness uses a shrinking/reduction argument (Theorem 3, Section 2.5); the authors explain the local uniqueness step and then compare all remaining globally viable combinations.
-- The exact table gives (d_{25}=1/4).
-- The computation table for (n=25) records a (6\times6) tiling, 75,112,674 initial combinations, and 136 combinations remaining after the first elimination stage.
-- The paper says its optimality proof procedure worked for every case discussed except (n=21). It depicts the (n=25) optimum as the regular (5\times5) square lattice and lists the corresponding optimal combinations.
+- Section 2.2 partitions the unit square into tiles whose diameter is smaller than the lower distance threshold, enumerates all possible occupied-tile combinations, and uses square symmetries to reduce equivalent cases. Boundary points are assigned to both adjacent tiles, so they are not omitted.
+- For n=25 the table uses (d_{low}=0.2499999<1/4), a (6\times6) tiling, 75,112,674 symmetry-reduced initial combinations, and 136 combinations after initial elimination.
+- Section 2.4 applies further subcase elimination. The paper says that after this advanced elimination only optimal combinations remain.
+- Section 2.5, “Proving Optimality and Uniqueness,” uses interval Newton/bisection to validate candidate configurations and Theorem 3 to establish that no equally good packing exists within each original error-square neighborhood. The authors explicitly state that this is only local and that the remaining combinations must be compared for the global result.
+- For n=25, the Appendix lists the remaining combination ranks and states that all remaining combinations lead to the optimal packing. It explains that multiple combinations occur because points of the optimal packing lie on tile boundaries and can be represented from more than one tile assignment. Figure 5 shows the n=25 optimal packing as a 5×5 square lattice.
+- The paper reports that its final optimality procedure worked in all cases in the study except n=21; n=25 was not an exception. Table 2 gives (d_{25}=1/4).
+- A 2021 review of the field explicitly classifies computer-assisted optimality proofs as existing for (21\le n\le27), which includes (n=25), and distinguishes these from the cases said to have theoretical proofs.
 
-This is an independent *published computer-assisted proof route* for the 25-point maximin problem, separate from relying solely on Wengerodt's 1987 hand proof. It gives a much stronger basis for the value and equality configuration used in the augmentation argument.
+**P25-EQ conclusion:** taken together, the complete tile-combination search at a threshold strictly below (1/4), the local uniqueness result in each remaining error-square neighborhood, the global comparison of the remaining n=25 combinations, and the authors' statement that all remaining combinations lead to the 5×5 packing provide a published computer-assisted global uniqueness basis for the equality configuration. This is stronger than merely citing (d_{25}=1/4) or (d_{26}<1/4), and it gives an alternative proof route that does not rely solely on Wengerodt (1987).
 
-**Reproducibility limitation:** the 1999 paper describes the algorithm, its numerical error margins, the interval-Newton step, and its run statistics, but the complete original run archive/software has not yet been retrieved and rerun in the present audit. The article reports that its underlying computations took substantial CPU time. Thus the project may cite this as a published computer-assisted proof, while labelling our own status as *source-audited, not independently re-executed*. Do not describe our current review as a fresh reproduction of all 75 million initial combinations.
+**Reproducibility/source-completeness limitation:** NO99 explicitly points to its proceedings paper [17] for the proof of correctness of the Theorem 3 procedure. The proceedings bibliographic record is verified as K. Nurmela & P. Östergård (1999), “Optimal packings of equal circles in a square,” pp. 671–680, New Issues Press (Aalto Research Portal record), but its full text has not yet been retrieved. The data directory (n=6\ldots27) referenced by NO99 is also currently inaccessible, and this project has not rerun the original 75-million-combination computation. The appropriate status is therefore *published computer-assisted proof basis, source-audited, not independently re-executed*.
 
 ### Consequence for V0.17–V0.20
 
-The V0.17–V0.20 argument should be revised so that its critical 25-point square-packing/equality dependency cites Nurmela–Östergård (1999) as the later computer-assisted proof route, rather than presenting Wengerodt (1987) as the sole unqualified foundation.
+The V0.17–V0.20 argument should cite Nurmela–Östergård (1999) for P25-UB and P25-EQ as the later published computer-assisted proof route. Wengerodt (1987) should remain as the historical theoretical proof source, with the secondary-reported gap explicitly noted; it should not be presented as the only foundation.
 
 For the normalized square ([0,4]^2), a 25-point set with minimum separation at least 1 rescales to 25 points in the unit square with minimum separation at least (1/4). The 1999 result gives the sharp maximin value (d_{25}=1/4), and its uniqueness proof identifies the square-lattice arrangement up to symmetries/labels. Scaling back gives the (5\times5) integer grid. Since that grid contains the central point ((2,2)), which is excluded by any positive-radius open hole, it cannot be a feasible 25-point arrangement in the EXP-MATH-007 domain. The 24-point grid witness remains feasible for (0<t\le1).
 
-**Recommended status wording:** the continuous base-case result (N^*(t)=24) for (0<t\le1) has a published computer-assisted literature basis via Nurmela–Östergård (1999). The historical Wengerodt-only proof in V0.17 remains under audit, but the main conclusion need not depend on that proof route, subject to documenting the precise hypotheses and uniqueness output of the 1999 procedure in the final proof companion.
+**Recommended status wording:** the continuous base-case result (N^*(t)=24) for (0<t\le1) is supported by the published computer-assisted P25-EQ route of Nurmela–Östergård (1999), together with the C24 witness and scaling argument. The original data and proceedings paper [17] remain outstanding for independent reproduction/source completeness, but this does not require keeping P25-EQ unresolved as a literature theorem.
 
 The V0.23 result (N^*(2)=16) is a separate domain-specific geometric proof and does not depend on either Wengerodt or Oler. The V0.6 (q=16) weighted-clique certificate remains a finite-grid result only.
 
@@ -99,8 +100,8 @@ A version-by-version mathematical audit of V0.17–V0.20 has now been added: [`V
 |---|---|
 | MR1453444 bibliographic identity | Correctly identified as the review of Nurmela–Östergård (1997) |
 | Exact text of R. Blind's MR review | Not obtained; precise gap remains unknown |
-| Wengerodt 1987 proof route | Challenged by secondary literature; don't rely on it as the sole proof source |
-| 25-point square packing result | Later computer-assisted proof route found in Nurmela–Östergård (1999); source examined, computation not re-executed |
+| Wengerodt 1987 proof route | Historical theoretical route; secondary literature reports gaps; not used as the sole basis because NO99 supplies a later computer-assisted route |
+| P25-UB and P25-EQ | Supported by the published computer-assisted global proof route in Nurmela–Östergård (1999); source audited, computation not re-executed |
 | Oler (1966) | Bibliography verified; full text not obtained; theorem audit remains open |
 | GitHub README | Corrected and verified |
 | GitHub repository Description field | Updated and verified on 2026-12-02 |
