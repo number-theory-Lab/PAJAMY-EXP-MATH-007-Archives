@@ -89,7 +89,11 @@ The GitHub repository-level **Description field has now also been updated and ve
 
 The repository metadata and README now agree. No versioned ZIP archives were changed as part of this metadata correction.
 
-## 5. Audit status summary
+## 5. Detailed theorem-dependency review
+
+A version-by-version mathematical audit of V0.17–V0.20 has now been added: [`V0_17_TO_V0_20_THEOREM_DEPENDENCY_AUDIT_2026-12-02_TH.md`](V0_17_TO_V0_20_THEOREM_DEPENDENCY_AUDIT_2026-12-02_TH.md). It separates the 25-point upper-bound theorem from the equality-rigidity premise and identifies which augmentation bounds rely on the latter.
+
+## 6. Audit status summary
 
 | Item | Current status |
 |---|---|
