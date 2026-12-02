@@ -32,6 +32,10 @@ These statuses distinguish a proved mathematical argument, an imported theorem d
 | EXP-MATH-007 V0.21–V0.23 | (t=2) lobe decomposition, seam interaction, corrected clearance lemmas, exact-(t=2) proof |
 | Supporting archives | Development history, REDLOG kit, CAD/test harness, and related historical project packages |
 
+## Latest literature-audit update
+
+See [`LITERATURE_AUDIT_UPDATE_2026-12-02_TH.md`](LITERATURE_AUDIT_UPDATE_2026-12-02_TH.md) for the corrected MR1453444 identification, the later Nurmela–Östergård (1999) computer-assisted proof route for the 25-point square problem, the unresolved full-text audit of Oler (1966), and the remaining repository-description change.
+
 ## Important separation of project lines
 
 This repository is an archive with EXP-MATH-007 as its main research line. Some uploaded supporting packages are separate historical workstreams and must not be merged into the EXP-MATH-007 theorem statements:
