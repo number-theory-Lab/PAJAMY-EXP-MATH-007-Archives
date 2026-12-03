@@ -67,3 +67,21 @@ After the gate is met, define a separate work package focused first on the n=25 
 ## Claim boundary
 
 A passing record verifier is not a reproduction of the search. A correct rank/unrank implementation does not establish that the candidate list is exhaustive. A local Theorem 3 certificate does not, by itself, establish a global optimum; the remaining combinations must also be compared as described by the journal article.
+
+
+## Source-version distinction clarified from the journal PDF (2026-12-03)
+
+The journal article itself gives an important version distinction:
+
+- Section 2.3 (p. 442) says the proceedings method [17] used one-direction rectangular quantization.
+- The 1999 journal article develops a later polygon active-area reduction algorithm, which it describes as more efficient and without that subdivision at the initial reduction stage.
+- However, §2.5 and Theorem 3 (pp. 447–448) explicitly use the elimination procedure from [17] for the final local optimality/uniqueness step and refer to [17] for its proof of correctness.
+
+Therefore, reading [17] is necessary for the correctness basis of the final-stage elimination theorem, but the reproduction plan must not simply copy the entire older proceedings algorithm as though it were identical to the full journal-version computation. We must create a version crosswalk:
+1. journal-version initial polygon reduction (Sections 2.3–2.4);
+2. proceedings-based one-direction rectangular elimination used in the final error-square stage (Section 2.5 / Theorem 3);
+3. local result for each original error-square neighbourhood versus global comparison across the surviving combinations.
+
+Theorem 3 has explicit numerical hypotheses: dlow + 2*d0 + e < dn, and the active areas must be reduced to fit in smaller squares of side q*r for some 0 < q < 1. The article explicitly states that this proves only local optimality within the original error squares; the best solutions from several remaining combinations must still be compared for global optimality.
+
+This clarification is now part of the pre-reproduction gate.
