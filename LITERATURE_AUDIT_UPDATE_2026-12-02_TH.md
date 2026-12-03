@@ -134,3 +134,12 @@ The separate `25.dat` file is listed as 928 bytes in the author's directory but 
 The proceedings item used as reference [17] in NO99 has now been bibliographically identified as Nurmela–Östergård, “Optimal packings of equal circles in a square,” *Combinatorics, Graph Theory, and Algorithms*, Vol. II, New Issues Press, 1999, pp. 671–680. NO99 §2.5 (p. 447) explicitly points to [17] for the proof of correctness of the final-stage method. The Aalto publication record and a Japanese library catalogue were located, but the actual proceedings text has not been obtained or read.
 
 The integrated status and retrieval attempts are recorded in [NO99_N25_RECORD_AND_SOURCE_AUDIT_2026-12-03_TH.md](NO99_N25_RECORD_AND_SOURCE_AUDIT_2026-12-03_TH.md). Full computational reproduction remains deferred.
+
+
+## บันทึกเพิ่มเติม: cross-check encoding ของ rank/string (2026-12-03)
+
+ใน NO99 §3 หน้า 450 ผู้เขียนกำหนดลำดับบิตจากช่องล่างซ้ายไปตามแถว และกำหนด rank แบบ inverse lexicographic พร้อมตัวอย่างชัดเจนว่าในตาราง 3 × 3 สตริง `111101111` มี rank 4. สูตร combinadic ที่ verifier ใช้ให้ผลตรงกับตัวอย่างนี้ จึงมี source-grounded unit test เพิ่มใน `test_no99_rank.py`.
+
+อย่างไรก็ตาม machine-extracted text ของ Appendix หน้า 456 แสดงคู่ n=25 เป็น rank `397525108` กับสตริงยาว 38 บิตและมีเลข 1 จำนวน 26 ตัว ขณะที่รายการต้นทาง `25` ให้ rank เดียวกันกับสตริง 36 บิตและมีเลข 1 จำนวน 25 ตัว. ยังไม่มีภาพสแกนที่ชัดพอเพื่อสรุปว่าเป็น OCR/text extraction artifact หรือ typo ในฉบับพิมพ์ จึงระบุเป็น unresolved discrepancy และห้ามถือว่าฝ่ายใดผิดก่อนตรวจภาพต้นฉบับหรือได้รับคำยืนยันจากผู้เขียน
+
+การตรวจ verifier 136 รายการยังเป็นเพียง consistency check ของ snapshot ที่ถอดจากหน้า author-hosted text ไม่ใช่ byte-for-byte copy จากไฟล์ต้นทาง และไม่ใช่ reproduction ของ search 75,112,674 combinations.
