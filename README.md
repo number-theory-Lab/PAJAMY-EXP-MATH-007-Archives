@@ -46,7 +46,7 @@ See [`P.A.R.A.M.Y_EXP_MATH_007_PROOF_COMPANION_AND_STATUS_2026-12-02_TH.md`](P.A
 
 ## NO99 n=25 data verifier and source follow-up
 
-The 136 rank/binary-string records in the author-hosted n=25 listing now have a standalone exact verifier. See [the verifier folder](verification/NO99_N25_RECORD_VERIFIER/README.md) and the [2026-12-03 source audit](NO99_N25_RECORD_AND_SOURCE_AUDIT_2026-12-03_TH.md). The verifier confirms record-level consistency only; it does not reproduce the 75,112,674-combination search. The separate 25.dat file and the full proceedings reference [17] remain acquisition tasks.
+The 136 rank/binary-string records in the author-hosted n=25 listing now have a standalone exact verifier. See [the verifier folder](verification/NO99_N25_RECORD_VERIFIER/README.md) and the [2026-12-03 source audit](NO99_N25_RECORD_AND_SOURCE_AUDIT_2026-12-03_TH.md). The verifier now passes all 136 frozen-snapshot records in both rank and unrank directions; it does not reproduce the 75,112,674-combination search. Byte-for-byte source verification, the separate 25.dat file, and the full proceedings reference [17] remain acquisition tasks.
 
 ## Current source-audit caution
 
