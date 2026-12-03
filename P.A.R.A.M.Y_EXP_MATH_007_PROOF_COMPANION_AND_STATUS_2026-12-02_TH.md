@@ -478,3 +478,22 @@ V0.20 เพิ่ม finite rational point sets T8–T16. verifier ใช้ Fr
 6. Nurmela, K. & Östergård, P. (1999). “Optimal packings of equal circles in a square.” In *Eighth Quadrennial International Conference on Graph Theory, Combinatorics, Algorithms and Applications*, New Issues Press, pp. 671–680. Aalto record: https://research.aalto.fi/en/publications/optimal-packings-of-equal-circles-in-a-square-3/
 7. Markót, M. C. (2021). “Improved interval methods for solving circle packing problems in the unit square.” *Journal of Global Optimization*, 81, 773–803. DOI: https://doi.org/10.1007/s10898-021-01086-z.
 8. Wengerodt, G. (1987). “Die dichteste Packung von 25 Kreisen in einem Quadrat.” *Annales Universitatis Scientiarum Budapestinensis de Rolando Eötvös Nominatae, Sectio Mathematica*, 30, 3–15. https://annalesm.elte.hu/annales30-1987/Annales_1987_T-XXX.pdf.
+
+
+---
+
+## บันทึกเพิ่มเติม 2026-12-03: verifier และการติดตามแหล่ง proof of correctness
+
+สร้าง verifier สำหรับรายการ n=25 ที่ผู้เขียนเผยแพร่ในไฟล์ข้อความ `25` แล้ว โดยตีความ rank เป็น colex combinadic rank
+\[
+\operatorname{rank}(b)=\sum_{j=1}^{25}\binom{i_j}{j},
+\]
+เมื่อ \(i_j\) เป็นตำแหน่งแบบเริ่มนับจาก 0 ของบิต 1 ในสตริงยาว 36 บิต
+
+ผลตรวจผ่านครบ 136/136 รายการ: ไม่มี rank ซ้ำ ไม่มี binary string ซ้ำ ทุกสตริงมี 36 บิตและน้ำหนัก 25 ทุก rank ตรงกับสูตร และรายการเรียงเพิ่มขึ้น ค่า footer 75,112,674 ตรงตามที่แสดงในหน้าต้นทาง การทดสอบเชิงลบด้วยการทำรายการซ้ำและการแก้ rank ให้ผิดจากบิตสตริงถูก verifier ปฏิเสธ
+
+**ข้อจำกัด:** นี่เป็นเพียงการตรวจความสอดคล้องของระเบียน ไม่ใช่การตรวจว่ารายการ exhaustive และไม่ใช่การทำซ้ำการค้นหา 75,112,674 combinations
+
+ไฟล์ `25.dat` มีอยู่ใน directory listing ขนาด 928 bytes แต่ยังเปิดอ่านเนื้อหาไม่ได้ ส่วน Proceedings [17] ยืนยันข้อมูลบรรณานุกรมได้แล้วว่าเป็นบทความ “Optimal packings of equal circles in a square” ใน *Combinatorics, Graph Theory, and Algorithms*, Vol. II, New Issues Press (1999), pp. 671–680. ต้นฉบับ proceedings ยังไม่ได้รับ จึงยังไม่ได้ตรวจ proof of correctness ที่ NO99 §2.5 (p. 447) อ้างถึง
+
+รายละเอียด verifier, provenance, ความพยายามเข้าถึงแหล่งข้อมูล และเกณฑ์ก่อนเริ่ม reproduction แยกไว้ใน [NO99_N25_RECORD_AND_SOURCE_AUDIT_2026-12-03_TH.md](NO99_N25_RECORD_AND_SOURCE_AUDIT_2026-12-03_TH.md)
