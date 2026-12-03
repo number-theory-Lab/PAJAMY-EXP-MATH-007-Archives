@@ -48,6 +48,10 @@ See [`P.A.R.A.M.Y_EXP_MATH_007_PROOF_COMPANION_AND_STATUS_2026-12-02_TH.md`](P.A
 
 The 136 rank/binary-string records in the author-hosted n=25 listing now have a standalone exact verifier. See [the verifier folder](verification/NO99_N25_RECORD_VERIFIER/README.md) and the [2026-12-03 source audit](NO99_N25_RECORD_AND_SOURCE_AUDIT_2026-12-03_TH.md). The verifier confirms record-level consistency only; it does not reproduce the 75,112,674-combination search. The separate 25.dat file and the full proceedings reference [17] remain acquisition tasks.
 
+## Current source-audit caution
+
+The n=25 list verifier now also has a source-grounded test for the inverse-lexicographic rank convention in NO99 §3. A mismatch between the machine-extracted n=25 example string in the journal Appendix and the author-hosted list is under visual/source verification; do not treat it as a confirmed paper error. See the [2026-12-03 audit](NO99_N25_RECORD_AND_SOURCE_AUDIT_2026-12-03_TH.md).
+
 ## Important separation of project lines
 
 This repository is an archive with EXP-MATH-007 as its main research line. Some uploaded supporting packages are separate historical workstreams and must not be merged into the EXP-MATH-007 theorem statements:
