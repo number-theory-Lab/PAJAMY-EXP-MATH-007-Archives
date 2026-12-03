@@ -5,7 +5,7 @@
 - 136 rows from the author-hosted `25` text listing have passed the original record-level audit.
 - The verifier now has forward rank and inverse unrank functions.
 - Source-grounded tests cover the paper's 3 × 3 example (`111101111` has rank 4), the first n=25 author-list record, and out-of-range rank rejection. These focused tests passed in the Python analysis environment.
-- The updated 136-row end-to-end verifier has **not yet been rerun** with the new unrank check against a byte-for-byte download of the author's original file.
+- The updated rank/unrank logic has now passed all 136 rows in the frozen GitHub snapshot: 136/136 forward ranks and 136/136 inverse unrank round-trips passed. The next source-level check is still to obtain a byte-for-byte download of the author's original file `25` and rerun the saved script against it.
 - The separate `25.dat` (listed at 928 bytes) is still unreadable through the access routes tried.
 - The proceedings paper [17] is bibliographically identified, but its full text has not yet been acquired or read. The user has already sent the author an email requesting it and asking about `25.dat`.
 - A machine-extracted string in the NO99 Appendix p.456 appears inconsistent with the first author-list rank/string pair. This remains unresolved until the original printed page image or author confirmation is obtained.
@@ -23,9 +23,10 @@
 
 1. Obtain an actual byte-for-byte download of author-hosted `25`, not a rendered/transcribed copy.
 2. Save the raw file and record its SHA-256, URL, retrieval date, and byte size.
-3. Run `verify_no99_n25_records.py` and `test_no99_rank.py`.
-4. Confirm all 136 rows pass both rank and unrank, uniqueness, order, format, and footer checks.
-5. Preserve raw input, verifier version, logs, and output as a separate verification package.
+3. Run `verify_no99_n25_records.py` and `test_no99_rank.py` against the raw source file.
+4. Confirm the same 136-row rank/unrank, uniqueness, order, format, and footer checks pass on the byte-for-byte source copy.
+5. Compare its SHA-256 and bytes with the frozen repository snapshot; explain any difference before accepting the snapshot as faithful.
+6. Preserve raw input, verifier version, logs, and output as a separate verification package.
 
 ### C. Inspect `25.dat`
 
