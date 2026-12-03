@@ -497,3 +497,12 @@ V0.20 เพิ่ม finite rational point sets T8–T16. verifier ใช้ Fr
 ไฟล์ `25.dat` มีอยู่ใน directory listing ขนาด 928 bytes แต่ยังเปิดอ่านเนื้อหาไม่ได้ ส่วน Proceedings [17] ยืนยันข้อมูลบรรณานุกรมได้แล้วว่าเป็นบทความ “Optimal packings of equal circles in a square” ใน *Combinatorics, Graph Theory, and Algorithms*, Vol. II, New Issues Press (1999), pp. 671–680. ต้นฉบับ proceedings ยังไม่ได้รับ จึงยังไม่ได้ตรวจ proof of correctness ที่ NO99 §2.5 (p. 447) อ้างถึง
 
 รายละเอียด verifier, provenance, ความพยายามเข้าถึงแหล่งข้อมูล และเกณฑ์ก่อนเริ่ม reproduction แยกไว้ใน [NO99_N25_RECORD_AND_SOURCE_AUDIT_2026-12-03_TH.md](NO99_N25_RECORD_AND_SOURCE_AUDIT_2026-12-03_TH.md)
+
+
+## บันทึกเพิ่มเติม: cross-check encoding ของ rank/string (2026-12-03)
+
+ใน NO99 §3 หน้า 450 ผู้เขียนกำหนดลำดับบิตจากช่องล่างซ้ายไปตามแถว และกำหนด rank แบบ inverse lexicographic พร้อมตัวอย่างชัดเจนว่าในตาราง 3 × 3 สตริง `111101111` มี rank 4. สูตร combinadic ที่ verifier ใช้ให้ผลตรงกับตัวอย่างนี้ จึงมี source-grounded unit test เพิ่มใน `test_no99_rank.py`.
+
+อย่างไรก็ตาม machine-extracted text ของ Appendix หน้า 456 แสดงคู่ n=25 เป็น rank `397525108` กับสตริงยาว 38 บิตและมีเลข 1 จำนวน 26 ตัว ขณะที่รายการต้นทาง `25` ให้ rank เดียวกันกับสตริง 36 บิตและมีเลข 1 จำนวน 25 ตัว. ยังไม่มีภาพสแกนที่ชัดพอเพื่อสรุปว่าเป็น OCR/text extraction artifact หรือ typo ในฉบับพิมพ์ จึงระบุเป็น unresolved discrepancy และห้ามถือว่าฝ่ายใดผิดก่อนตรวจภาพต้นฉบับหรือได้รับคำยืนยันจากผู้เขียน
+
+การตรวจ verifier 136 รายการยังเป็นเพียง consistency check ของ snapshot ที่ถอดจากหน้า author-hosted text ไม่ใช่ byte-for-byte copy จากไฟล์ต้นทาง และไม่ใช่ reproduction ของ search 75,112,674 combinations.
