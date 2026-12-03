@@ -1,12 +1,15 @@
 NO99 n=25 rank/bit-string verifier
 
-This folder contains a verifier and a frozen text snapshot of the author-hosted
-plain-text listing named "25".
+This folder contains a verifier, a frozen text snapshot of the author-hosted
+plain-text listing named "25", and a small unit test for the rank convention.
 
-Run:
+Run the source-grounded rank tests:
+  python test_no99_rank.py
+
+Run the 136-record audit:
   python verify_no99_n25_records.py
 
-Or point it at a fresh copy downloaded from the author's page:
+Or point the verifier at a fresh copy downloaded from the author's page:
   python verify_no99_n25_records.py /path/to/25
 
 Checks:
@@ -14,9 +17,12 @@ Checks:
 - 36 bits per string and Hamming weight 25;
 - no duplicate decimal ranks or binary strings;
 - strictly increasing rank order;
-- each printed rank equals the colex combinadic rank
+- each printed rank equals the inverse-lexicographic/colex combinadic rank
   sum_j binomial(i_j, j), where i_j are zero-based positions of the 1-bits;
 - first rank 397525108, last rank 401151969, footer 75112674.
+
+The rank-convention test includes the explicit example in NO99 §3: for a 3x3
+tiling, the binary string 111101111 has rank 4.
 
 Provenance:
 The snapshot was transcribed from the author-hosted plain-text page
@@ -24,9 +30,17 @@ https://users.aalto.fi/~pat/old/square/25 as exposed by the web reader on
 2026-12-03. It is the "25" listing, not the separate 25.dat file.
 SHA-256: aadcb8d297e6e1da84d3be5cb2ce1986e8b8890313c035cbca684dc7cdea5d87
 
+Important cross-source caution:
+The machine-extracted text of the n=25 example in the journal Appendix gives
+rank 397525108 with a binary string that appears to have 38 bits and 26 ones.
+The first record in the author-hosted 25 listing has that same rank but has 36
+bits and 25 ones. This discrepancy is unresolved pending visual inspection of
+the original journal page. Do not treat it as a confirmed author error or
+assume the text extraction is faithful to the printed glyphs.
+
 Scope:
-A successful run validates the internal consistency of these records only.
-It does not reproduce the authors' 75,112,674-combination search, prove that
-the list is exhaustive, or by itself prove the global circle-packing theorem.
+A successful run validates the internal consistency of the frozen author
+listing only. It does not reproduce the authors' 75,112,674-combination
+search, prove the list is exhaustive, or by itself prove the global theorem.
 The separate 25.dat file (listed as 928 bytes in the author's directory) has
 not yet been retrieved or audited.
