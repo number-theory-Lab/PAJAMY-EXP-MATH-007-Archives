@@ -1,0 +1,68 @@
+# NO99 n=25 — next action plan after record-verifier V1 (2026-12-03)
+
+## Current state
+
+- 136 rows from the author-hosted `25` text listing have passed the original record-level audit.
+- The verifier now has forward rank and inverse unrank functions.
+- Source-grounded tests cover the paper's 3 × 3 example (`111101111` has rank 4), the first n=25 author-list record, and out-of-range rank rejection. These focused tests passed in the Python analysis environment.
+- The updated 136-row end-to-end verifier has **not yet been rerun** with the new unrank check against a byte-for-byte download of the author's original file.
+- The separate `25.dat` (listed at 928 bytes) is still unreadable through the access routes tried.
+- The proceedings paper [17] is bibliographically identified, but its full text has not yet been acquired or read. The user has already sent the author an email requesting it and asking about `25.dat`.
+- A machine-extracted string in the NO99 Appendix p.456 appears inconsistent with the first author-list rank/string pair. This remains unresolved until the original printed page image or author confirmation is obtained.
+
+## Next actions, in order
+
+### A. Close the rank/string source discrepancy
+
+1. Obtain a clear image/scan of NO99 journal p.456.
+2. Inspect the n=25 example adjacent to rank 397525108, checking exact character count and 1-bit count.
+3. Compare it with the first record of the author-hosted `25` file and the independently unranked result.
+4. Record whether the mismatch is a text-extraction artefact or a printed typographical issue. Do not silently edit either source.
+
+### B. Re-run the verifier against original raw source
+
+1. Obtain an actual byte-for-byte download of author-hosted `25`, not a rendered/transcribed copy.
+2. Save the raw file and record its SHA-256, URL, retrieval date, and byte size.
+3. Run `verify_no99_n25_records.py` and `test_no99_rank.py`.
+4. Confirm all 136 rows pass both rank and unrank, uniqueness, order, format, and footer checks.
+5. Preserve raw input, verifier version, logs, and output as a separate verification package.
+
+### C. Inspect `25.dat`
+
+1. Obtain the 928-byte file from a reliable download route or from the author.
+2. Determine its encoding, record structure, and relation to `25`.
+3. Do not infer its purpose from filename or size.
+4. Build a parser only after the file format is understood; cross-check any decoded content against the 136 records.
+
+### D. Obtain and study Proceedings [17]
+
+Exact citation:
+
+K. J. Nurmela and P. R. J. Östergård, “Optimal packings of equal circles in a square,” in Y. Alavi, D. R. Lick, and A. Schwenk (eds.), *Combinatorics, Graph Theory, and Algorithms*, Vol. II, New Issues Press, Kalamazoo, 1999, pp. 671–680. ISBN 093282675X.
+
+The Aalto research portal confirms the chapter and pages 671–680. A Japanese union catalogue identifies holdings of Vol. II at Osaka University and Nagoya University. A request to the user's school/university librarian for interlibrary loan or document delivery is an appropriate parallel route while the author's email reply is pending.
+
+Read in particular the one-direction rectangular quantization, elimination process, induction argument, error assumptions, and proof conditions invoked by NO99 §2.5 / Theorem 3.
+
+### E. Reproduction gate — not yet started
+
+Do not start the computational reproduction until A–D have been resolved enough to establish:
+
+- authoritative input files and exact encodings;
+- the complete method and proof hypotheses;
+- the role of `25.dat` and all 136 combinations;
+- the numerical precision/error policy;
+- the exact meaning of each reported count and surviving state.
+
+After the gate is met, define a separate work package focused first on the n=25 computation, with staged reproduction of rank enumeration, symmetry reduction, the initial 75,112,674-combination elimination to 136 survivors, advanced elimination, and the local-to-global optimality argument. Each stage must have its own inputs, deterministic outputs, logs, and independent checks.
+
+## What the user can do now
+
+1. No need to resend the email; it has already been sent.
+2. Ask a teacher or librarian to request Vol. II (ISBN 093282675X), pages 671–680, through interlibrary loan/document delivery.
+3. Keep the author's reply and any supplied file unchanged, with original filename and metadata.
+4. Provide the original PDF page image or downloaded `25` / `25.dat` files when accessible; then they can be audited without relying on text extraction.
+
+## Claim boundary
+
+A passing record verifier is not a reproduction of the search. A correct rank/unrank implementation does not establish that the candidate list is exhaustive. A local Theorem 3 certificate does not, by itself, establish a global optimum; the remaining combinations must also be compared as described by the journal article.
