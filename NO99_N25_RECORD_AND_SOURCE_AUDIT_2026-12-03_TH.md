@@ -1,0 +1,120 @@
+# NO99 n=25 record verifier and source follow-up — 2026-12-03
+
+## 1. Purpose
+
+This audit follows the order:
+
+1. Verify the 136 rank/binary-string records in the author-hosted text listing named `25`.
+2. Attempt to retrieve and inspect the separate `25.dat` file.
+3. Identify and obtain the proceedings paper cited as [17] in the 1999 journal article, because the journal article explicitly directs readers there for the proof of correctness of the final-stage method.
+4. Only after the evidence above is complete, design a separate computational-reproduction project.
+
+The fourth step has **not** begun.
+
+## 2. Verifier result for the `25` text listing
+
+Author page: https://users.aalto.fi/~pat/old/square/25
+
+The page exposes 136 lines of rank/binary-string pairs, followed by the single-integer footer `75112674`. The records use 36-bit strings with Hamming weight 25.
+
+### Rank interpretation
+
+For a binary string with its 1-bits at zero-based positions
+\[
+i_1 < i_2 < \cdots < i_{25},
+\]
+the printed rank is the colexicographic combinadic rank
+\[
+\operatorname{rank}(b)=\sum_{j=1}^{25}\binom{i_j}{j}.
+\]
+
+This is not the ordinary base-2 integer value of the string. The first record is an explicit check:
+the string `111011111011111011000000111011111011` gives rank `397525108` by this formula.
+
+### Checks performed
+
+The standard-library Python verifier checks:
+
+- exactly 136 records and a single final footer equal to 75,112,674;
+- every string has length 36 and exactly 25 one-bits;
+- rank values are unique and bit strings are unique;
+- records are in strictly increasing rank order;
+- every printed rank equals the colex combinadic rank computed from the 1-bit positions;
+- first and last ranks are 397,525,108 and 401,151,969.
+
+### Observed result
+
+**PASS** on all record-level checks:
+
+| Check | Result |
+|---|---:|
+| Records | 136 / 136 |
+| Length | 36 bits for all 136 |
+| Hamming weight | 25 for all 136 |
+| Unique ranks | 136 / 136 |
+| Unique binary strings | 136 / 136 |
+| Rank-formula matches | 136 / 136 |
+| Rank order | Strictly increasing |
+| Footer | 75,112,674 |
+
+Two negative tests were also run: duplicating a record was rejected, and changing the first rank while retaining its binary string was rejected.
+
+The frozen text snapshot in `verification/NO99_N25_RECORD_VERIFIER/NO99_25_records.txt` was transcribed from the author-hosted page as exposed by the web reader on 2026-12-03. Its SHA-256 is:
+
+`aadcb8d297e6e1da84d3be5cb2ce1986e8b8890313c035cbca684dc7cdea5d87`
+
+This provenance is stated explicitly because the source page was inspected through its rendered plain-text output rather than retrieved as a byte-for-byte download.
+
+## 3. Separate file `25.dat`: retrieval attempted, contents still unknown
+
+The author-hosted directory index lists:
+
+- `25` — 6.3 KB;
+- `25.dat` — 928 bytes;
+- timestamp shown for both: 2014-10-24 11:21.
+
+Directory: https://users.aalto.fi/~pat/old/square/
+
+Retrieval attempts for `25.dat` included opening its direct HTTPS URL, following its directory link, trying the HTTP form (which redirected to HTTPS), trying a query-string variant, and trying reader/archive routes. The available browser routes returned an inaccessible/internal-error response. The file contents have therefore **not** been read, decoded, or interpreted.
+
+This is an access limitation, not evidence that the file is corrupt, empty, or unimportant. Its purpose and relationship to the text listing remain unverified.
+
+## 4. Proceedings [17]: identity confirmed, full text not yet obtained
+
+The journal article by Nurmela and Östergård, “More Optimal Packings of Equal Circles in a Square,” *Discrete & Computational Geometry* 22 (1999), 439–457, states in §2.5 (p. 447) that the final step uses the method developed in reference [17] and directs readers to that paper for the proof of correctness.
+
+The article's reference list identifies [17] as:
+
+K. J. Nurmela and P. R. J. Östergård, “Optimal packings of equal circles in a square,” *Proceedings of the Eighth International Conference on Graph Theory, Combinatorics, Algorithms, and Applications*, in press at the time of the journal article.
+
+The author publication list gives the fuller book citation: in *Combinatorics, Graph Theory, and Algorithms*, Vol. II, Y. Alavi, D. R. Lick, and A. Schwenk (eds.), New Issues Press, Kalamazoo, 1999, pp. 671–680.
+
+Aalto University's research portal independently confirms the conference title, editors, publisher, year, and pages 671–680:
+https://research.aalto.fi/en/publications/optimal-packings-of-equal-circles-in-a-square-3/
+
+The National Institute of Informatics (Japan) catalogue identifies the two-volume proceedings and lists holdings at Osaka University and Nagoya University libraries; the volume-II ISBN is 093282675X:
+https://ci.nii.ac.jp/ncid/BA49155300
+
+**Status:** bibliographic identity confirmed; no accessible full-text copy of the proceedings paper was located in this search. Its proof-of-correctness argument has not yet been read. The journal article's §2.5 is not a substitute for the missing proceedings text.
+
+Aalto's official profile lists the corresponding author contact as patric.ostergard@aalto.fi:
+https://www.aalto.fi/en/people/patric-ostergard
+
+No email has been sent from this project.
+
+## 5. Reproduction gate: not yet open
+
+Do not begin the large computational reproduction until all three evidence items are available and reviewed:
+
+1. The contents and format of `25.dat`, and a documented explanation of how it relates to `25`.
+2. The full proceedings paper [17], especially its correctness argument and the exact hypotheses/invariants of the method.
+3. A crosswalk from the proceedings method to the version presented in §2.5 and Theorem 3 of the 1999 journal article, including which stages were changed or added.
+
+After that, computational reproduction should be registered as a **separate work package**, with its own source inputs, algorithms, exact arithmetic policy, tests, logs, and claim boundary. A record verifier must not be presented as a reproduction of the 75,112,674-combination search.
+
+## 6. Current disposition
+
+- Step 1: **completed** — all 136 records pass the verifier.
+- Step 2: **attempted; blocked** — `25.dat` is listed but was not accessible for reading.
+- Step 3: **bibliography confirmed; full-text acquisition pending**.
+- Step 4: **not started**, correctly deferred until Steps 2 and 3 are resolved.
