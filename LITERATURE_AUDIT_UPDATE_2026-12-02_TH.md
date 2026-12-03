@@ -123,3 +123,14 @@ A version-by-version mathematical audit of V0.17–V0.20 has now been added: [`V
 | GitHub repository Description field | Updated and verified on 2026-12-02 |
 | V0.23 (N^*(2)=16) | Separate proof; no Oler/Wengerodt dependency |
 | V0.6 (q=16) optimum 24 | Exact finite-grid certificate; not a continuous-domain theorem |
+
+
+## 7. Follow-up audit: n=25 author data and proof-of-correctness source (2026-12-03)
+
+A record-level verifier has now been added at [verification/NO99_N25_RECORD_VERIFIER](verification/NO99_N25_RECORD_VERIFIER/README.md). It checks the 136 records in the author-hosted `25` listing using the colex combinadic rank formula. All 136 records pass: 36-bit length, Hamming weight 25, no duplicate ranks or bit strings, strict rank order, and exact rank agreement. The footer is 75,112,674. This does not rerun the authors' search or establish exhaustiveness.
+
+The separate `25.dat` file is listed as 928 bytes in the author's directory but remained inaccessible through the available retrieval routes on 2026-12-03; its contents and purpose remain unknown.
+
+The proceedings item used as reference [17] in NO99 has now been bibliographically identified as Nurmela–Östergård, “Optimal packings of equal circles in a square,” *Combinatorics, Graph Theory, and Algorithms*, Vol. II, New Issues Press, 1999, pp. 671–680. NO99 §2.5 (p. 447) explicitly points to [17] for the proof of correctness of the final-stage method. The Aalto publication record and a Japanese library catalogue were located, but the actual proceedings text has not been obtained or read.
+
+The integrated status and retrieval attempts are recorded in [NO99_N25_RECORD_AND_SOURCE_AUDIT_2026-12-03_TH.md](NO99_N25_RECORD_AND_SOURCE_AUDIT_2026-12-03_TH.md). Full computational reproduction remains deferred.
