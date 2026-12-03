@@ -145,3 +145,10 @@ Source support:
 - NO99 §3 describes bit ordering and inverse-lexicographic ranks and gives the 3 × 3 rank-4 example.
 - NO99 Table 3 reports `T=75,112,674` and `T'=136` for n=25; the paper states that the 136 records are the combinations remaining after initial elimination and that advanced elimination leaves only optimal combinations.
 - NO99 Appendix p. 456 includes the n=25 rank/bit-string example.
+
+
+## 8. Rank/unrank cross-check added (2026-12-03)
+
+The verifier now implements the inverse combinadic decoder as well as the forward rank function. It can check both directions: a listed bit string produces its printed rank, and the printed rank decodes back to exactly the listed bit string. The unit tests also check the paper's 3 × 3 example, the first n=25 author-list record, and rejection of an out-of-range rank.
+
+The rank/unrank unit tests were executed successfully in the Python analysis environment. This independently confirms the convention for the tested cases. The 136-row end-to-end run should be rerun with the updated script against a freshly downloaded source file before marking the new two-way check as completed for all rows.
