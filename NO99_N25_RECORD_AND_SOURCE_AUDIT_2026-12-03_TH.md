@@ -118,3 +118,30 @@ After that, computational reproduction should be registered as a **separate work
 - Step 2: **attempted; blocked** — `25.dat` is listed but was not accessible for reading.
 - Step 3: **bibliography confirmed; full-text acquisition pending**.
 - Step 4: **not started**, correctly deferred until Steps 2 and 3 are resolved.
+
+
+## 7. Additional encoding cross-check against the journal article (2026-12-03)
+
+The journal article itself specifies the encoding convention in §3 (p. 450): the first bit is the leftmost/lower-left tile, subsequent bits proceed across the bottom row and then through successive rows, and combinations are ranked in inverse lexicographic order. The paper gives an explicit test case: for a 3 × 3 tiling, `111101111` has rank 4. The combinadic implementation in the verifier reproduces this example exactly. This provides a source-grounded check of the rank convention, beyond matching the author-hosted n=25 list alone.
+
+A new unit test has been added:
+`verification/NO99_N25_RECORD_VERIFIER/test_no99_rank.py`.
+
+### Unresolved n=25 example discrepancy
+
+A cross-check uncovered a mismatch requiring investigation. The machine-extracted text of the journal Appendix's n=25 example (p. 456) shows rank `397525108` paired with binary string:
+
+`11101111110111110110000000111011111011`
+
+Read literally, this string has 38 bits and 26 one-bits, which cannot encode a selection of 25 tiles from a 6 × 6 tiling. The first record in the author-hosted `25` listing has the same rank but the string:
+
+`111011111011111011000000111011111011`
+
+which has 36 bits, 25 one-bits, and yields rank `397525108` under the inverse-lexicographic/combinadic formula.
+
+This is presently a **machine-text discrepancy**, not a confirmed error in the paper or the author-hosted data. The PDF page image could not be retrieved through the available screenshot route in this session. The next action is to inspect a clear scan of printed p. 456 (or obtain confirmation from the author) to decide whether the extra two 1-bits are text-extraction/OCR artifacts or a printed typographical error. Do not silently select one version as authoritative until this is resolved.
+
+Source support:
+- NO99 §3 describes bit ordering and inverse-lexicographic ranks and gives the 3 × 3 rank-4 example.
+- NO99 Table 3 reports `T=75,112,674` and `T'=136` for n=25; the paper states that the 136 records are the combinations remaining after initial elimination and that advanced elimination leaves only optimal combinations.
+- NO99 Appendix p. 456 includes the n=25 rank/bit-string example.
