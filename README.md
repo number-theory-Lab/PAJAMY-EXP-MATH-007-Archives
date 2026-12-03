@@ -44,6 +44,10 @@ See [`V0_17_TO_V0_20_THEOREM_DEPENDENCY_AUDIT_2026-12-02_TH.md`](V0_17_TO_V0_20_
 
 See [`P.A.R.A.M.Y_EXP_MATH_007_PROOF_COMPANION_AND_STATUS_2026-12-02_TH.md`](P.A.R.A.M.Y_EXP_MATH_007_PROOF_COMPANION_AND_STATUS_2026-12-02_TH.md) for the full mathematical model, the P25-UB/P25-EQ dependency and scaling proof, the V0.17–V0.20 augmentation arguments, the project timeline, the current results, and remaining reproducibility work.
 
+## NO99 n=25 data verifier and source follow-up
+
+The 136 rank/binary-string records in the author-hosted n=25 listing now have a standalone exact verifier. See [the verifier folder](verification/NO99_N25_RECORD_VERIFIER/README.md) and the [2026-12-03 source audit](NO99_N25_RECORD_AND_SOURCE_AUDIT_2026-12-03_TH.md). The verifier confirms record-level consistency only; it does not reproduce the 75,112,674-combination search. The separate 25.dat file and the full proceedings reference [17] remain acquisition tasks.
+
 ## Important separation of project lines
 
 This repository is an archive with EXP-MATH-007 as its main research line. Some uploaded supporting packages are separate historical workstreams and must not be merged into the EXP-MATH-007 theorem statements:
