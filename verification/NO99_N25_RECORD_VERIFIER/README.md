@@ -4,7 +4,7 @@ This folder contains a verifier, a frozen text snapshot of the author-hosted
 plain-text listing named "25", and a small unit test for the rank convention.
 
 Run the source-grounded rank tests:
-  python test_no99_rank.py
+  python test_no99_rank.py  # includes the paper's 3x3 example and n=25 round trip
 
 Run the 136-record audit:
   python verify_no99_n25_records.py
@@ -19,6 +19,7 @@ Checks:
 - strictly increasing rank order;
 - each printed rank equals the inverse-lexicographic/colex combinadic rank
   sum_j binomial(i_j, j), where i_j are zero-based positions of the 1-bits;
+- independently unranking each printed rank recovers its exact 36-bit string;
 - first rank 397525108, last rank 401151969, footer 75112674.
 
 The rank-convention test includes the explicit example in NO99 §3: for a 3x3
