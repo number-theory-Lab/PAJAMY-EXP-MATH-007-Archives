@@ -52,6 +52,10 @@ The 136 rank/binary-string records in the author-hosted n=25 listing now have a 
 
 The n=25 list verifier now also has a source-grounded test for the inverse-lexicographic rank convention in NO99 §3. A mismatch between the machine-extracted n=25 example string in the journal Appendix and the author-hosted list is under visual/source verification; do not treat it as a confirmed paper error. See the [2026-12-03 audit](NO99_N25_RECORD_AND_SOURCE_AUDIT_2026-12-03_TH.md).
 
+## Next action plan for the NO99 n=25 source audit
+
+See [NO99_NEXT_ACTION_PLAN_2026-12-03_TH.md](NO99_NEXT_ACTION_PLAN_2026-12-03_TH.md) for the ordered steps to resolve the Appendix rank/string discrepancy, obtain raw source data and proceedings [17], and define the reproduction gate.
+
 ## Important separation of project lines
 
 This repository is an archive with EXP-MATH-007 as its main research line. Some uploaded supporting packages are separate historical workstreams and must not be merged into the EXP-MATH-007 theorem statements:
