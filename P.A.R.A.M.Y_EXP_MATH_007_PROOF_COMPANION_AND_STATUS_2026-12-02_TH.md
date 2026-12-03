@@ -508,6 +508,8 @@ V0.20 เพิ่ม finite rational point sets T8–T16. verifier ใช้ Fr
 การตรวจ verifier 136 รายการยังเป็นเพียง consistency check ของ snapshot ที่ถอดจากหน้า author-hosted text ไม่ใช่ byte-for-byte copy จากไฟล์ต้นทาง และไม่ใช่ reproduction ของ search 75,112,674 combinations.
 
 
+อ่าน [NO99_NEXT_ACTION_PLAN_2026-12-03_TH.md](NO99_NEXT_ACTION_PLAN_2026-12-03_TH.md) สำหรับลำดับงานถัดไปและเงื่อนไขก่อนเริ่ม computational reproduction
+
 ## บันทึกเพิ่มเติม: inverse combinadic (unranking)
 
 Verifier เพิ่มการถอด rank กลับเป็น binary string แล้ว เพื่อให้ตรวจสอบไป–กลับได้ ไม่ใช่ตรวจเฉพาะ string → rank. ทดสอบผ่านกับตัวอย่าง 3 × 3 ใน NO99 §3, ระเบียนแรกของ n=25 และกรณี rank นอกช่วงที่ต้องถูกปฏิเสธ. การทดสอบเฉพาะเหล่านี้ผ่านใน Python; การรัน end-to-end 136 รายการด้วยเวอร์ชันใหม่ยังต้องดำเนินการอีกครั้งกับไฟล์ต้นฉบับที่ดาวน์โหลดมาโดยตรง.
