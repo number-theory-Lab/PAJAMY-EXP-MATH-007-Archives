@@ -22,9 +22,39 @@ EXPECTED_LAST_RANK = 401_151_969
 
 
 def colex_combinadic_rank(bits: str) -> int:
-    """Return sum(C(i_j, j)) for zero-based positions i_j of the 1-bits."""
+    """Rank a fixed-weight bit string in inverse-lexicographic/colex order."""
     positions = [i for i, bit in enumerate(bits) if bit == "1"]
     return sum(comb(i, j) for j, i in enumerate(positions, start=1))
+
+
+def colex_combinadic_unrank(length: int, weight: int, rank: int) -> str:
+    """Recover a fixed-length, fixed-weight bit string from its colex rank."""
+    if length < 0 or weight < 0 or weight > length:
+        raise ValueError("invalid length/weight")
+    if rank < 0 or rank >= comb(length, weight):
+        raise ValueError("rank outside the valid combinadic range")
+
+    remainder = rank
+    upper = length
+    positions = [0] * weight
+
+    for j in range(weight, 0, -1):
+        i = upper - 1
+        while i >= j - 1 and comb(i, j) > remainder:
+            i -= 1
+        if i < j - 1:
+            raise ValueError("could not decode rank")
+        positions[j - 1] = i
+        remainder -= comb(i, j)
+        upper = i
+
+    if remainder != 0:
+        raise ValueError("unranking left a nonzero remainder")
+
+    bits = ["0"] * length
+    for position in positions:
+        bits[position] = "1"
+    return "".join(bits)
 
 
 def verify(path: Path) -> int:
@@ -38,7 +68,7 @@ def verify(path: Path) -> int:
     nonempty = [(n, line.strip()) for n, line in enumerate(lines, start=1) if line.strip()]
     last_nonempty_line = nonempty[-1][0] if nonempty else None
 
-    rows: list[tuple[int, str, int, int]] = []
+    rows: list[tuple[int, str, int, int, str | None]] = []
     footer = None
     footer_line = None
     errors: list[str] = []
@@ -66,7 +96,12 @@ def verify(path: Path) -> int:
             continue
         rank = int(fields[0])
         bits = fields[1]
-        rows.append((rank, bits, line_number, colex_combinadic_rank(bits)))
+        calculated_rank = colex_combinadic_rank(bits)
+        try:
+            decoded_bits = colex_combinadic_unrank(EXPECTED_BITS, EXPECTED_ONES, rank)
+        except ValueError:
+            decoded_bits = None
+        rows.append((rank, bits, line_number, calculated_rank, decoded_bits))
 
     if footer is None:
         errors.append("missing final single-integer footer")
@@ -91,7 +126,8 @@ def verify(path: Path) -> int:
     if duplicate_bits:
         errors.append(f"duplicate binary strings: {len(duplicate_bits)}")
 
-    for rank, bits, line_number, calculated_rank in rows:
+    round_trip_matches = 0
+    for rank, bits, line_number, calculated_rank, decoded_bits in rows:
         if len(bits) != EXPECTED_BITS:
             errors.append(
                 f"line {line_number}: expected {EXPECTED_BITS} bits, received {len(bits)}"
@@ -106,6 +142,15 @@ def verify(path: Path) -> int:
                 f"line {line_number}: rank mismatch: printed={rank}, "
                 f"calculated={calculated_rank}"
             )
+        if decoded_bits is None:
+            errors.append(f"line {line_number}: rank cannot be unranked")
+        elif decoded_bits != bits:
+            errors.append(
+                f"line {line_number}: unrank mismatch: printed={bits}, "
+                f"decoded={decoded_bits}"
+            )
+        else:
+            round_trip_matches += 1
 
     ranks = [row[0] for row in rows]
     if any(a >= b for a, b in zip(ranks, ranks[1:])):
@@ -126,7 +171,8 @@ def verify(path: Path) -> int:
     print(f"One-bit counts: {dict(Counter(row[1].count('1') for row in rows))}")
     print(f"Unique ranks: {len(rank_counts)} / {len(rows)}")
     print(f"Unique bit strings: {len(bit_counts)} / {len(rows)}")
-    print(f"All ranks match colex combinadic formula: {rank_matches}")
+    print(f"All ranks match inverse-lex/colex formula: {rank_matches}")
+    print(f"Rank-to-string unrank matches: {round_trip_matches} / {len(rows)}")
     print(f"First/last ranks: {ranks[0] if rows else 'N/A'} / "
           f"{ranks[-1] if rows else 'N/A'}")
     print(f"Footer: {footer}")
@@ -137,7 +183,7 @@ def verify(path: Path) -> int:
             print(f"- {error}")
         return 1
 
-    print("\nPASS: all record-level checks succeeded.")
+    print("\nPASS: all record-level and rank/unrank round-trip checks succeeded.")
     print(
         "LIMIT: this is not a reproduction of the 75,112,674-combination "
         "search and does not prove that this list is exhaustive."
