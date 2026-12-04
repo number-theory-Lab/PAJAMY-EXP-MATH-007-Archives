@@ -524,3 +524,20 @@ Verifier เพิ่มการถอด rank กลับเป็น binary 
 ไฟล์ที่ผู้ใช้อัปโหลดมีขนาดเท่ากับ entry `25.dat` ใน directory ของผู้เขียน แต่ยังไม่ยืนยัน byte-for-byte identity. นอกจากนี้ยังไม่ยืนยัน formal crosswalk จากพิกัดไปยัง 36-bit tile combination เพราะต้องพิจารณาการนับจุดบน tile boundary และอ่าน Proceedings [17].
 
 ดูรายงาน [NO99_N25_UPLOADED_SOURCE_AUDIT_2026-12-04_TH.md](NO99_N25_UPLOADED_SOURCE_AUDIT_2026-12-04_TH.md).
+
+
+## D4 orbit reconstruction from uploaded coordinates — 2026-12-04
+
+The user supplied a 928-byte ASCII coordinate file containing the full 5×5 quarter-grid witness. Exact rational checks confirm 25 distinct points in the unit square, minimum separation 1/4 over all 300 pairs, and the corresponding circle packing radius 1/10.
+
+A full representative tile-assignment family can be reconstructed for the NO99 6×6 tiling:
+- 9 boundary-ambiguous points (eight with two adjacent tile choices and the centre with four);
+- 1024 total one-tile-per-point assignments;
+- D4 fixed-assignment counts [1024, 0, 0, 0, 0, 0, 32, 32];
+- Burnside orbit count (1024+32+32)/8 = 136.
+
+The 136 canonical representatives, using minimum inverse-lex rank within each D4 orbit, match the 136 records in the stored author-hosted `25` listing exactly: no missing entries, no extras, and no rank mismatches. The lower-index/left-bottom representative produces the printed bit string `111011111011111011000000111011111011` and rank 397525108.
+
+This structurally reconstructs the 136 surviving boundary-assignment family from the known packing. It does not reproduce the original elimination of 75,112,674 combinations or certify the proof-of-correctness of the Proceedings [17] method.
+
+See [NO99_N25_BOUNDARY_ORBIT_RECONSTRUCTION_2026-12-04_TH.md](NO99_N25_BOUNDARY_ORBIT_RECONSTRUCTION_2026-12-04_TH.md) and [the exact verifier](verification/NO99_N25_RECORD_VERIFIER/verify_no99_n25_boundary_assignments.py).
