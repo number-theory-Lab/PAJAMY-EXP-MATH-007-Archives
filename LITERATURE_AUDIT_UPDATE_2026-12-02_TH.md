@@ -143,3 +143,12 @@ The integrated status and retrieval attempts are recorded in [NO99_N25_RECORD_AN
 อย่างไรก็ตาม machine-extracted text ของ Appendix หน้า 456 แสดงคู่ n=25 เป็น rank `397525108` กับสตริงยาว 38 บิตและมีเลข 1 จำนวน 26 ตัว ขณะที่รายการต้นทาง `25` ให้ rank เดียวกันกับสตริง 36 บิตและมีเลข 1 จำนวน 25 ตัว. ยังไม่มีภาพสแกนที่ชัดพอเพื่อสรุปว่าเป็น OCR/text extraction artifact หรือ typo ในฉบับพิมพ์ จึงระบุเป็น unresolved discrepancy และห้ามถือว่าฝ่ายใดผิดก่อนตรวจภาพต้นฉบับหรือได้รับคำยืนยันจากผู้เขียน
 
 การตรวจ verifier 136 รายการยังเป็นเพียง consistency check ของ snapshot ที่ถอดจากหน้า author-hosted text ไม่ใช่ byte-for-byte copy จากไฟล์ต้นทาง และไม่ใช่ reproduction ของ search 75,112,674 combinations.
+
+
+## User-supplied coordinate file and Appendix image verified 2026-12-04
+
+The user-provided scan of journal p. 456 confirms the printed n=25 rank/string pair: rank 397525108 with the 36-bit, 25-one string matching the author-hosted `25` listing. The earlier 38-bit text was a text-extraction artefact.
+
+The user-provided `25.dat.pac` is 928 bytes of ASCII text with a point-count header and 25 coordinate pairs. The exact-rational verifier confirms the full 5×5 quarter-grid in the unit square, minimum point distance 1/4, and a mapped 25-circle packing with radius 1/10 using the relation stated in NO99. The uploaded file is preserved as a user-supplied snapshot; its remote byte-for-byte identity remains unconfirmed.
+
+See [NO99_N25_UPLOADED_SOURCE_AUDIT_2026-12-04_TH.md](NO99_N25_UPLOADED_SOURCE_AUDIT_2026-12-04_TH.md) and [the coordinate verifier notes](verification/NO99_N25_RECORD_VERIFIER/COORDINATE_DATA_README.md).
