@@ -1,0 +1,29 @@
+NO99 n=25 coordinate verifier run
+Date: 2026-12-04
+Input uploaded by user: 25.dat.pac
+Input bytes: 928
+Input SHA-256: 1e73d731a989facabc35703fb755f8d23569c6e072678320306f44d858beb0fc
+
+Input: 25.dat.pac
+Bytes: 928
+SHA-256: 1e73d731a989facabc35703fb755f8d23569c6e072678320306f44d858beb0fc
+Points: 25; unique: 25
+Unordered pairs checked: 300
+Minimum squared point distance: 1/16
+Minimum point distance: 1/4
+Pairs attaining minimum: 40
+All points inside unit square: True
+All points on quarter grid: True
+Exactly the full 5x5 quarter-grid: True
+Circle radius via NO99 correspondence: 1/10
+Mapped minimum centre distance: 1/5
+Mapped centres inside [r,1-r]^2: True
+Mapped circles pairwise non-overlapping: True
+
+PASS: exact coordinate-witness checks succeeded.
+
+Claim boundary:
+This validates the supplied 25-point witness only. It is not a byte-for-byte
+comparison with the remote author file, does not establish the formal rank-to-
+coordinate tile assignment, and does not reproduce the NO99 75,112,674-
+combination elimination search or prove the global upper bound.
