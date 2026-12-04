@@ -133,9 +133,9 @@ A complete boundary-assignment enumeration was performed using the 25 coordinate
 The eight D4 fixed-assignment counts are:
 `[1024, 0, 0, 0, 0, 0, 32, 32]`.
 Burnside therefore gives exactly
-[
+\[
 (1024+32+32)/8=136
-]
+\]
 symmetry orbits.
 
 Selecting the minimum inverse-lex rank from each D4 orbit gives 136 canonical representatives. Comparing them against the actual 136 records in the frozen author-hosted `25` listing gives:
