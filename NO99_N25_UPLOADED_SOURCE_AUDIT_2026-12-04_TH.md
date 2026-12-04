@@ -1,0 +1,109 @@
+# NO99 n=25 uploaded source files — audit update 2026-12-04
+
+## 1. Scope of this update
+
+Two user-provided materials were inspected directly:
+
+1. An image of journal page 456 from Nurmela–Östergård (1999).
+2. A text file uploaded under the name `25.dat.pac`, 928 bytes.
+
+This update closes the previously open Appendix rank/string extraction discrepancy and records an exact audit of the uploaded coordinate data. It does not claim that the uploaded coordinate file is byte-for-byte identical to the remote author's `25.dat`, because that remote URL remains inaccessible through the available retrieval route.
+
+## 2. Appendix page 456: discrepancy resolved
+
+The user-provided image clearly shows the n=25 row as:
+
+- rank: `397525108`
+- binary string: `111011111011111011000000111011111011`
+
+The string has 36 bits and 25 one-bits. It matches the first rank/string record in the author-hosted plain-text listing `25`. The inverse-lexicographic/combinadic rank is exactly 397,525,108.
+
+Therefore the earlier 38-bit/26-one string was a PDF text-extraction artefact. There is no observed typographical error in the printed page image supplied here. The discrepancy is **closed**.
+
+## 3. Uploaded `25.dat.pac`: format and provenance
+
+The uploaded file is not a binary or compressed payload. Its bytes decode as ASCII text:
+
+- 928 bytes;
+- 26 lines;
+- first line is the integer `25`;
+- the following 25 lines each contain two scientific-notation decimal coordinates.
+
+The author-hosted directory listing had previously shown a file named `25.dat` of size 928 bytes. The uploaded file's size therefore matches the directory metadata. This is strong provenance consistency, but equal file size alone does not prove byte-for-byte identity with the remote original. The remote file could not be retrieved directly in this session.
+
+Uploaded-file SHA-256:
+
+`1e73d731a989facabc35703fb755f8d23569c6e072678320306f44d858beb0fc`
+
+A frozen user-supplied text snapshot has been stored as:
+`verification/NO99_N25_RECORD_VERIFIER/25.dat.user_supplied.txt`
+
+It is explicitly labelled user-supplied, not certified as a direct remote download.
+
+## 4. Exact coordinate verification
+
+A new verifier, `verify_no99_25dat.py`, uses Python `Fraction` arithmetic. No floating-point tolerance is used for the geometric checks.
+
+Results:
+
+| Test | Result |
+|---|---:|
+| Header / coordinate rows | 25 / 25 |
+| Distinct points | 25 |
+| Points inside unit square | All |
+| Unordered point pairs checked | 300 |
+| Minimum squared distance | 1/16 |
+| Minimum point distance | 1/4 |
+| Pairs attaining minimum distance | 40 |
+| Coordinates on quarter grid | All |
+| Point set equals full 5×5 quarter-grid | Yes |
+
+Thus the uploaded coordinate file is an exact constructive witness for 25 points in the unit square with pairwise distance at least 1/4.
+
+## 5. Conversion to equal-circle packing
+
+The journal article defines the point-spreading quantity (d_n) and gives the correspondence
+
+[
+r_n=\frac{d_n}{2d_n+2}.
+]
+
+For the verified witness, (d=1/4), so
+
+[
+r=\frac{1/4}{2(1/4)+2}=\frac{1}{10}.
+]
+
+The affine map from point coordinates ((x,y)) to circle centres is
+
+[
+(x,y)\longmapsto
+\left(\frac{1}{10}+\frac45x,\;
+      \frac{1}{10}+\frac45y\right).
+]
+
+Under this map:
+- every centre lies in ([1/10,9/10]^2);
+- the minimum centre separation is exactly (1/5);
+- the circle diameter is (1/5).
+
+Therefore the mapped 25 equal circles of radius (1/10) lie inside the unit square and are pairwise non-overlapping. This directly verifies a 25-circle packing witness.
+
+The witness establishes the constructive lower bound (d_{25}\ge1/4) (equivalently (r_{25}\ge1/10)). It does not prove the global upper bound by itself; that requires the independent optimality proof / upper-bound result in the literature.
+
+## 6. Relation to rank 397525108: current boundary
+
+The user-provided page image and the author-hosted `25` list agree that rank 397525108 has the 36-bit string above. The uploaded coordinate file is the complete 5×5 quarter-grid witness.
+
+However, the coordinate file contains no rank or tile-assignment metadata. NO99 explains that n=25 optimal configurations have points on boundaries between tiles and that different tile combinations can converge to the same optimal packing. We therefore record the geometric compatibility but do not claim that an independent coordinate-to-combination crosswalk has yet been proven. The tile-boundary convention and the one-direction elimination proof in Proceedings [17] must be studied before formalizing that crosswalk.
+
+## 7. Updated project status
+
+- Appendix page 456 rank/string discrepancy: **closed** by direct visual inspection of the supplied image.
+- 136-row rank/unrank verification on the frozen `25` snapshot: **pass, 136/136**.
+- Uploaded coordinate data `25.dat.pac`: **exact geometry verification passed**.
+- Byte-for-byte identity of the uploaded file with remote `25.dat`: **not confirmed**; only name/format/size are consistent with the author directory entry.
+- Proceedings [17]: **still pending**.
+- Full NO99 computational reproduction: **not started**.
+
+The new coordinate verifier and user-supplied data snapshot are preserved in the verifier folder. The next critical external source task is still obtaining Proceedings [17] and confirming the original `25.dat` source identity.
