@@ -28,3 +28,27 @@ crosswalk remains to be checked against the paper's tile-boundary convention.
 
 
 The user also supplied a scan of journal p. 456. It visually confirms that the n=25 row prints rank 397525108 with the same 36-bit, 25-one string as the author-hosted `25` listing. The earlier 38-bit string was a machine text-extraction artefact.
+
+
+## Crosswalk to the printed n=25 rank
+
+The updated verifier also constructs one representative 6×6 tile assignment.
+For coordinate values 0, 1/4, 1/2, 3/4, 1, the representative tile indices
+are 0, 1, 2, 4, 5 respectively. At the internal tile boundary 1/2, this
+chooses the lower-index adjacent tile (left/bottom). With the paper's bit
+ordering (lower-left tile first, then across each row and upward), the
+resulting 6×6 string is exactly:
+
+`111011111011111011000000111011111011`
+
+The inverse-lex/combinadic rank is exactly **397525108**, matching the
+printed p.456 row. This makes an explicit, reproducible link between the
+uploaded coordinate witness and the rank/string pair.
+
+The article states that n=25 optimal configurations have points on boundaries
+between two or four tiles, and multiple combinations can converge to the same
+optimal packing. Thus this is one representative boundary assignment, not a
+claim that each boundary point belongs to only one geometric tile or that
+there is only one associated combination. The exact treatment of all such
+assignments in the search still depends on the complete method and should be
+checked against Proceedings [17].
