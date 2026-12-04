@@ -13,12 +13,12 @@
 ## Current action status and remaining steps — updated 2026-12-04
 
 ### A. Printed Appendix rank/string discrepancy
-<badge>Completed</badge>
+**Status: completed**
 
 The user supplied a clear scan of page 456. The printed n=25 row is rank `397525108` with the 36-bit string `111011111011111011000000111011111011`, containing 25 ones. It matches the author-hosted `25` listing. The earlier 38-bit output was a PDF text-extraction artefact, not a demonstrated print typo. No further action is needed on this item.
 
 ### B. Verify the 136 rank/string records
-<badge>Completed on repository snapshot; raw-source identity pending</badge>
+**Status: completed on repository snapshot; raw-source identity pending**
 
 The frozen 136-row listing passes:
 - all strings are 36 bits with Hamming weight 25;
@@ -33,7 +33,7 @@ The 136 rows have also been compared against the full D4-canonical boundary-assi
 Still pending: obtain a byte-for-byte download of the author's remote `25` page/file, record its SHA-256, and compare it with the frozen snapshot. The current snapshot was transcribed from the author-hosted rendered text page, not saved as a direct raw download.
 
 ### C. Inspect and verify `25.dat`
-<badge>Coordinate verification completed; remote identity pending</badge>
+**Status: coordinate verification completed; remote identity pending**
 
 The user supplied `25.dat.pac`, a 928-byte ASCII text file with a header `25` and 25 coordinate pairs. Its size matches the directory listing for the author's `25.dat`, but byte-for-byte identity is not confirmed.
 
@@ -49,7 +49,7 @@ The coordinate-to-tile crosswalk is now reconstructed. The 9 boundary-ambiguous 
 Still pending: confirm whether the uploaded 928-byte file is byte-for-byte the remote original, preferably using a direct source download or author confirmation.
 
 ### D. Obtain and study Proceedings [17]
-<badge color="warning">Main remaining research blocker</badge>
+**Status: main remaining research blocker**
 
 Exact citation:
 
