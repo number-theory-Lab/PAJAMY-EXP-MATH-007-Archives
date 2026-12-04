@@ -91,11 +91,13 @@ Therefore the mapped 25 equal circles of radius \(1/10\) lie inside the unit squ
 
 The witness establishes the constructive lower bound \(d_{25}\ge1/4\) (equivalently \(r_{25}\ge1/10\)). It does not prove the global upper bound by itself; that requires the independent optimality proof / upper-bound result in the literature.
 
-## 6. Relation to rank 397525108: current boundary
+## 6. Relation to rank 397525108 and the 136-record list
 
-The user-provided page image and the author-hosted `25` list agree that rank 397525108 has the 36-bit string above. The uploaded coordinate file is the complete 5×5 quarter-grid witness.
+The coordinate file itself contains no rank field, but the coordinate-to-tile relation has now been reconstructed. Choosing the lower-index/left-bottom adjacent tile at the internal half-square boundary gives the printed 36-bit string and rank 397525108.
 
-However, the coordinate file contains no rank or tile-assignment metadata. NO99 explains that n=25 optimal configurations have points on boundaries between tiles and that different tile combinations can converge to the same optimal packing. We therefore record the geometric compatibility but do not claim that an independent coordinate-to-combination crosswalk has yet been proven. The tile-boundary convention and the one-direction elimination proof in Proceedings [17] must be studied before formalizing that crosswalk.
+The reconstruction was extended to all boundary assignments. The nine ambiguous points produce 1024 representative tile assignments; D4 symmetry has 136 orbits. The 136 canonical representatives match the stored author-hosted `25` listing exactly, with no missing records, extras, or rank mismatches. The exact Burnside count is recorded in Section 9 and in the separate reconstruction report.
+
+This establishes the structural coordinate-to-list crosswalk. It does not reproduce how the authors eliminated the other 75,112,674 initial combinations, nor does it replace the correctness proof in Proceedings [17].
 
 ## 7. Updated project status
 
