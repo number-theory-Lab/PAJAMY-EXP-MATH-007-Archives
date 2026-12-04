@@ -96,7 +96,7 @@ Two outstanding inputs have now been supplied:
 
 Remaining work before reproduction:
 - The uploaded file's 928-byte size matches the remote directory listing for `25.dat`, but byte-for-byte identity with the remote author file remains unconfirmed.
-- The coordinate file has no rank field; its formal crosswalk to rank 397525108 and the 6×6 tile-combination boundary convention remains unverified.
+- The coordinate file has no embedded rank field, but its structural crosswalk is now verified: one representative gives rank 397525108, and all 136 D4-canonical boundary-assignment representatives exactly match the author listing.
 - Proceedings [17] has still not been obtained/read. The previously sent author email and an interlibrary request remain the acquisition route.
 - The full computational reproduction remains **not started**.
 
