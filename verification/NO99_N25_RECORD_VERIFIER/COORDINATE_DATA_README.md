@@ -25,3 +25,6 @@ This is a verified constructive witness. It does not itself prove the upper
 bound, establish the formal association between this coordinate file and
 rank 397525108, or reproduce the authors' search. The rank-to-coordinate
 crosswalk remains to be checked against the paper's tile-boundary convention.
+
+
+The user also supplied a scan of journal p. 456. It visually confirms that the n=25 row prints rank 397525108 with the same 36-bit, 25-one string as the author-hosted `25` listing. The earlier 38-bit string was a machine text-extraction artefact.
