@@ -107,3 +107,16 @@ However, the coordinate file contains no rank or tile-assignment metadata. NO99 
 - Full NO99 computational reproduction: **not started**.
 
 The new coordinate verifier and user-supplied data snapshot are preserved in the verifier folder. The next critical external source task is still obtaining Proceedings [17] and confirming the original `25.dat` source identity.
+
+
+## 8. Coordinate-to-rank crosswalk recovered (2026-12-04)
+
+The coordinate file can be linked to the printed rank 397525108 under one explicit representative tile assignment.
+
+NO99 uses a 6×6 tiling for n=25 and says the first bit is the lower-left tile, proceeding across the bottom row and then upward. The uploaded point set has each coordinate in {0, 1/4, 1/2, 3/4, 1}. Assign these coordinate levels to tile indices {0, 1, 2, 4, 5} respectively, choosing the lower-index adjacent tile at the internal boundary 1/2 (left for x, bottom for y). This selects the Cartesian product of the five row and five column indices. Flattening the 6×6 matrix in the paper's order produces:
+
+`111011111011111011000000111011111011`
+
+The inverse-lex/combinadic rank of this 36-bit string is exactly 397525108. The exact verifier now performs this crosswalk from the uploaded coordinate data and checks the output bit string and rank.
+
+This is a **representative assignment** for the boundary points, not a claim that those points geometrically belong to only one tile. NO99 explicitly notes that n=25 optimal configurations have points on tile boundaries and that different combinations converge to the same packing. The formal search must account for those alternatives; the full algorithm and proof in Proceedings [17] remain to be examined.
