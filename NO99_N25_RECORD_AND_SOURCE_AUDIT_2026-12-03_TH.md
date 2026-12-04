@@ -152,3 +152,22 @@ Source support:
 The verifier now implements the inverse combinadic decoder as well as the forward rank function. It can check both directions: a listed bit string produces its printed rank, and the printed rank decodes back to exactly the listed bit string. The unit tests also check the paper's 3 × 3 example, the first n=25 author-list record, and rejection of an out-of-range rank.
 
 The updated rank/unrank logic was executed against the full frozen 136-record snapshot in the repository. All 136 rows passed: 136 unique ranks, 136 unique bit strings, all strings length 36 and weight 25, all forward rank checks passed, all 136 unrank operations recovered the exact original string, ranks strictly increased, endpoints matched, and the footer was 75,112,674. The 3 × 3 example also passed. This completes the two-way consistency check for the repository snapshot. It does not yet verify a byte-for-byte download of the author's original `25` file.
+
+
+## Uploaded page 456 and coordinate data — 2026-12-04
+
+The user supplied a clear image of printed page 456. The printed n=25 row reads rank `397525108` and binary string `111011111011111011000000111011111011`. This is exactly 36 bits, contains 25 ones, and agrees with the author-hosted `25` record and its combinadic rank. The earlier 38-bit output was a PDF text-extraction artefact, not a demonstrated print error.
+
+The user also supplied a 928-byte ASCII file under the upload name `25.dat.pac`. It has header 25 followed by 25 coordinate pairs. It matches the byte size listed for the author's `25.dat`, but byte-for-byte identity with the remote file is not proven because the direct URL remains inaccessible.
+
+An exact-rational verifier now confirms:
+- 25 distinct points in the unit square;
+- the complete 5 × 5 quarter-grid;
+- all 300 unordered pairs checked;
+- minimum squared distance 1/16, hence minimum distance 1/4;
+- 40 pairs attain the minimum;
+- via the NO99 relation r=d/(2d+2), the corresponding circle radius is 1/10 and mapped minimum centre separation is 1/5.
+
+This is a verified constructive witness, not a reproduction of the elimination search or an independent proof of the upper bound. The coordinate file itself contains no rank metadata; the formal mapping between its point set and the 36-bit combination's tile selection remains to be checked against the exact boundary convention and Proceedings [17].
+
+Full details: [NO99_N25_UPLOADED_SOURCE_AUDIT_2026-12-04_TH.md](NO99_N25_UPLOADED_SOURCE_AUDIT_2026-12-04_TH.md).
