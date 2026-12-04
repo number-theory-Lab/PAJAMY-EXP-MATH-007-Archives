@@ -10,52 +10,69 @@
 - The proceedings paper [17] is bibliographically identified, but its full text has not yet been acquired or read. The user has already sent the author an email requesting it and asking about `25.dat`.
 - A machine-extracted string in the NO99 Appendix p.456 appears inconsistent with the first author-list rank/string pair. This remains unresolved until the original printed page image or author confirmation is obtained.
 
-## Next actions, in order
+## Current action status and remaining steps — updated 2026-12-04
 
-### A. Close the rank/string source discrepancy
+### A. Printed Appendix rank/string discrepancy
+<badge>Completed</badge>
 
-1. Obtain a clear image/scan of NO99 journal p.456.
-2. Inspect the n=25 example adjacent to rank 397525108, checking exact character count and 1-bit count.
-3. Compare it with the first record of the author-hosted `25` file and the independently unranked result.
-4. Record whether the mismatch is a text-extraction artefact or a printed typographical issue. Do not silently edit either source.
+The user supplied a clear scan of page 456. The printed n=25 row is rank `397525108` with the 36-bit string `111011111011111011000000111011111011`, containing 25 ones. It matches the author-hosted `25` listing. The earlier 38-bit output was a PDF text-extraction artefact, not a demonstrated print typo. No further action is needed on this item.
 
-### B. Re-run the verifier against original raw source
+### B. Verify the 136 rank/string records
+<badge>Completed on repository snapshot; raw-source identity pending</badge>
 
-1. Obtain an actual byte-for-byte download of author-hosted `25`, not a rendered/transcribed copy.
-2. Save the raw file and record its SHA-256, URL, retrieval date, and byte size.
-3. Run `verify_no99_n25_records.py` and `test_no99_rank.py` against the raw source file.
-4. Confirm the same 136-row rank/unrank, uniqueness, order, format, and footer checks pass on the byte-for-byte source copy.
-5. Compare its SHA-256 and bytes with the frozen repository snapshot; explain any difference before accepting the snapshot as faithful.
-6. Preserve raw input, verifier version, logs, and output as a separate verification package.
+The frozen 136-row listing passes:
+- all strings are 36 bits with Hamming weight 25;
+- 136 unique ranks and 136 unique strings;
+- strictly increasing rank order;
+- every forward combinadic rank matches;
+- every rank unpacks to the exact original string;
+- the first/last ranks and footer match.
 
-### C. Inspect `25.dat`
+The 136 rows have also been compared against the full D4-canonical boundary-assignment family reconstructed from the coordinate witness: 0 missing, 0 extra, 0 rank mismatches.
 
-1. Obtain the 928-byte file from a reliable download route or from the author.
-2. Determine its encoding, record structure, and relation to `25`.
-3. Do not infer its purpose from filename or size.
-4. Build a parser only after the file format is understood; cross-check any decoded content against the 136 records.
+Still pending: obtain a byte-for-byte download of the author's remote `25` page/file, record its SHA-256, and compare it with the frozen snapshot. The current snapshot was transcribed from the author-hosted rendered text page, not saved as a direct raw download.
+
+### C. Inspect and verify `25.dat`
+<badge>Coordinate verification completed; remote identity pending</badge>
+
+The user supplied `25.dat.pac`, a 928-byte ASCII text file with a header `25` and 25 coordinate pairs. Its size matches the directory listing for the author's `25.dat`, but byte-for-byte identity is not confirmed.
+
+Exact-rational verification confirms:
+- 25 distinct points in the unit square;
+- exactly the full 5×5 quarter-grid;
+- all 300 unordered pairs checked;
+- minimum distance exactly 1/4, with 40 pairs attaining it;
+- via the NO99 correspondence, a circle-packing witness of radius 1/10.
+
+The coordinate-to-tile crosswalk is now reconstructed. The 9 boundary-ambiguous points give 1024 representative assignments; Burnside's lemma gives 136 D4 orbits, and all 136 canonical representatives match the author's list exactly. See [the orbit reconstruction report](NO99_N25_BOUNDARY_ORBIT_RECONSTRUCTION_2026-12-04_TH.md).
+
+Still pending: confirm whether the uploaded 928-byte file is byte-for-byte the remote original, preferably using a direct source download or author confirmation.
 
 ### D. Obtain and study Proceedings [17]
+<badge color="warning">Main remaining research blocker</badge>
 
 Exact citation:
 
 K. J. Nurmela and P. R. J. Östergård, “Optimal packings of equal circles in a square,” in Y. Alavi, D. R. Lick, and A. Schwenk (eds.), *Combinatorics, Graph Theory, and Algorithms*, Vol. II, New Issues Press, Kalamazoo, 1999, pp. 671–680. ISBN 093282675X.
 
-The Aalto research portal confirms the chapter and pages 671–680. A Japanese union catalogue identifies holdings of Vol. II at Osaka University and Nagoya University. A request to the user's school/university librarian for interlibrary loan or document delivery is an appropriate parallel route while the author's email reply is pending.
+The user has already sent the author an email requesting the paper and asking about `25.dat`; do not send it again without a new request. A teacher or librarian can request pages 671–680 via interlibrary loan/document delivery.
 
-Read in particular the one-direction rectangular quantization, elimination process, induction argument, error assumptions, and proof conditions invoked by NO99 §2.5 / Theorem 3.
+Read the one-direction rectangular quantization method, elimination procedure, induction argument, numerical error assumptions, and proof conditions cited by NO99 §2.5 / Theorem 3. Then create a method crosswalk between the proceedings version and the later polygon-reduction algorithm in the journal article.
 
-### E. Reproduction gate — not yet started
+### E. Computational reproduction gate — still closed
 
-Do not start the computational reproduction until A–D have been resolved enough to establish:
+A partial reconstruction is complete: rank/unrank verification, the coordinate witness, and the entire 1024-to-136 D4 boundary-assignment reconstruction. This is **not** the reproduction of the initial elimination of 75,112,674 combinations.
 
-- authoritative input files and exact encodings;
-- the complete method and proof hypotheses;
-- the role of `25.dat` and all 136 combinations;
-- the numerical precision/error policy;
-- the exact meaning of each reported count and surviving state.
+Do not start the full search reproduction until Proceedings [17] has been read and the authoritative input format, algorithm hypotheses, numerical precision policy, and role of all input files have been documented.
 
-After the gate is met, define a separate work package focused first on the n=25 computation, with staged reproduction of rank enumeration, symmetry reduction, the initial 75,112,674-combination elimination to 136 survivors, advanced elimination, and the local-to-global optimality argument. Each stage must have its own inputs, deterministic outputs, logs, and independent checks.
+The eventual separate reproduction work package should stage:
+1. rank/unrank and symmetry enumeration;
+2. initial elimination from 75,112,674 combinations to 136 survivors;
+3. advanced elimination and subcase handling;
+4. one-direction rectangular elimination in the error-square stage;
+5. local-to-global comparison of all remaining combinations.
+
+Each stage needs deterministic inputs, exact logs, independent checks, and a clearly stated claim boundary.
 
 ## What the user can do now
 
