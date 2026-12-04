@@ -45,3 +45,13 @@ listing only. It does not reproduce the authors' 75,112,674-combination
 search, prove the list is exhaustive, or by itself prove the global theorem.
 The separate 25.dat file (listed as 928 bytes in the author's directory) has
 not yet been retrieved or audited.
+
+
+## Coordinate data
+
+The uploaded `25.dat.pac` content and the exact verifier are documented in
+[COORDINATE_DATA_README.md](COORDINATE_DATA_README.md). The saved text snapshot
+is `25.dat.user_supplied.txt`; it is labelled user-supplied because the direct
+remote `25.dat` URL could not be retrieved byte-for-byte. The coordinate
+verifier confirms the full 5x5 quarter-grid witness with minimum distance 1/4
+using exact rational arithmetic.
