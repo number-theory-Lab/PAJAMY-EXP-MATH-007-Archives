@@ -104,11 +104,13 @@ This establishes the structural coordinate-to-list crosswalk. It does not reprod
 - Appendix page 456 rank/string discrepancy: **closed** by direct visual inspection of the supplied image.
 - 136-row rank/unrank verification on the frozen `25` snapshot: **pass, 136/136**.
 - Uploaded coordinate data `25.dat.pac`: **exact geometry verification passed**.
-- Byte-for-byte identity of the uploaded file with remote `25.dat`: **not confirmed**; only name/format/size are consistent with the author directory entry.
+- Coordinate-to-rank representative assignment: **verified**.
+- Full 136-record D4 orbit reconstruction: **verified; 136/136 exact match**.
+- Byte-for-byte identity of the uploaded file with remote `25.dat`: **not confirmed**; its 928-byte size matches the directory listing.
 - Proceedings [17]: **still pending**.
 - Full NO99 computational reproduction: **not started**.
 
-The new coordinate verifier and user-supplied data snapshot are preserved in the verifier folder. The next critical external source task is still obtaining Proceedings [17] and confirming the original `25.dat` source identity.
+The coordinate data, both verifiers, run logs, and reconstruction report are preserved in the repository. The main remaining external proof-source task is obtaining Proceedings [17].
 
 
 ## 8. Coordinate-to-rank crosswalk recovered (2026-12-04)
