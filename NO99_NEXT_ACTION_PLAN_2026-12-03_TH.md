@@ -85,3 +85,17 @@ Therefore, reading [17] is necessary for the correctness basis of the final-stag
 Theorem 3 has explicit numerical hypotheses: dlow + 2*d0 + e < dn, and the active areas must be reduced to fit in smaller squares of side q*r for some 0 < q < 1. The article explicitly states that this proves only local optimality within the original error squares; the best solutions from several remaining combinations must still be compared for global optimality.
 
 This clarification is now part of the pre-reproduction gate.
+
+
+## Evidence received from user — 2026-12-04
+
+Two outstanding inputs have now been supplied:
+
+1. **Journal p.456 image:** the n=25 printed rank/string row is visually confirmed as rank 397525108 with the 36-bit, 25-one string `111011111011111011000000111011111011`. The earlier extracted 38-bit string was an extraction artefact. This discrepancy is closed.
+2. **Coordinate file:** the user uploaded `25.dat.pac`, 928 bytes, ASCII, containing a header and 25 coordinate pairs. Exact-rational verification passed: the points are precisely the full 5×5 quarter-grid in the unit square, with minimum distance 1/4 across 300 checked pairs. This is a constructive witness.
+
+Remaining work before reproduction:
+- The uploaded file's 928-byte size matches the remote directory listing for `25.dat`, but byte-for-byte identity with the remote author file remains unconfirmed.
+- The coordinate file has no rank field; its formal crosswalk to rank 397525108 and the 6×6 tile-combination boundary convention remains unverified.
+- Proceedings [17] has still not been obtained/read. The previously sent author email and an interlibrary request remain the acquisition route.
+- The full computational reproduction remains **not started**.
