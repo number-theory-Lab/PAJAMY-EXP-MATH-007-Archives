@@ -91,3 +91,7 @@ Each ZIP is preserved as a versioned package. Where included, checksums, manifes
 **Suggested GitHub repository description**
 
 `P.A.R.A.M.Y EXP-MATH-007 mathematical research archive: proofs, exact certificates, computational validation, and version history (V0.1–V0.23).`
+## n=25 D4 boundary-orbit reconstruction
+
+The uploaded coordinate witness generates 1024 possible boundary tile assignments; Burnside's lemma gives 136 D4 orbits. All 136 canonical representatives match the author-hosted `25` listing exactly. See [the reconstruction report](NO99_N25_BOUNDARY_ORBIT_RECONSTRUCTION_2026-12-04_TH.md) and [the verifier](verification/NO99_N25_RECORD_VERIFIER/verify_no99_n25_boundary_assignments.py). This is not a reproduction of the 75,112,674-combination elimination stage.
+
