@@ -15,15 +15,25 @@ Pairs attaining minimum: 40
 All points inside unit square: True
 All points on quarter grid: True
 Exactly the full 5x5 quarter-grid: True
+Representative 6x6 tile bit string: 111011111011111011000000111011111011
+Inverse-lex rank of tile string: 397525108
 Circle radius via NO99 correspondence: 1/10
 Mapped minimum centre distance: 1/5
 Mapped centres inside [r,1-r]^2: True
 Mapped circles pairwise non-overlapping: True
 
-PASS: exact coordinate-witness checks succeeded.
+PASS: exact coordinate-witness and representative tile/rank crosswalk checks succeeded.
+
+Tile-boundary convention:
+At x=1/2 and y=1/2, each point lies on an internal boundary of the 6x6
+tiling. For this representative combination, assign the point to the
+lower-index adjacent tile (left/bottom). The paper notes that boundary points
+are shared and that different combinations can converge to the same n=25
+packing. This run verifies this explicit representative assignment, not all
+boundary-assignment variants.
 
 Claim boundary:
-This validates the supplied 25-point witness only. It is not a byte-for-byte
-comparison with the remote author file, does not establish the formal rank-to-
-coordinate tile assignment, and does not reproduce the NO99 75,112,674-
-combination elimination search or prove the global upper bound.
+This validates the supplied 25-point witness and its one representative
+tile/rank encoding. It is not a byte-for-byte comparison with the remote author
+file, does not reproduce the 75,112,674-combination search, and does not prove
+the global upper bound.
