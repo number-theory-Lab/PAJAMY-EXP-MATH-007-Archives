@@ -120,3 +120,25 @@ NO99 uses a 6×6 tiling for n=25 and says the first bit is the lower-left tile, 
 The inverse-lex/combinadic rank of this 36-bit string is exactly 397525108. The exact verifier now performs this crosswalk from the uploaded coordinate data and checks the output bit string and rank.
 
 This is a **representative assignment** for the boundary points, not a claim that those points geometrically belong to only one tile. NO99 explicitly notes that n=25 optimal configurations have points on tile boundaries and that different combinations converge to the same packing. The formal search must account for those alternatives; the full algorithm and proof in Proceedings [17] remain to be examined.
+
+
+## 9. Full 136-record D4 orbit match (2026-12-04)
+
+A complete boundary-assignment enumeration was performed using the 25 coordinate points. The 9 tile-boundary points produce 1024 representative assignments (eight points with two adjacent tiles each and the centre with four choices). All assignments have 25 distinct selected tiles.
+
+The eight D4 fixed-assignment counts are:
+`[1024, 0, 0, 0, 0, 0, 32, 32]`.
+Burnside therefore gives exactly
+[
+(1024+32+32)/8=136
+]
+symmetry orbits.
+
+Selecting the minimum inverse-lex rank from each D4 orbit gives 136 canonical representatives. Comparing them against the actual 136 records in the frozen author-hosted `25` listing gives:
+- missing records: 0;
+- extra records: 0;
+- rank mismatches: 0.
+
+Thus the 136 records are exactly the D4-canonical boundary-assignment representatives of the uploaded 5×5 coordinate witness. This is a strong structural reconstruction of the final 136-record family and aligns with the paper's Appendix statement about choosing one of nine marked boundary tiles and using Burnside's lemma.
+
+It still does **not** reproduce the elimination of 75,112,674 initial combinations or certify the Proceedings [17] reduction algorithm. See [NO99_N25_BOUNDARY_ORBIT_RECONSTRUCTION_2026-12-04_TH.md](NO99_N25_BOUNDARY_ORBIT_RECONSTRUCTION_2026-12-04_TH.md).
