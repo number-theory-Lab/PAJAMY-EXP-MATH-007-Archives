@@ -9,13 +9,15 @@ from __future__ import annotations
 import argparse
 from fractions import Fraction
 from itertools import combinations
-from math import isqrt
+from math import comb, isqrt
 from pathlib import Path
 import hashlib
 import sys
 
 EXPECTED_N = 25
 EXPECTED_MIN_DISTANCE_SQUARED = Fraction(1, 16)
+EXPECTED_TILE_BITS = "111011111011111011000000111011111011"
+EXPECTED_TILE_RANK = 397_525_108
 EXPECTED_GRID = {
     (Fraction(i, 4), Fraction(j, 4))
     for i in range(5)
@@ -63,6 +65,39 @@ def parse_points(path: Path):
     return raw, n, points
 
 
+def crosswalk_to_6x6_tiles(points):
+    """Assign each quarter-grid coordinate to one representative 6x6 tile.
+
+    At the internal 6x6 grid line x=1/2 or y=1/2, choose the lower-index
+    adjacent tile. Geometrically, boundary points are shared with adjacent
+    tiles as discussed in NO99; this chooses one representative assignment.
+    """
+    coordinate_to_tile = {
+        Fraction(0): 0,
+        Fraction(1, 4): 1,
+        Fraction(1, 2): 2,  # choose left/bottom adjacent tile
+        Fraction(3, 4): 4,
+        Fraction(1): 5,
+    }
+    bits = ["0"] * 36
+    for x, y in points:
+        if x not in coordinate_to_tile or y not in coordinate_to_tile:
+            raise ValueError("point does not lie on a supported quarter-grid coordinate")
+        col = coordinate_to_tile[x]
+        row = coordinate_to_tile[y]
+        index = row * 6 + col  # lower-left first, then across each row
+        if bits[index] == "1":
+            raise ValueError("two points assigned to the same representative tile")
+        bits[index] = "1"
+    return "".join(bits)
+
+
+def inverse_lex_rank(bits: str) -> int:
+    """Rank a fixed-weight binary string in the inverse-lex/colex order."""
+    positions = [i for i, bit in enumerate(bits) if bit == "1"]
+    return sum(comb(i, j) for j, i in enumerate(positions, start=1))
+
+
 def verify(path: Path) -> int:
     try:
         raw, n, points = parse_points(path)
@@ -96,6 +131,17 @@ def verify(path: Path) -> int:
         for x, y in points
     )
     full_grid = set(points) == EXPECTED_GRID
+    try:
+        tile_bits = crosswalk_to_6x6_tiles(points)
+        tile_rank = inverse_lex_rank(tile_bits)
+    except ValueError as exc:
+        tile_bits = None
+        tile_rank = None
+        errors.append(f"6x6 tile crosswalk failed: {exc}")
+    if tile_bits != EXPECTED_TILE_BITS:
+        errors.append(f"tile bit string mismatch: {tile_bits}")
+    if tile_rank != EXPECTED_TILE_RANK:
+        errors.append(f"tile rank mismatch: {tile_rank}")
 
     # For point spread d=1/4, NO99's correspondence gives circle radius
     # r=d/(2d+2)=1/10. The affine map shrinks [0,1]^2 to [r,1-r]^2.
@@ -138,6 +184,8 @@ def verify(path: Path) -> int:
     print(f"All points inside unit square: {all(0 <= x <= 1 and 0 <= y <= 1 for x, y in points)}")
     print(f"All points on quarter grid: {all_quarter_grid}")
     print(f"Exactly the full 5x5 quarter-grid: {full_grid}")
+    print(f"Representative 6x6 tile bit string: {tile_bits}")
+    print(f"Inverse-lex rank of tile string: {tile_rank}")
     print(f"Circle radius via NO99 correspondence: {radius}")
     print(f"Mapped minimum centre distance: {mapped_d}")
     print(f"Mapped centres inside [r,1-r]^2: {centers_inside}")
@@ -151,8 +199,9 @@ def verify(path: Path) -> int:
 
     print("\nPASS: exact coordinate-witness checks succeeded.")
     print(
-        "LIMIT: this validates the supplied 25-point witness, not the global "
-        "upper bound, the 136-combination list, or the NO99 search."
+        "LIMIT: this validates the supplied 25-point witness and one explicit "
+        "representative tile assignment. It does not reproduce the global "
+        "elimination search or prove the upper bound."
     )
     return 0
 
