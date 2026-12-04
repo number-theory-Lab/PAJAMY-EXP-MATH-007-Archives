@@ -55,3 +55,14 @@ is `25.dat.user_supplied.txt`; it is labelled user-supplied because the direct
 remote `25.dat` URL could not be retrieved byte-for-byte. The coordinate
 verifier confirms the full 5x5 quarter-grid witness with minimum distance 1/4
 using exact rational arithmetic.
+
+
+## D4 boundary-assignment reconstruction (2026-12-04)
+
+A new exact enumeration reconstructs the n=25 optimal tile-combination family from the uploaded coordinate set. Nine points lie on 6×6 tile boundaries (eight points with two adjacent-tile choices and the centre with four), producing 1024 representative tile assignments. Under D4 symmetry the fixed counts are [1024, 0, 0, 0, 0, 0, 32, 32], so Burnside gives (1024+32+32)/8 = 136 orbits.
+
+The 136 canonical representatives, selected by minimum inverse-lex rank in each orbit, match the author-hosted `25` listing exactly: 0 missing, 0 extra, 0 rank mismatches. One lower/left representative gives `111011111011111011000000111011111011`, rank 397525108.
+
+See [the reconstruction report](../../NO99_N25_BOUNDARY_ORBIT_RECONSTRUCTION_2026-12-04_TH.md), [the Python verifier](verify_no99_n25_boundary_assignments.py), and [the run log](25_boundary_orbit_run_2026-12-04.txt).
+
+This explains and checks the 136-record surviving boundary-assignment family, but does not reproduce the 75,112,674-combination elimination stage or prove its correctness.
