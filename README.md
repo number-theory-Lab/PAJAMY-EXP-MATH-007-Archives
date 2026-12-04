@@ -56,6 +56,10 @@ The n=25 list verifier now also has a source-grounded test for the inverse-lexic
 
 See [NO99_NEXT_ACTION_PLAN_2026-12-03_TH.md](NO99_NEXT_ACTION_PLAN_2026-12-03_TH.md) for the ordered steps to resolve the Appendix rank/string discrepancy, obtain raw source data and proceedings [17], and define the reproduction gate.
 
+## NO99 n=25 uploaded-source verification (2026-12-04)
+
+The user-provided scan of journal p. 456 resolves the earlier rank/string text-extraction discrepancy: the printed n=25 string is 36 bits with 25 ones and matches rank 397525108 in the author-hosted listing. The uploaded `25.dat.pac` is 928 bytes of ASCII coordinate data and passes a new exact-rational verifier as a 25-point 5x5 quarter-grid witness with minimum separation 1/4. See [the source audit](NO99_N25_UPLOADED_SOURCE_AUDIT_2026-12-04_TH.md). Remote byte-for-byte identity of the uploaded `25.dat` copy remains unconfirmed, and Proceedings [17] remains pending.
+
 ## Important separation of project lines
 
 This repository is an archive with EXP-MATH-007 as its main research line. Some uploaded supporting packages are separate historical workstreams and must not be merged into the EXP-MATH-007 theorem statements:
