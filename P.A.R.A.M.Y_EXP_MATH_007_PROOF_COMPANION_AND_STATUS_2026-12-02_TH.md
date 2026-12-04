@@ -513,3 +513,14 @@ V0.20 เพิ่ม finite rational point sets T8–T16. verifier ใช้ Fr
 ## บันทึกเพิ่มเติม: inverse combinadic (unranking)
 
 Verifier เพิ่มการถอด rank กลับเป็น binary string แล้ว เพื่อให้ตรวจสอบไป–กลับได้ ไม่ใช่ตรวจเฉพาะ string → rank. ทดสอบผ่านกับตัวอย่าง 3 × 3 ใน NO99 §3, ระเบียนแรกของ n=25 และกรณี rank นอกช่วงที่ต้องถูกปฏิเสธ. การทดสอบเฉพาะเหล่านี้ผ่านใน Python; การรัน end-to-end 136 รายการด้วยเวอร์ชันใหม่ยังต้องดำเนินการอีกครั้งกับไฟล์ต้นฉบับที่ดาวน์โหลดมาโดยตรง.
+
+
+## Uploaded evidence update — 2026-12-04
+
+หน้า 456 ที่ผู้ใช้ส่งมาแสดง binary string ของ n=25 เป็น `111011111011111011000000111011111011` ตรงกับรายการ `25` ยาว 36 บิต มีเลข 1 จำนวน 25 ตัว และ rank 397525108. ความคลาดเคลื่อน 38 บิตก่อนหน้าเกิดจาก PDF text extraction ไม่ใช่ข้อผิดพลาดที่เห็นในฉบับพิมพ์
+
+ไฟล์ `25.dat.pac` ที่ผู้ใช้อัปโหลดมีเนื้อหา ASCII ขนาด 928 bytes: header 25 และพิกัด 25 จุด. ตรวจด้วย Fraction แบบ exact ครบ 300 คู่ ได้ชุดจุด 5×5 quarter-grid, ระยะห่างต่ำสุด 1/4 และมี 40 คู่ที่ระยะต่ำสุด. เมื่อใช้ความสัมพันธ์ของ NO99 จะได้วงกลมรัศมี 1/10 และระยะศูนย์กลางต่ำสุด 1/5. นี่เป็น constructive witness ที่ตรวจได้ แต่ยังไม่ใช่ global upper-bound proof หรือ computational reproduction.
+
+ไฟล์ที่ผู้ใช้อัปโหลดมีขนาดเท่ากับ entry `25.dat` ใน directory ของผู้เขียน แต่ยังไม่ยืนยัน byte-for-byte identity. นอกจากนี้ยังไม่ยืนยัน formal crosswalk จากพิกัดไปยัง 36-bit tile combination เพราะต้องพิจารณาการนับจุดบน tile boundary และอ่าน Proceedings [17].
+
+ดูรายงาน [NO99_N25_UPLOADED_SOURCE_AUDIT_2026-12-04_TH.md](NO99_N25_UPLOADED_SOURCE_AUDIT_2026-12-04_TH.md).
