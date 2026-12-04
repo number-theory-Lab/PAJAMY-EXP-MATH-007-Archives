@@ -99,3 +99,19 @@ Remaining work before reproduction:
 - The coordinate file has no rank field; its formal crosswalk to rank 397525108 and the 6×6 tile-combination boundary convention remains unverified.
 - Proceedings [17] has still not been obtained/read. The previously sent author email and an interlibrary request remain the acquisition route.
 - The full computational reproduction remains **not started**.
+
+
+## Final status refinement after exact file inspection — 2026-12-04
+
+The page-456 discrepancy is closed: the user's scan shows the printed 36-bit string matching the author-hosted list.
+
+The user-uploaded `25.dat.pac` has been parsed as ASCII and exactly verified. It is a 25-point configuration equal to the full 5×5 quarter-grid. All 300 point pairs were checked with rational arithmetic; the minimum distance is exactly 1/4. Through the point-spreading/circle-packing correspondence in NO99 this gives a circle-packing witness with radius 1/10. A run log and verifier are in the folder. Its 928-byte size matches the listed remote `25.dat` size, but direct byte-for-byte identity remains unconfirmed.
+
+The current next actions are therefore narrowed to:
+
+1. Obtain and read Proceedings [17] (still the main proof-of-correctness blocker).
+2. Confirm whether the uploaded 928-byte file is the direct original `25.dat` from the author's directory; if possible compare a separately downloaded original's SHA-256 with `1e73d731a989facabc35703fb755f8d23569c6e072678320306f44d858beb0fc`.
+3. With the boundary convention and Proceedings [17] in hand, document the formal crosswalk from the 25 coordinate points to rank 397525108 / its 6×6 tile combination. The geometric agreement is strong but the formal tile assignment has not yet been certified.
+4. Keep the full reproduction gate closed until the source proof and exact input interpretation are available.
+
+No need to resend the page image. The remaining external acquisition step is the proceedings paper; the user may already have sent the author email, so do not send another without a new request.
