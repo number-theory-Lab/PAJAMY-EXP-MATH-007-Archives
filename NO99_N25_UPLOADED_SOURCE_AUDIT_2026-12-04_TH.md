@@ -62,34 +62,34 @@ Thus the uploaded coordinate file is an exact constructive witness for 25 points
 
 ## 5. Conversion to equal-circle packing
 
-The journal article defines the point-spreading quantity (d_n) and gives the correspondence
+The journal article defines the point-spreading quantity \(d_n\) and gives the correspondence
 
-[
+\[
 r_n=\frac{d_n}{2d_n+2}.
-]
+\]
 
-For the verified witness, (d=1/4), so
+For the verified witness, \(d=1/4\), so
 
-[
+\[
 r=\frac{1/4}{2(1/4)+2}=\frac{1}{10}.
-]
+\]
 
-The affine map from point coordinates ((x,y)) to circle centres is
+The affine map from point coordinates \((x,y)\) to circle centres is
 
-[
+\[
 (x,y)\longmapsto
 \left(\frac{1}{10}+\frac45x,\;
       \frac{1}{10}+\frac45y\right).
-]
+\]
 
 Under this map:
-- every centre lies in ([1/10,9/10]^2);
-- the minimum centre separation is exactly (1/5);
-- the circle diameter is (1/5).
+- every centre lies in \([1/10,9/10]^2\);
+- the minimum centre separation is exactly \(1/5\);
+- the circle diameter is \(1/5\).
 
-Therefore the mapped 25 equal circles of radius (1/10) lie inside the unit square and are pairwise non-overlapping. This directly verifies a 25-circle packing witness.
+Therefore the mapped 25 equal circles of radius \(1/10\) lie inside the unit square and are pairwise non-overlapping. This directly verifies a 25-circle packing witness.
 
-The witness establishes the constructive lower bound (d_{25}\ge1/4) (equivalently (r_{25}\ge1/10)). It does not prove the global upper bound by itself; that requires the independent optimality proof / upper-bound result in the literature.
+The witness establishes the constructive lower bound \(d_{25}\ge1/4\) (equivalently \(r_{25}\ge1/10\)). It does not prove the global upper bound by itself; that requires the independent optimality proof / upper-bound result in the literature.
 
 ## 6. Relation to rank 397525108: current boundary
 
