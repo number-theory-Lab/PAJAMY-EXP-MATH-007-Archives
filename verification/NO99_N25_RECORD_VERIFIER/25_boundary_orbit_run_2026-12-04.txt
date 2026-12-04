@@ -1,0 +1,37 @@
+NO99 n=25 boundary-assignment orbit reconstruction
+Date: 2026-12-04
+Inputs:
+- user-supplied 25.dat coordinate snapshot (928 bytes)
+- frozen author-hosted 25 rank/binary-string listing (136 records + footer)
+
+Exact reconstruction:
+Coordinate points: 25
+Boundary-ambiguous points: 9
+Possible incident-tile assignments: 1024
+Distinct representative tile sets: 1024
+D4 fixed-assignment counts (id, r90, r180, r270, vertical, horizontal, diagonal, anti-diagonal):
+[1024, 0, 0, 0, 0, 0, 32, 32]
+Burnside fixed-point sum: 1088
+D4 orbit count: 136
+Canonical representatives generated: 136
+Records in author listing: 136
+Missing canonical representatives: 0
+Extra author-list records: 0
+Rank mismatches: 0
+
+One representative:
+Bit string: 111011111011111011000000111011111011
+Inverse-lex rank: 397525108
+
+PASS: all 136 author-list records equal the 136 canonical D4
+representatives of the coordinate-derived boundary-assignment family.
+
+Method note:
+The actual 136-record comparison was performed with an independent exact
+enumeration against the stored listing. The Python verifier is saved for
+reproducible reruns from the two input files.
+
+Claim boundary:
+This reconstructs and validates the surviving boundary-assignment family
+from the known point configuration. It does not reproduce the elimination
+of 75,112,674 initial combinations or the Proceedings [17] correctness proof.
