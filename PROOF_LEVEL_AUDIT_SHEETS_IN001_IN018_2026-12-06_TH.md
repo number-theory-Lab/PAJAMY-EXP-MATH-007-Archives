@@ -306,7 +306,11 @@ N\pi/4\le24
 \quad\Longrightarrow\quad
 N\le\frac{96}{\pi}.
 \]
-เนื่องจาก \(\pi>96/31\), จึง \(96/\pi<31\). และ N เป็นจำนวนเต็ม ได้ \(N\le30\).
+จากทฤษฎีบทพื้นที่จานขยายได้ \(N\le96/\pi\). ต้นฉบับ V0.3 ใช้ขอบเขต \(\pi>31/10\), ซึ่งได้จากเส้นรอบรูปของ regular 12-gon ที่จารึกในวงกลมหน่วย:
+\[
+\pi>12\sin(15^\circ)=3(\sqrt6-\sqrt2)>\frac{31}{10}.
+\]
+สำหรับอสมการสุดท้าย: \(3(\sqrt6-\sqrt2)>31/10\) เทียบเท่ากับ \(\sqrt6-\sqrt2>31/30\); เมื่อยกกำลังสองและจัดรูป จะเทียบเท่ากับ \(6239/900>4\sqrt3\), และยกกำลังสองอีกครั้งได้ \(38,925,121>38,880,000\). ดังนั้น \(\pi>31/10>96/31\), เพราะ \(31^2=961>960=96\cdot10\). จึง \(96/\pi<31\). เพราะ N เป็นจำนวนเต็ม ได้ \(N\le30\).
 
 ## 4. เงื่อนไขที่อนุญาตให้ใช้
 
@@ -347,6 +351,9 @@ N\le\frac{96}{\pi}.
 - q=8: finite-grid optimum เท่ากับ 24
 - q=12: finite-grid optimum เท่ากับ 24 และ solver รายงาน MIP gap 0
 - q=16: มี exact weighted midpoint-clique cover จำนวน 644 cliques ให้ upper bound 24; มี witness 24 จุด จึงได้ finite-grid optimum เท่ากับ 24
+
+
+**ลำดับเหตุการณ์ที่ต้องแยก:** q=8 และ q=12 ได้สถานะ OPTIMAL จาก HiGHS บนกริดของตน; q=16 ใน V0.4 ยังเป็น INCONCLUSIVE เพราะการแก้ MILP ถูกหยุดก่อนมีสถานะสุดท้าย. ผล q=16 = 24 เกิดขึ้นภายหลังใน V0.6 จาก exact weighted clique-cover certificate ไม่ใช่จาก run q=16 ที่ถูกตัดกลางทางใน V0.4.
 
 ## 2. นิยามและสมมติฐาน
 
@@ -410,6 +417,8 @@ certificate q=16 มี 644 cliques, น้ำหนักรวม 24 และ
 
 - q=8/q=12: finite-grid MILP/solver result; ตรวจ log และ MIP gap 0 ของ q=12
 - q=16: exact_clique_cover_certificate_q16.json, 644-clique weighted certificate และ witness
+- V0.6 `verify_exact_certificate.py` ใช้ Python standard library และ `Fraction` ตรวจ 3,432 candidates, 644 weighted midpoint cliques, 101,936 memberships, minimum exact coverage 1, zero undercovered candidates, total exact weight 24 และ 24-point witness ที่ผ่าน 276 คู่; archived result JSON บันทึก PASS.
+- V0.4 `EXECUTION_LOG.txt` และ refinement `GRID_SEARCH_LOG.txt` ระบุชัดว่า q=16 full MILP ยัง INCONCLUSIVE; ห้ามนำ log นั้นไปกล่าวว่า q16 ได้ optimum 24.
 - V0.5: D4 symmetry, clique constraints และ spatial branching methods
 - V0.7: FINITE_GRID_PROOF_Q16.md บันทึกการจำกัด scope และ rational counterexample ต่อการใช้แบบ continuous
 - ชื่อและรุ่น solver ที่ใช้ใน q=8/q=12 ต้องยืนยันจาก package run logs ก่อน final reproducibility claim
