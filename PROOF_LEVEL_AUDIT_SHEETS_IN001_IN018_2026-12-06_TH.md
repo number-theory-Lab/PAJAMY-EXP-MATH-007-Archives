@@ -1823,7 +1823,7 @@ N^*(s,r)=24.
 | IN-011 | triangulation/perimeter bounds | retained | coarse; verify h convention with source |
 | IN-012 | cut-perimeter counterexample | retained | C24-specific negative result |
 | IN-013 | one-flip/cycle results | retained | local/finite only; attach exact cycle/flip records |
-| IN-014 | convex-hull containment | open | line-by-line inequalities and all cases need source audit |
+| IN-014 | convex-hull containment | retained | proof audited line by line; Oler hypotheses checked; V0.16 verifier logic rerun |
 | IN-015 | P25-UB | retained | imported NO99; not independently rerun |
 | IN-016 | P25-EQ | retained | imported NO99 computer-assisted proof; reproduction open |
 | IN-017 | base \(N^*(t)=24\) | retained | depends on P25-EQ + C24 |
@@ -1831,16 +1831,16 @@ N^*(s,r)=24.
 
 ## 20. จุดตรวจค้างก่อนปิดชุดแรก
 
-1. เปิด ZIP V0.1–V0.16 และบันทึกชื่อไฟล์จริง, SHA256, script names, command line และ exact outputs ที่เกี่ยวข้องกับ IN-001 ถึง IN-014
+1. เก็บ source register ของ ZIP V0.1–V0.16 โดยใช้ GitHub blob SHA-1 และ manifest ของไฟล์ภายใน; แยกการระบุ provenance ออกจากการ rerun verifier
 2. IN-003: เทียบสูตร area proof กับ V0.3 ต้นฉบับ; ตรวจ Steiner formula และพื้นที่ inner disk
 3. IN-004: แยก solver logs ของ q8/q12 ออกจาก q16 exact weighted certificate; ห้ามใช้คำว่า exact certificate เหมารวมทั้งสาม q
 4. IN-007: ตรวจ triangulation/edge incidence ledger และพื้นที่ 12 ด้วยพิกัด exact
 5. IN-009: ตัดสินใจคำศัพท์ “pure” และกำหนดนิยามโครงการให้ไม่ขัดกับ standard purity
 6. IN-011: ตรวจกรณี collinear hull vertices และนิยาม h ในสูตร edge count
 7. IN-013: แนบ complete one-flip neighbor list, shortest-cycle witness และ lower-bound certificate
-8. IN-014: ตรวจ proof file ทุกบรรทัด รวม separating-line direction, area/perimeter bounds, strict inequality และ collinear case
+8. IN-014: ปิดแล้วในรอบ 6 ธันวาคม 2026 — ตรวจ separating-line, cap-area cases, Oler admissibility, perimeter monotonicity, strict inequality และ collinear branch
 9. IN-015/016: รักษาความต่างระหว่าง P25-UB กับ P25-EQ; ไม่อ้าง project reproduction
-10. หลังปิดจุดข้างต้นแล้วจึงเลื่อนสถานะ audit ของรายการที่ยังค้าง และทำชุด IN-019 ถึง IN-032 ต่อด้วยแม่แบบเดียวกัน
+10. หลังแนบ provenance register และ rerun verifiers ที่ยังค้างของ IN-001–IN-013 แล้วจึงเริ่มชุด IN-019 ถึง IN-032 ด้วยแม่แบบเดียวกัน
 
 ---
 
