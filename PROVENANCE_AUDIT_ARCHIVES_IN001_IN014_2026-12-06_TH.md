@@ -615,14 +615,24 @@ V0.16 source contents, proof and checks are detailed in Section 3 above. Its exa
 
 All 18 complete ZIPs and all 308 non-directory members passed byte-integrity checks in Section 2. The source code, certificate files and archived logs identified above were inspected. This does **not** mean every Python checker was executed again in this session. A packaged PASS log remains an archived run record; it must not be relabelled as a fresh independent rerun. The mathematical claims are closed only to the extent supported by their proof text and exact certificate logic, with scopes stated above.
 
-## 5. Remaining items before IN-019–IN-032
+## 5. Close-out and remaining work before IN-019–IN-032
 
-1. IN-014 source proof audit is closed and its status should be changed from open to retained in the Proof-Level Audit Sheets.
-2. The ZIP archive and member-integrity pass is complete for the 18 archives listed.
-3. If the project requires independently reproduced computation rather than provenance only, rerun the packaged checkers separately and retain fresh command/output logs; this was not performed in this pass.
-4. Preserve the finite-grid/continuous distinction for q=8, q=12 and q=16; do not merge solver outcomes with the exact q=16 certificate.
-5. V0.15 results remain local/finite, bounded by their stated candidate universe and one-flip neighborhood.
-6. After the updated audit sheets and this provenance report are linked, proceed to IN-019–IN-032.
+### Closed in this pass
+
+1. **IN-014 proof-level audit:** closed and status set to retained. The original V0.16 proof text has been inspected line by line, including both cap-area cases, perimeter monotonicity, Oler substitution, exact integer comparisons and the collinear branch.
+2. **Archive/member provenance:** closed for all 18 original ZIP archives and 308 non-directory members. All complete ZIP Git blob hashes matched the repository objects; every extracted member passed size and CRC-32 checks.
+3. **Certificate/source crosswalk:** closed at source-inspection level for IN-001–IN-014. The report now links the principal claims to their exact archived witnesses, proof documents, checkers, machine-readable certificates, member hashes and historical run logs.
+4. **Claim-scope corrections:** q=8/q=12 solver-reported finite-grid results are separated from the q=16 exact rational weighted-clique certificate; q=16 V0.4's interrupted MILP remains INCONCLUSIVE; V0.6 is the later exact finite-grid closure. V0.11–V0.15 are described as witness-specific or local/finite results, not global bounds.
+
+### Still open — independent execution, not provenance
+
+- The Python verifier suites in V0.1–V0.16 have **not all been re-executed** in a fresh controlled runtime during this audit. Their source files and archived logs have been inspected and their exact file identities recorded, but the archived PASS logs are not fresh runs. A later reproducibility task may execute selected checkers with recorded environment/package versions, commands, stdout/stderr and output hashes.
+- q=8/q=12 are retained as archived HiGHS OPTIMAL solver-run records on their respective finite grids; no separate portable rational dual certificate was identified in the audited package members. Do not describe them as independently replayed exact proofs.
+- NO99's original 75,112,674-combination computational elimination remains unreproduced by P.A.R.A.M.Y. The 136-record/D4 reconstruction and source-coordinate audit are not a substitute.
+- Proceedings [17] cited for the proof-of-correctness of NO99 Theorem 3 remains a separate source-access item if the project intends to inspect that supplementary proof.
+
+**Decision:** the proof and archive audit work needed before beginning IN-019–IN-032 is complete at the documented source/provenance level. Independent script execution and full NO99 reproduction remain separate, explicitly open reproducibility work packages; they do not keep IN-014 open and must not be represented as completed.
+
 
 ## 6. Related documents
 
