@@ -802,7 +802,7 @@ safe triangle อยู่ใน H และหลบ forbidden disk. ทุก 
 
 ## 6. โปรแกรมหรือ exact certificate
 
-- V0.13 UNIFORM_APCHI_CONTROL_TH.md, Theorem V13-1
+- V0.13 UNIFORM_APCHI_CONTROL_TH.md, verify_uniform_bounds.py และ verify_pure_complex.py (ใช้ Fraction; member SHA-1 อยู่ใน provenance report), Theorem V13-1
 - COUNTEREXAMPLES_AND_TOPOLOGY_TH.md สำหรับกรณีที่ topology ไม่เป็น annulus
 - exact verifier ควรตรวจว่าแต่ละ edge ที่เก็บมี safe triangle incident อย่างน้อยหนึ่งชิ้น, ตรวจ closure และตรวจ isolated vertices แยกต่างหาก
 - ยังต้องยืนยันชื่อสคริปต์/ไฟล์ผลตรวจจาก ZIP V0.13 ก่อนระบุเป็น reproduced computation
@@ -935,7 +935,7 @@ P(K)\le16+4\sqrt2(3n-2h-3).
 ## 2. นิยามและสมมติฐาน
 
 - n: จำนวน vertices ทั้งหมด
-- h: จำนวน vertices บนขอบ convex hull; ต้องนับให้สอดคล้องกับ hull polygon และ triangulation
+- h: จำนวน boundary-chain vertices ของ triangulation รวมจุด collinear ที่อยู่บนด้าน convex hull; V0.14 นิยามเช่นนี้ไว้โดยตรง
 - \(E_T\): จำนวน edges ใน parent triangulation
 - \(E_{\rm int}=E_T-h\): จำนวน internal edges เมื่อ boundary edges มี h เส้น
 - K: safe/pure subcomplex ของ T
@@ -1017,7 +1017,7 @@ P(K)\le16+4\sqrt2(3n-2h-3).
 ## 4. เงื่อนไขที่อนุญาตให้ใช้
 
 - T เป็น triangulation ของ convex hull โดยไม่มี Steiner vertices
-- h ต้องเป็นจำนวน boundary vertices ที่ถูกต้อง; ถ้ามี collinear hull points ต้องตรวจว่าข้อกำหนด triangulation และสูตร boundary incidence ยังใช้รูปนี้หรือไม่
+- h ต้องนับ boundary-chain vertices ทุกตัว รวมจุด collinear บนขอบ; เมื่อกำหนดเช่นนี้ สูตร edge count ใช้ได้ตาม Euler และ triangle-edge incidence
 - K ต้องไม่มี dangling edges สำหรับ perimeter inequalities และ Euler bound ที่ใช้ \(3F\le2E\)
 - safe triangles ต้องหลบ open disk รัศมี 1
 - ใช้ maximum edge length \(4\sqrt2\) ได้เพราะ parent hull อยู่ใน Q
@@ -1027,12 +1027,12 @@ P(K)\le16+4\sqrt2(3n-2h-3).
 - เป็น bounds หยาบและไม่เพียงพอจะปรับ Oler upper bound 27 ให้คมขึ้นตามการวิเคราะห์ V0.13–V0.14
 - \(A,P,\chi\) ที่ถูกควบคุมแยกกันอาจไม่เกิด equality พร้อมกัน
 - สูตรไม่ได้รับประกันว่า K connected, annular หรือ \(\chi=0\)
-- กรณีที่ h นับรวมจุด collinear บน hull boundary ต้องเทียบกับนิยามในต้นฉบับและพิสูจน์ edge-count formula ให้ตรง
+- ข้อจำกัดนี้ปิดแล้วสำหรับ V0.14 เพราะต้นฉบับกำหนด h เป็นจำนวน boundary-chain vertices รวมจุด collinear; กรณี collinear ของชุด S ทั้งชุดยังต้องใช้ one-dimensional branch
 
 ## 6. โปรแกรมหรือ exact certificate
 
 - V0.13 UNIFORM_APCHI_CONTROL_TH.md
-- V0.14 UNIFORM_BOUNDARY_CONTROL_TH.md
+- V0.14 UNIFORM_BOUNDARY_CONTROL_TH.md (ระบุ h รวม collinear boundary vertices)
 - การตรวจ exact ควรตรวจ Euler count, triangle-edge incidence และ edge ledger; ความยาวขอบใช้พิกัด exact หรือ upper bound \(4\sqrt2\)
 - เอกสารนี้ยังไม่บันทึกชื่อ script และ hash เฉพาะสำหรับการสร้าง parent triangulation ทุกกรณี
 
@@ -1086,7 +1086,7 @@ P=16+8=24.
 
 **ขั้นที่ 4 — หักล้าง conjecture**
 
-เพราะ \(\pi<4\), คูณสองได้ \(2\pi<8\). ดังนั้น \(P_{\rm cut}=8>2\pi\). เพียง counterexample เดียวก็หักล้างข้อความ universal \(P_{\rm cut}\le2\pi\) ได้
+จาก Archimedes' bound \(\pi<22/7\): \(2\pi<44/7<8=P_{\rm cut}\). เพียง counterexample เดียวก็หักล้างข้อความ universal \(P_{\rm cut}\le2\pi\) ได้
 
 ## 4. เงื่อนไขที่อนุญาตให้ใช้
 
@@ -1103,8 +1103,8 @@ P=16+8=24.
 
 - BOUNDARY_EDGE_DECOMPOSITION_TH.md
 - edge_ledger_C24.csv
-- ตรวจ edge ทุกเส้น: length, incident triangle count, outer/cut classification และ contribution \((2-\epsilon)|e|\)
-- ผลรวมเป็น integer exact: outer 16, cut 8, total 24
+- verify_boundary_certificate_v014.py ใช้ Fraction ตรวจ C24 witness 24 จุด/276 คู่, parent 30 triangles/53 edges/area 16, safe/unsafe split 24/6, pure complex 24 triangles/48 edges/A=12/chi=0 และ edge classification 16 outer/8 cut/24 interior
+- ผลรวมเป็น integer exact: outer 16, cut 8, total 24; checker SHA-1 60b4ad7008640e4e8f05a42691869be52178c006; edge-ledger SHA-1 688cfd9925d5d3a1adccea3c3671b278bdbd192d
 
 ## 7. แหล่งอ้างอิงและรุ่นแรก
 
@@ -1146,11 +1146,11 @@ P=16+8=24.
 
 **ขั้นที่ 3 — ตรวจทุก neighbor**
 
-ผลที่ inventory บันทึกไว้คือ 26 neighbors มีค่าเท่าเดิม และ 3 neighbors มีค่าแย่กว่า. ไม่มี neighbor ที่ให้ค่าดีกว่า จึงเป็น local minimum แบบไม่ strict ภายใน neighborhood นี้เท่านั้น
+ตรวจ legal flips ได้ 29 แบบ: 26 neighbors มี objective signature เท่าเดิม, 3 แบบมี A=23/2, P=24+√2, chi=0 และไม่มี improving neighbor. ความต่างของ objective เท่ากับ √2/2−1/√3>0 เพราะ 1/2>1/3 หลังยกกำลังสอง. จึงเป็น local minimum แบบไม่ strict ใน one-flip neighborhood นี้เท่านั้น
 
 **ขั้นที่ 4 — ตรวจ separating cycles**
 
-สร้าง candidate graph จาก C24 vertices และตรวจ simple cycles ที่ผ่าน admissibility condition และล้อม disk. ใช้ exact dynamic programming/cycle certificate เพื่อหาความยาวต่ำสุดที่เป็นไปได้
+source core.py ลด separator เป็น convex cycle ได้เพราะ convexification ไม่เพิ่ม perimeter, จัด C24 vertices ตาม polar angle, ใช้ directed edges ที่ cross product เป็นบวกและ segment distance squared อย่างน้อย 1 แล้วคำนวณ shortest path บน cyclic DAG. มี eligible directed edges 160 เส้น; ใช้ rational lower weight floor(10^9 sqrt(|e|^2))/10^9 และ exhaustive DP ได้ lower bound 8
 
 **ขั้นที่ 5 — เปรียบเทียบ cycle ที่สั้นที่สุด**
 
@@ -1174,13 +1174,13 @@ P=16+8=24.
 - TRIANGULATION_LOCAL_OPTIMUM_TH.md
 - SHORTEST_SEPARATING_CYCLE_TH.md
 - UNIFORMITY_LIMITATIONS_TH.md
-- one-flip neighborhood ledger: 26 equal, 3 worse
-- shortest-cycle exact dynamic programming/cycle certificate; ชื่อสคริปต์, cycle witness และ lower-bound certificate ต้องดึงจาก ZIP V0.15 แล้วลง hash ก่อนปิด provenance audit
+- one_flip_neighborhood.csv: 29 legal flips, 26 equal, 3 worse, 0 improving; SHA-1 21c79b0826dd8b54f4464ad3042bf4bacd70912f
+- core.py ใช้ exact Fraction, ตรวจ legal flips และสร้าง cyclic-DAG shortest-path DP; SHA-1 0a93bacebb422b323c97c89faebe082cef6e9e0b
 
 ## 7. แหล่งอ้างอิงและรุ่นแรก
 
 - รุ่นแรก: V0.15
-- แหล่ง: TRIANGULATION_LOCAL_OPTIMUM_TH.md, SHORTEST_SEPARATING_CYCLE_TH.md, UNIFORMITY_LIMITATIONS_TH.md
+- verify_one_flip_local_minimum.py SHA-1 cf34def612840697e880c101adcd7466ab4b210e; verify_shortest_cycle.py SHA-1 fcb8cefbf1d33e3af07aa6aa833b982fd90ff8ba; shortest_cycle_certificate.json SHA-1 d8468d867dcfdc6dd261e8ef4f5cb63ffd6f57b1
 
 ---
 
