@@ -1313,7 +1313,15 @@ F(x,y)=\left(\frac1{10}+\frac45x,\frac1{10}+\frac45y\right).
 
 **ขั้นที่ 4 — upper bound**
 
-ใช้ published global optimality result ของ NO99 สำหรับ 25 equal circles ใน square เพื่อห้ามการจัดวาง point set ที่มี minimum separation มากกว่า \(1/4\). จึง \(d_{25}\le1/4\). ประกบกับ grid witness ในขั้นที่ 1 ได้ \(d_{25}=1/4\).
+สมมติว่ามี point configuration ที่ minimum separation เป็น d>1/4. ฟังก์ชันแปลงรัศมี
+\[
+f(d)=\frac{d}{2d+2}
+\]
+เพิ่มขึ้นอย่างเคร่งครัดสำหรับ d>0 เพราะ
+\[
+f'(d)=\frac{2}{(2d+2)^2}>0.
+\]
+ดังนั้น d>1/4 จะให้ circle radius f(d)>f(1/4)=1/10, ขัดกับ published global optimality result ของ NO99 สำหรับ 25 equal circles ใน square. จึง \(d_{25}\le1/4\). ประกบกับ grid witness ในขั้นที่ 1 ได้ \(d_{25}=1/4\).
 
 ## 4. เงื่อนไขที่อนุญาตให้ใช้
 
