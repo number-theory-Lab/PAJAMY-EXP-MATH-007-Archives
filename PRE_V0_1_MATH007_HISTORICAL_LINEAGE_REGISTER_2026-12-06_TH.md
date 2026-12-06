@@ -180,3 +180,19 @@ The transferable methodological ideas are: exact geometry specification, explici
 - [Theorem–Lemma Inventory V0.1–V0.23](THEOREM_LEMMA_INVENTORY_V0_1_TO_V0_23_2026-12-06_TH.md)
 - [Proof-Level Audit Sheets IN-001–IN-018](PROOF_LEVEL_AUDIT_SHEETS_IN001_IN018_2026-12-06_TH.md)
 - [Archive and certificate provenance audit IN-001–IN-014](PROVENANCE_AUDIT_ARCHIVES_IN001_IN014_2026-12-06_TH.md)
+
+
+## 8. Programme-scope clarification added 6 December 2026
+
+This register is **not the complete historical origin or master contents of PAJAMY mathematics**. It only inventories the five supplied files listed above and the earlier work they directly substantiate. The user's clarification is that PAJAMY's mathematics volume contains multiple mathematical directions and previously developed/proved concepts; FLP is not the whole mathematics programme, and EXP-MATH-007 is only one topic within it.
+
+The user also identifies **DLP** as another mathematics line involving non-flat terrain/gradient structures, with examples such as mountain-like terrain, sloped channels/valleys and plateau-like terrain. This register records that recollection as a source-recovery target, not as a fully formalized mathematical model: the original DLP definitions, theorem statements, proofs and status have not been audited from a primary document here.
+
+Accordingly:
+- Do not describe EXP-MATH-007 as PAJAMY's sole or central mathematical idea, or as the programme's origin.
+- Do not reduce all earlier PAJAMY mathematics to FLP.
+- Preserve this register as a **partial source register** for the files actually inspected.
+- Build a separate programme-wide topic register only after recovering the original complete mathematics TOC and source documents.
+- Keep the three planned volumes distinct: Mathematics (foundations and proofs), Research (history, methods and evidence), Innovation (systems and practical realization).
+
+A working three-volume architecture and provisional Mathematics TOC is now recorded in [PAJAMY_PROGRAMME_SCOPE_THREE_VOLUME_ARCHITECTURE_MATH_TOC_WORKING_2026-12-06_TH.md](PAJAMY_PROGRAMME_SCOPE_THREE_VOLUME_ARCHITECTURE_MATH_TOC_WORKING_2026-12-06_TH.md). Its DLP chapters are explicitly placeholders pending primary-source audit.
