@@ -95,3 +95,8 @@ Each ZIP is preserved as a versioned package. Where included, checksums, manifes
 
 The uploaded coordinate witness generates 1024 possible boundary tile assignments; Burnside's lemma gives 136 D4 orbits. All 136 canonical representatives match the author-hosted `25` listing exactly. See [the reconstruction report](NO99_N25_BOUNDARY_ORBIT_RECONSTRUCTION_2026-12-04_TH.md) and [the verifier](verification/NO99_N25_RECORD_VERIFIER/verify_no99_n25_boundary_assignments.py). This is not a reproduction of the 75,112,674-combination elimination stage.
 
+
+
+## Master Table of Contents and version crosswalk (working, 2026-12-06)
+
+The agreed seven-part structure is now mapped against the archived POND V0.1–V0.3 and EXP-MATH-007 V0.4–V0.23 packages. The crosswalk distinguishes current proofs, imported theorems, exact computational checks, historical routes, superseded arguments, and open reproduction work. It is a working editorial map, not the locked final table of contents. See [MASTER_TOC_VERSION_CROSSWALK_WORKING_2026-12-06_TH.md](MASTER_TOC_VERSION_CROSSWALK_WORKING_2026-12-06_TH.md).
