@@ -153,3 +153,18 @@ This document combines:
 
 It does **not** claim to have recovered the complete original PAJAMY TOC or all DLP proof content. The next correct step is to ingest and audit those original sources, then replace the placeholder chapters with exact source-grounded titles and theorem records.
 
+
+
+---
+
+## 8. Historical 1A / Monograph reconciliation and original TOC recovery status
+
+The PAJAMY FLP V0.1 dossier records four earlier document roles: (1) the 1A Mathematical Self-Study Textbook, (2) the Mathematical Research Monograph, (3) Innovation & System Design, and (4) Research & Operations. The user's current direction is three volumes. The working consolidation is therefore:
+
+- **Mathematics volume** = the foundational/self-study function of 1A plus the rigorous theorem/proof function of the Mathematical Research Monograph.
+- **Research volume** = research history, protocol, experiments, operational evidence and final research reporting.
+- **Innovation volume** = system design, algorithms, implementation and validation.
+
+This is an editorial consolidation, not proof that the former four documents were completed. The old dossier confirms that the original 1A full TOC was not present in the recovery context. It only preserves structural clues: the mathematical core spans chapters 5–10, with deeper audits on chapters 5, 7, 9 and 10, and five audit identifiers MTH-FRC, MTH-CPM, MTH-POM, MTH-FSR and MTH-GOC. The full titles and acronym expansions remain unrecovered.
+
+The programme-wide topic and proof status register is maintained separately at [PAJAMY_MASTER_TOPIC_AND_PROOF_STATUS_REGISTER_WORKING_2026-12-06_TH.md](PAJAMY_MASTER_TOPIC_AND_PROOF_STATUS_REGISTER_WORKING_2026-12-06_TH.md). Until the original 1A manuscript/TOC and DLP sources are recovered, this contents proposal must remain a working architecture, not a reconstruction of the exact historical TOC.
