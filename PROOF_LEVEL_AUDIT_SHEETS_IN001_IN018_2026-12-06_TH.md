@@ -338,7 +338,7 @@ N\le\frac{96}{\pi}.
 
 ---
 
-# IN-004 — Finite-grid optimum certificates q=8, q=12, q=16
+# IN-004 — Finite-grid optimization records and q=16 exact certificate
 
 **รุ่นแรก:** V0.4; พัฒนาใน V0.5–V0.7  
 **สถานะ:** **retained** — ผลคำนวณที่ถูกต้องในขอบเขต finite grid เท่านั้น  
@@ -348,9 +348,9 @@ N\le\frac{96}{\pi}.
 
 ให้ \(G_q\) เป็นชุด candidate points บนกริดตัวส่วน q ตามนิยามในแพ็กเกจ V0.4–V0.6 และสร้าง conflict graph โดยให้ candidate points สองจุดเชื่อมกันเมื่อไม่สามารถอยู่ร่วมกันใน packing ที่มี minimum separation 1 ได้ ผลที่บันทึกไว้คือ:
 
-- q=8: finite-grid optimum เท่ากับ 24
-- q=12: finite-grid optimum เท่ากับ 24 และ solver รายงาน MIP gap 0
-- q=16: มี exact weighted midpoint-clique cover จำนวน 644 cliques ให้ upper bound 24; มี witness 24 จุด จึงได้ finite-grid optimum เท่ากับ 24
+- q=8: มี candidate 896 จุดและ conflict pairs 58,032; HiGHS บันทึกสถานะ OPTIMAL, objective 24; จึงเป็นผล solver ของกริด q=8
+- q=12: มี candidate 1,964 จุดและ conflict pairs 286,364; HiGHS บันทึก OPTIMAL, MIP gap 0 และ dual bound 24; จึงเป็นผล solver ของกริด q=12
+- q=16: การค้นหา MILP แบบเต็มใน V0.4 ยัง INCONCLUSIVE; ต่อมา V0.6 ใช้ exact weighted midpoint-clique cover 644 cliques ให้ upper bound 24 และ witness 24 จุด จึงพิสูจน์ optimum เฉพาะกริด q=16
 
 
 **ลำดับเหตุการณ์ที่ต้องแยก:** q=8 และ q=12 ได้สถานะ OPTIMAL จาก HiGHS บนกริดของตน; q=16 ใน V0.4 ยังเป็น INCONCLUSIVE เพราะการแก้ MILP ถูกหยุดก่อนมีสถานะสุดท้าย. ผล q=16 = 24 เกิดขึ้นภายหลังใน V0.6 จาก exact weighted clique-cover certificate ไม่ใช่จาก run q=16 ที่ถูกตัดกลางทางใน V0.4.
@@ -415,8 +415,8 @@ certificate q=16 มี 644 cliques, น้ำหนักรวม 24 และ
 
 ## 6. โปรแกรมหรือ exact certificate
 
-- q=8/q=12: finite-grid MILP/solver result; ตรวจ log และ MIP gap 0 ของ q=12
-- q=16: exact_clique_cover_certificate_q16.json, 644-clique weighted certificate และ witness
+- q=8/q=12: finite-grid MILP/solver records (`SEARCH_RUN_LOG.txt`, `GRID_SEARCH_AUDIT.json`, `GRID_SEARCH_LOG.txt`); ยังไม่มี stand-alone rational dual certificate ในแพ็กเกจที่ใช้แทน solver status ได้ จึงต้องอธิบายว่าเป็น solver-reported OPTIMAL records, not a separately replayed exact proof
+- q=16: `exact_clique_cover_certificate_q16.json`, `verify_exact_certificate.py`, `exact_verification_result.json`, 644-clique weighted certificate และ witness; source checker ใช้ `Fraction` ไม่มี solver ใน verification stage
 - V0.6 `verify_exact_certificate.py` ใช้ Python standard library และ `Fraction` ตรวจ 3,432 candidates, 644 weighted midpoint cliques, 101,936 memberships, minimum exact coverage 1, zero undercovered candidates, total exact weight 24 และ 24-point witness ที่ผ่าน 276 คู่; archived result JSON บันทึก PASS.
 - V0.4 `EXECUTION_LOG.txt` และ refinement `GRID_SEARCH_LOG.txt` ระบุชัดว่า q=16 full MILP ยัง INCONCLUSIVE; ห้ามนำ log นั้นไปกล่าวว่า q16 ได้ optimum 24.
 - V0.5: D4 symmetry, clique constraints และ spatial branching methods
