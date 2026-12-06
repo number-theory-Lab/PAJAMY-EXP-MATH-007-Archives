@@ -100,3 +100,8 @@ The uploaded coordinate witness generates 1024 possible boundary tile assignment
 ## Master Table of Contents and version crosswalk (working, 2026-12-06)
 
 The agreed seven-part structure is now mapped against the archived POND V0.1–V0.3 and EXP-MATH-007 V0.4–V0.23 packages. The crosswalk distinguishes current proofs, imported theorems, exact computational checks, historical routes, superseded arguments, and open reproduction work. It is a working editorial map, not the locked final table of contents. See [MASTER_TOC_VERSION_CROSSWALK_WORKING_2026-12-06_TH.md](MASTER_TOC_VERSION_CROSSWALK_WORKING_2026-12-06_TH.md).
+
+
+## Theorem–Lemma Inventory (first consolidated pass, 2026-12-06)
+
+See [THEOREM_LEMMA_INVENTORY_V0_1_TO_V0_23_2026-12-06_TH.md](THEOREM_LEMMA_INVENTORY_V0_1_TO_V0_23_2026-12-06_TH.md) for the consolidated list of theorems, lemmas, formulas and certificates from V0.1–V0.23, including assumptions, proof dependencies, current status, superseded arguments and chapter placement. This is a first-pass inventory, not yet the final line-by-line proof audit.
