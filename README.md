@@ -105,3 +105,7 @@ The agreed seven-part structure is now mapped against the archived POND V0.1–V
 ## Theorem–Lemma Inventory (first consolidated pass, 2026-12-06)
 
 See [THEOREM_LEMMA_INVENTORY_V0_1_TO_V0_23_2026-12-06_TH.md](THEOREM_LEMMA_INVENTORY_V0_1_TO_V0_23_2026-12-06_TH.md) for the consolidated list of theorems, lemmas, formulas and certificates from V0.1–V0.23, including assumptions, proof dependencies, current status, superseded arguments and chapter placement. This is a first-pass inventory, not yet the final line-by-line proof audit.
+
+## Proof-Level Audit Sheets: IN-001 to IN-018 (first pass, 2026-12-06)
+
+The first proof-level audit set applies the same seven-part template to IN-001–IN-018: full statement, definitions and assumptions, stepwise proof, conditions of use, limitations, verifier/certificate, source and first version, plus retained/superseded/open status. IN-014 remains open pending line-by-line review of its source inequalities; NO99 P25-EQ remains an imported computer-assisted result and has not been independently reproduced by this project. See [PROOF_LEVEL_AUDIT_SHEETS_IN001_IN018_2026-12-06_TH.md](PROOF_LEVEL_AUDIT_SHEETS_IN001_IN018_2026-12-06_TH.md).
