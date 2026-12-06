@@ -2,7 +2,7 @@
 
 **Mathematical research archive:** continuous and finite point-packing in a square with a circular excluded region.
 
-This repository preserves the versioned mathematical development, proof notes, exact certificates, source audits, and computational records for **EXP-MATH-007**. It is not the PROUVÉ Spatial V0.5.2 software-validation repository.
+This repository is a focused archive for one mathematical research line, **EXP-MATH-007**. It preserves that topic's versioned development, proof notes, exact certificates, source audits, and computational records. **It is not the complete PAJAMY mathematics archive or the master table of contents for the broader PAJAMY programme.** PAJAMY contains multiple mathematical directions and historical results; EXP-MATH-007 is one continuation topic within that wider body of work, not its origin or sole central idea. It is also not the PROUVÉ Spatial V0.5.2 software-validation repository.
 
 ## Main research line
 
@@ -64,15 +64,21 @@ The user-provided scan of journal p. 456 resolves the earlier rank/string text-e
 
 The uploaded 25-point coordinate snapshot has an exact-rational verifier and saved run log: [coordinate verifier notes](verification/NO99_N25_RECORD_VERIFIER/COORDINATE_DATA_README.md) and [run output](verification/NO99_N25_RECORD_VERIFIER/25dat_verification_run_2026-12-04.txt). It confirms the 5×5 quarter-grid witness and minimum point separation 1/4. This is a constructive witness only, not the NO99 global optimality computation.
 
-## Important separation of project lines
+## PAJAMY programme scope and separation of research lines
 
-This repository is an archive with EXP-MATH-007 as its main research line. Some uploaded supporting packages are separate historical workstreams and must not be merged into the EXP-MATH-007 theorem statements:
+**PAJAMY is the broader mathematics/research programme; this GitHub repository is only the EXP-MATH-007 sub-archive.** The wider mathematics volume has included multiple directions, earlier problems and proof work—not only FLP and not only the square-with-circular-hole packing problem. The user has also identified **DLP** as a distinct mathematical direction involving non-flat terrain/gradient structures (examples given: mountains, sloped channels/valleys and plateau-like terrain). Its exact formal definition, model, theorem inventory and proof status must be recovered from original source documents before it can be written as a mathematical chapter or classified as proved.
 
-- **EXP-MATH-005 U-shape** is a separate geometry problem.
-- **FLP** is a separate agricultural/facility lattice-planning mathematical line.
-- **PROUVÉ Spatial** is a separate agricultural software-development line.
+Current source-backed crosswalks cover the materials available in this archive, including the FLP dossier, earlier EXP-MATH-001–004 status records, EXP-MATH-005 U-shaped geometry, and EXP-MATH-007 V0.1–V0.23. This is not yet a complete inventory of every historical PAJAMY mathematics topic. The earlier FLP dossier itself is a working consolidation from prior conversations, not a complete raw transcript or the full original mathematics table of contents.
 
-Their packages are retained for provenance only.
+Keep separate theorem inventories and proof statuses for each line:
+- **EXP-MATH-007:** square with circular excluded region; its own proof/version archive.
+- **FLP:** flat-land planning / point placement under geometry, spacing, boundary and obstacle constraints.
+- **DLP:** user-identified non-flat terrain/gradient direction; source recovery and formalization pending.
+- **EXP-MATH-005 U-shape:** separate geometric packing experiment; current historical record gives a 16-point witness and 28-cell cover, with \(16\le N^*\le28\), not a certified optimum.
+- **EXP-MATH-001–004:** earlier problem records with their original conditional, open or unverified status preserved.
+- **PROUVÉ Spatial:** separate agricultural software-development line; software outputs are not automatically mathematical proofs.
+
+Do not treat a theorem, certificate or numerical result from one line as evidence for another unless a precise transfer theorem is proved.
 
 ## Recommended reading order
 
