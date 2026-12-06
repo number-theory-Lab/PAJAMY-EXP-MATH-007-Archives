@@ -373,3 +373,8 @@ Next pass:
 - [NO99 n=25 source audit](https://github.com/number-theory-Lab/PAJAMY-EXP-MATH-007-Archives/blob/main/NO99_N25_UPLOADED_SOURCE_AUDIT_2026-12-04_TH.md)
 - [NO99 D4 boundary-orbit reconstruction](https://github.com/number-theory-Lab/PAJAMY-EXP-MATH-007-Archives/blob/main/NO99_N25_BOUNDARY_ORBIT_RECONSTRUCTION_2026-12-04_TH.md)
 - [NO99 reproduction gate and action plan](https://github.com/number-theory-Lab/PAJAMY-EXP-MATH-007-Archives/blob/main/NO99_NEXT_ACTION_PLAN_2026-12-03_TH.md)
+
+
+## Theorem–Lemma Inventory (first consolidated pass, 2026-12-06)
+
+Before locking the final TOC, use [THEOREM_LEMMA_INVENTORY_V0_1_TO_V0_23_2026-12-06_TH.md](THEOREM_LEMMA_INVENTORY_V0_1_TO_V0_23_2026-12-06_TH.md). It records imported theorems, project proofs, exact computational certificates, hypotheses, superseded arguments, and TOC destinations for V0.1–V0.23 and the NO99 follow-up. It remains a first-pass inventory: duplicated historical proof files, every script/CSV/JSON certificate, and all source bytes still require their own validation pass.
