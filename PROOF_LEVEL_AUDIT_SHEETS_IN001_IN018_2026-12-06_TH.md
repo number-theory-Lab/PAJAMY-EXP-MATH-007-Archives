@@ -1374,17 +1374,14 @@ P(H)\le P(Q)=16.
 - V0_16_CHECK_LOG.txt — run log, 525 bytes
 - README_TH.md, run_all_checks.py, RUN_ALL_CHECKS.bat
 
-**ผลการรัน verifier logic จาก source ในแพ็กเกจซ้ำในรอบตรวจนี้:**
-- C24: 24 จุด, 276 คู่, minimum squared distance 1 — PASS
-- exact comparisons: \(175>169\), \(2592>2401\), \(100352<123201\) — PASS
-- 20,001 direction samples เทียบสูตร cap กับ polygon clipping — PASS
-- minimum cap area \(3.343145750508\)
-- maximum hull area \(12.656854249492\)
-- Oler upper bound \(23.614876416077<24\)
-- final log: ALL V0.16 CHECKS: PASS
+**ผลการตรวจ source, certificate และ check log ในรอบนี้ (ไม่ได้รันไฟล์ Python ใน runtime ใหม่):**
+- ตรวจ source ของ `verify_v016.py` พบว่าโปรแกรมสร้าง C24 จำนวน 24 จุดและตรวจคู่ทั้งหมด 276 คู่ โดยใช้ `Fraction`; ตรวจ minimum squared pair distance = 1 และ minimum squared center distance = 1
+- อ่าน exact assertions ใน source และคำนวณยืนยันซ้ำ: \\(175>169\\), \\(2592>2401\\), \\(100352<123201\\) — ทั้งสามอสมการเป็นจริง
+- source ระบุการ scan 20,001 directions ด้วย floating-point เทียบสูตร cap กับ polygon clipping; ตัวเลขผล scan และค่า minimum cap area, maximum hull area และ Oler upper bound ด้านล่างเป็นข้อมูลจาก certificate/check log ที่อยู่ใน ZIP ไม่ใช่ผล rerun ใหม่ในรอบนี้
+- certificate/check log บันทึก minimum cap area \\(3.343145750508\\), maximum hull area \\(12.656854249492\\), และ Oler upper bound \\(23.614876416077<24\\)
+- bundled log จบด้วย `ALL V0.16 CHECKS: PASS`
 
-การรันนี้ยืนยัน witness check, exact integer comparisons และ numerical consistency test. โปรแกรมไม่ได้พิสูจน์ separating-hyperplane theorem, cap-area proof สำหรับทุก real direction หรือ Oler theorem; ส่วนสากลเหล่านั้นอยู่ในบทพิสูจน์เชิงวิเคราะห์และแหล่งภายนอก
-
+**ขอบเขตการตรวจ:** รอบนี้ตรวจเนื้อหา source, exact integer assertions, witness specification และความสมบูรณ์/hash ของไฟล์ใน ZIP; ไม่ได้ execute `verify_v016.py` หรือ `run_all_checks.py` ใน runtime ใหม่. โปรแกรมเองก็ไม่ได้พิสูจน์ separating-hyperplane theorem, analytic cap-area bound สำหรับทุก real direction หรือ Oler theorem; ส่วนสากลเหล่านั้นมาจากบทพิสูจน์เชิงวิเคราะห์และทฤษฎีบทภายนอก
 **Provenance ของแพ็กเกจ:** PAJAMY_EXP_MATH_007_V0_16_HULL_CONTAINMENT.zip, 20,627 bytes; GitHub blob SHA-1: 02369669d671fa58b285565b06f64c2671a29c02. ใช้ Git blob SHA-1 เป็น content identifier; ไม่เรียกว่า SHA-256.
 
 ## 7. แหล่งอ้างอิงและรุ่นแรก
@@ -1823,7 +1820,7 @@ N^*(s,r)=24.
 | IN-011 | triangulation/perimeter bounds | retained | coarse; verify h convention with source |
 | IN-012 | cut-perimeter counterexample | retained | C24-specific negative result |
 | IN-013 | one-flip/cycle results | retained | local/finite only; attach exact cycle/flip records |
-| IN-014 | convex-hull containment | retained | proof audited line by line; Oler hypotheses checked; V0.16 verifier logic rerun |
+| IN-014 | convex-hull containment | retained | proof audited line by line; Oler hypotheses checked; source/log and ZIP provenance inspected; Python verifier not independently rerun |
 | IN-015 | P25-UB | retained | imported NO99; not independently rerun |
 | IN-016 | P25-EQ | retained | imported NO99 computer-assisted proof; reproduction open |
 | IN-017 | base \(N^*(t)=24\) | retained | depends on P25-EQ + C24 |
