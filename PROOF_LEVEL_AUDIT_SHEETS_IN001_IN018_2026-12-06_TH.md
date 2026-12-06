@@ -1031,7 +1031,7 @@ P(K)\le16+4\sqrt2(3n-2h-3).
 
 ## 6. โปรแกรมหรือ exact certificate
 
-- V0.13 UNIFORM_APCHI_CONTROL_TH.md, verify_uniform_bounds.py และ verify_pure_complex.py (ทั้งสองใช้ Fraction; member SHA-1 อยู่ใน provenance report)
+- V0.13: `UNIFORM_APCHI_CONTROL_TH.md`, `verify_uniform_bounds.py` และ `verify_pure_complex.py`; ทั้งสอง verifier ใช้ `Fraction` สำหรับ rational checks. Git blob SHA-1: `verify_uniform_bounds.py` = `618d804ea23147eafe19530bdf5831a85280fc0d`; `verify_pure_complex.py` = `044e93b4b8b28e28aae3d68c9255a73c748260ae`.
 - V0.14 UNIFORM_BOUNDARY_CONTROL_TH.md ยืนยัน convention ของ h ว่านับ boundary-chain vertices รวม collinear boundary points
 - V0.13 parent/pure-complex example files มีข้อมูล vertices.csv, parent_triangles.csv, pure_complex/triangles.csv และ pure_complex/edges.csv สำหรับ C24; ตรวจ exact incidence จากข้อมูลเหล่านี้ได้
 - V0.14 boundary checker และ source member hashes ถูกบันทึกใน provenance report; ในรอบนี้ตรวจ source และไฟล์ แต่ไม่ได้ execute Python checker ใหม่
