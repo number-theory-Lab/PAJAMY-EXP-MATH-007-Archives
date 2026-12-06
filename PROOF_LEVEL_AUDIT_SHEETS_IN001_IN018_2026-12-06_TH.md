@@ -1,0 +1,1702 @@
+# P.A.R.A.M.Y / PAJAMY EXP-MATH-007
+# Proof-Level Audit Sheets — IN-001 ถึง IN-018
+วันที่จัดทำ: 6 ธันวาคม 2026
+สถานะเอกสาร: First proof-level audit pass; ไม่ใช่ final proof edition
+
+---
+
+## 0. ขอบเขตและกติกาการตรวจ
+
+เอกสารนี้ตรวจรายการ IN-001 ถึง IN-018 ตาม Theorem–Lemma Inventory รุ่น 2026-12-06 โดยใช้แม่แบบเดียวกันทุกข้อ:
+1. ข้อความผลลัพธ์ฉบับเต็ม
+2. นิยาม สัญลักษณ์ และสมมติฐาน
+3. บทพิสูจน์ทีละขั้นและที่มาของอสมการ
+4. เงื่อนไขที่อนุญาตให้ใช้ผล
+5. ข้อจำกัดและกรณีที่ใช้ไม่ได้
+6. โปรแกรม/ใบรับรอง exact ที่ใช้ตรวจ
+7. แหล่งอ้างอิง รุ่นแรก และสถานะ retained / superseded / open
+
+### 0.1 แบบจำลองมาตรฐาน
+
+ให้
+\[
+Q=[0,4]^2,\qquad c=(2,2),\qquad
+\Omega_t=Q\setminus B^\circ(c,t).
+\]
+โดย \(B^\circ(c,t)=\{x\in\mathbb R^2:\|x-c\|_2<t\}\) เป็นจานเปิดรัศมี \(t\) รอบจุดศูนย์กลาง \(c\). จุดบนเส้นรอบวงระยะ \(t\) ยังอยู่ในโดเมนที่อนุญาต
+
+ชุดจุด \(S\subseteq\Omega_t\) เป็น feasible เมื่อจุดต่างกันทุกคู่มีระยะยุคลิดอย่างน้อย 1:
+\[
+\|p-q\|_2\ge1\qquad(p,q\in S,\ p\ne q).
+\]
+ให้ \(N^*(t)\) เป็นจำนวนจุดสูงสุดของชุด feasible ดังกล่าว
+
+คำว่า “ใบรับรอง exact” หมายถึงข้อมูลจำกัดที่ตรวจซ้ำได้ด้วยจำนวนเต็ม/เศษส่วน/การนับแบบแน่นอน ไม่ได้หมายความว่าใบรับรองนั้นพิสูจน์ข้อความที่อยู่นอกขอบเขตของข้อมูลจำกัดนั้นได้ เช่น ใบรับรองบน finite grid ไม่ได้พิสูจน์ผลในโดเมนต่อเนื่อง
+
+### 0.2 ความหมายของสถานะ
+
+- **retained** — ผลลัพธ์ยังถูกต้องและควรเก็บไว้ โดยคงข้อจำกัดของมัน
+- **superseded** — ผลเดิมยังมีคุณค่าทางประวัติศาสตร์/ยังอาจถูกต้อง แต่มีผลที่คมกว่าหรือวิธีพิสูจน์ที่เหมาะสมกว่าเข้ามาแทน
+- **open** — ยังไม่ควรปิดการตรวจระดับบทพิสูจน์ เพราะมีรายละเอียดต้นฉบับ ใบรับรอง หรือสมมติฐานที่ยังต้องตรวจเพิ่ม; ไม่ได้แปลว่าผลลัพธ์ผิด
+
+---
+
+# IN-001 — C24 feasible witness
+
+**รุ่นแรก:** V0.1  
+**สถานะ:** **retained** — พยานขอบเขตล่างที่ใช้ต่อในผลหลักทั้งหมด  
+**ประเภทหลักฐาน:** (A) การพิสูจน์จากโครงสร้างจำนวนเต็ม + (D) exact finite check
+
+## 1. ข้อความผลลัพธ์ฉบับเต็ม
+
+กำหนด
+\[
+G_{24}=\{(i,j):i,j\in\{0,1,2,3,4\}\}\setminus\{(2,2)\}.
+\]
+แล้ว \(G_{24}\) มี 24 จุด อยู่ใน Q, จุดทุกคู่มีระยะอย่างน้อย 1 และทุกจุดอยู่ห่างจาก \(c=(2,2)\) อย่างน้อย 1. ดังนั้น \(G_{24}\subseteq\Omega_t\) สำหรับ \(0<t\le1\), และ
+\[
+N^*(t)\ge24\qquad(0<t\le1).
+\]
+
+## 2. นิยามและสมมติฐาน
+
+- \(i,j\) เป็นจำนวนเต็มในเซต \(\{0,1,2,3,4\}\)
+- \(G_{24}\) คือกริดจำนวนเต็ม \(5\times5\) ที่ตัดจุดตรงกลางออกหนึ่งจุด
+- \(c=(2,2)\) คือศูนย์กลางของสี่เหลี่ยมและหลุม
+- ระยะระหว่างจุดใช้ Euclidean distance
+- หลุมเป็นจานเปิด ดังนั้นจุดที่อยู่บนขอบหลุมไม่ถูกตัดออก
+
+## 3. บทพิสูจน์ทีละขั้น
+
+**ขั้นที่ 1 — นับจำนวนจุด**
+
+กริด \(5\times5\) มี \(5\cdot5=25\) จุด เมื่อตัด \((2,2)\) ออกหนึ่งจุด เหลือ
+\[
+|G_{24}|=25-1=24.
+\]
+
+**ขั้นที่ 2 — ตรวจว่าอยู่ในสี่เหลี่ยม**
+
+ทุกพิกัดมี \(0\le i,j\le4\) จึงได้ \(G_{24}\subseteq[0,4]^2=Q\).
+
+**ขั้นที่ 3 — ตรวจระยะระหว่างจุดทุกคู่**
+
+ให้ \(p=(i,j)\) และ \(q=(k,\ell)\) เป็นจุดต่างกันใน \(G_{24}\). เนื่องจากพิกัดเป็นจำนวนเต็มและ \(p\ne q\), อย่างน้อยหนึ่งใน \(i-k\) หรือ \(j-\ell\) เป็นจำนวนเต็มที่ไม่เป็นศูนย์ จึงมี
+\[
+(i-k)^2+(j-\ell)^2\ge1.
+\]
+เมื่อถอดรากที่สอง ได้
+\[
+\|p-q\|_2=\sqrt{(i-k)^2+(j-\ell)^2}\ge1.
+\]
+
+**ขั้นที่ 4 — ตรวจระยะจากศูนย์กลาง**
+
+สำหรับ \(p=(i,j)\ne(2,2)\), อย่างน้อยหนึ่งใน \(i-2\), \(j-2\) เป็นจำนวนเต็มที่ไม่เป็นศูนย์ ดังนั้น
+\[
+\|p-c\|_2^2=(i-2)^2+(j-2)^2\ge1,
+\]
+จึง \(\|p-c\|_2\ge1\).
+
+**ขั้นที่ 5 — ใช้เงื่อนไขหลุมเปิด**
+
+เมื่อ \(0<t\le1\), ทุกจุดใน \(G_{24}\) มีระยะจาก \(c\) อย่างน้อย \(1\ge t\). จึงไม่มีจุดใดอยู่ใน \(B^\circ(c,t)\). จุดที่ระยะเท่ากับ \(t\) อยู่บนขอบและยังอนุญาต
+
+ดังนั้น \(G_{24}\) เป็น feasible set จำนวน 24 จุด และ \(N^*(t)\ge24\).
+
+## 4. เงื่อนไขที่อนุญาตให้ใช้
+
+ใช้เป็น lower-bound witness เมื่อ \(0<t\le1\), ระยะห่างขั้นต่ำเท่ากับ 1, สี่เหลี่ยมคือ \([0,4]^2\), และหลุมเปิดอยู่ที่ศูนย์กลางเท่านั้น
+
+## 5. ข้อจำกัด
+
+- ไม่ได้พิสูจน์ว่าไม่มีชุด 25 จุดหรือมากกว่า; พิสูจน์เฉพาะว่าจัดวางได้อย่างน้อย 24 จุด
+- ไม่เป็น witness ของ \(t>1\) เพราะจุดกริดที่อยู่ห่างจากศูนย์กลาง 1 จะเข้าไปอยู่ในหลุมเปิด
+- การตรวจพยานนี้ไม่ต้องใช้ P25-EQ หรือ Oler
+
+## 6. โปรแกรมหรือ exact certificate
+
+**ใบรับรองทางคณิตศาสตร์:** รายการพิกัดจำนวนเต็ม 24 จุดตามนิยามข้างต้น
+
+**การตรวจ exact ที่ต้องผ่าน:**
+1. จำนวนจุดเท่ากับ 24 และไม่มีพิกัดซ้ำ
+2. ทุกพิกัดอยู่ในช่วง [0,4]×[0,4]
+3. ตรวจคู่ทั้งหมด \(\binom{24}{2}=276\) คู่ ด้วยระยะกำลังสองเป็นจำนวนเต็ม และต้องได้อย่างน้อย 1
+4. ตรวจระยะกำลังสองจากศูนย์กลางของทั้ง 24 จุด ได้อย่างน้อย 1
+
+เอกสาร V0.1 เก็บ certificate/CSV ที่ใช้เป็นแหล่งพิกัด; Proof Companion ระบุว่า **verify_v017.py** ตรวจ C24 ซ้ำในเส้นทาง V0.17 ด้วย ชื่อและ hash ของ verifier เฉพาะ V0.1 ยังต้องผูกกับไฟล์ใน ZIP ต้นฉบับก่อนปิด provenance audit
+
+## 7. แหล่งอ้างอิงและรุ่นแรก
+
+- รุ่นแรก: POND V0.1
+- แหล่ง: README, certificate.json, และ candidate/certificate data ในแพ็กเกจ POND V0.1; รายการไฟล์ถูกบันทึกใน Theorem–Lemma Inventory
+- ใช้ต่อใน V0.17 และผลฐาน \(N^*(t)=24\) เมื่อ \(0<t\le1\)
+
+---
+
+# IN-002 — Diameter-cover pigeonhole bound
+
+**รุ่นแรก:** V0.1; ปรับปรุงใน V0.2  
+**สถานะ:** **superseded** — valid historical upper bounds แต่ถูกขอบเขตที่คมกว่าทดแทน  
+**ประเภทหลักฐาน:** (A) geometric pigeonhole proof + (D) finite cell certificate
+
+## 1. ข้อความผลลัพธ์ฉบับเต็ม
+
+สำหรับโดเมน \(Q=[0,4]^2\) และหลุมเปิดศูนย์กลางรัศมี \(t\ge1\):
+
+- V0.1 แบ่ง Q เป็น \(8\times8=64\) ช่องสี่เหลี่ยมด้านเท่าด้านละ \(1/2\). ช่องตรงกลาง 4 ช่องอยู่ภายในหลุมรัศมี 1 ทั้งหมด จึงเหลือช่องที่ต้องพิจารณา 60 ช่อง; เส้นผ่านศูนย์กลางของแต่ละช่องมีค่าน้อยกว่า 1. ดังนั้น \(N^*(t)\le60\).
+- V0.2 แบ่ง Q เป็น \(6\times6=36\) ช่องด้านละ \(2/3\). ตัดช่องตรงกลาง 4 ช่องที่อยู่ภายในหลุมรัศมี 1 ออก เหลือ 32 ช่อง; เส้นผ่านศูนย์กลางของแต่ละช่องมีค่าน้อยกว่า 1. ดังนั้น \(N^*(t)\le32\).
+
+## 2. นิยามและสมมติฐาน
+
+- partition คือการแบ่ง Q เป็นช่องที่ครอบคลุมทุกจุดโดยไม่ให้จุดใดตกหล่น; ขอบร่วมของช่องต้องกำหนดกติกาจัดเข้าช่องหนึ่งช่องเพื่อไม่ให้นับจุดซ้ำ
+- diameter ของช่อง C คือ \(\sup\{\|x-y\|_2:x,y\in C\}\)
+- \(t\ge1\) รับประกันว่าช่องกลางทั้งสี่ที่กล่าวถึงถูกตัดออกโดยหลุมเปิด
+- ถ้า diameter ของช่องน้อยกว่า 1 จะมีจุด feasible ได้ไม่เกินหนึ่งจุดในช่องนั้น
+
+## 3. บทพิสูจน์ทีละขั้น
+
+### V0.1: 60 ช่อง
+
+**ขั้นที่ 1 — สร้างกริดช่อง**
+
+แบ่งแต่ละด้านยาว 4 เป็น 8 ช่วง ยาว \(1/2\). จึงได้ \(8^2=64\) ช่อง
+
+**ขั้นที่ 2 — ช่องที่อยู่ในหลุม**
+
+ศูนย์กลาง \(c=(2,2)\) เป็นมุมร่วมของช่องกลางสี่ช่อง แต่ละช่องมีจุดไกลที่สุดจาก c เป็นมุมที่มีความต่างพิกัด \(1/2\) ในทั้งสองแกน ดังนั้นระยะกำลังสองมากที่สุดคือ
+\[
+(1/2)^2+(1/2)^2=1/2<1.
+\]
+ทั้งสี่ช่องจึงอยู่ภายในจานเปิดรัศมี 1 และไม่มีจุด feasible อยู่ในช่องเหล่านั้น เมื่อ \(t\ge1\)
+
+**ขั้นที่ 3 — เส้นผ่านศูนย์กลางช่องอื่น**
+
+ช่องทุกช่องเป็นสี่เหลี่ยมด้านละ \(1/2\), จึงมี
+\[
+\operatorname{diam}(C)^2=(1/2)^2+(1/2)^2=1/2<1.
+\]
+ถ้ามีจุด feasible สองจุดในช่องเดียวกัน ระยะของทั้งคู่จะน้อยกว่า 1 ซึ่งขัดกับเงื่อนไขการจัดวาง ดังนั้นแต่ละช่องมีได้ไม่เกินหนึ่งจุด
+
+**ขั้นที่ 4 — ใช้หลักรังนก**
+
+เหลือ 64−4=60 ช่อง และมีได้ไม่เกินหนึ่งจุดต่อช่อง จึง \(N^*(t)\le60\).
+
+### V0.2: 32 ช่อง
+
+**ขั้นที่ 1 — สร้างกริดช่อง**
+
+แบ่งแต่ละด้านเป็น 6 ช่วง ยาว \(4/6=2/3\), จึงมี 36 ช่อง
+
+**ขั้นที่ 2 — ช่องกลางสี่ช่อง**
+
+จุดมุมที่ไกลที่สุดจาก c ในแต่ละช่องกลางมีความต่างพิกัด \(2/3\) ทั้งสองแกน จึงมีระยะกำลังสอง
+\[
+(2/3)^2+(2/3)^2=8/9<1.
+\]
+ช่องกลางทั้งสี่อยู่ภายในหลุมรัศมี 1 และถูกตัดออกเมื่อ \(t\ge1\)
+
+**ขั้นที่ 3 — เส้นผ่านศูนย์กลางของทุกช่อง**
+
+ช่องด้านละ \(2/3\) จึงมี \(\operatorname{diam}(C)^2=8/9<1\). แต่ละช่องจึงมีจุด feasible ได้ไม่เกินหนึ่งจุด
+
+**ขั้นที่ 4 — นับช่องที่เหลือ**
+\[
+36-4=32,
+\]
+ดังนั้น \(N^*(t)\le32\).
+
+## 4. เงื่อนไขที่อนุญาตให้ใช้
+
+- ใช้ข้อสรุป 60 และ 32 ได้เมื่อหลุมมีรัศมี \(t\ge1\)
+- ใช้กับสี่เหลี่ยมด้าน 4 และ minimum separation 1
+- หลัก pigeonhole ใช้ได้เมื่อช่องที่เหลือครอบคลุมจุด feasible ทั้งหมดและแต่ละช่องมี diameter <1 จริง
+
+## 5. ข้อจำกัด
+
+- ถ้า \(0<t<1\), ช่องกลางทั้งสี่อาจไม่ถูกหลุมตัดออกทั้งหมด จึงห้ามใช้จำนวน 60 หรือ 32 โดยไม่ปรับการนับ
+- ขอบเขต 60 และ 32 ไม่ใช่ optimum; เป็นเพียง upper bound จาก partition
+- ต่อมามี area/Oler bounds ที่คมกว่า และในบางช่วงมี exact results
+
+## 6. โปรแกรมหรือ exact certificate
+
+- V0.1: 8×8 cell partition, candidate/cover CSV และ certificate.json
+- V0.2: 6×6 cell partition, 32-cell cover CSV และ certificate ที่บันทึกในแพ็กเกจ V0.2
+- ตรวจ exact ได้จาก rational coordinates ของเส้นแบ่งช่อง; ค่าเส้นผ่านศูนย์กลางกำลังสองเป็น \(1/2\) หรือ \(8/9\) ตามลำดับ
+- ยังไม่ยืนยันชื่อสคริปต์และ hash ของ verifier จากภายใน ZIP ทุกไฟล์ในรอบนี้; ไม่ระบุชื่อโปรแกรมที่ยังไม่ตรวจ
+
+## 7. แหล่งอ้างอิงและรุ่นแรก
+
+- รุ่นแรก: POND V0.1 (60 ช่อง)
+- ปรับปรุง: POND V0.2 (32 ช่อง)
+- แหล่งไฟล์: README, certificate, cover/candidate CSV ของทั้งสองแพ็กเกจ
+- ถูกขอบเขต Oler \(N^*\le27\) ใน IN-005 ทำให้ด้อยกว่าในระดับ global upper bound
+
+---
+
+# IN-003 — Theorem AB-01: Area-packing upper bound
+
+**รุ่นแรก:** V0.3  
+**สถานะ:** **superseded** — ข้อสรุปยังถูกต้อง แต่ขอบเขต 30 ด้อยกว่า IN-005  
+**ประเภทหลักฐาน:** (A) geometric area proof
+
+## 1. ข้อความผลลัพธ์ฉบับเต็ม
+
+ในโดเมน \(Q=[0,4]^2\setminus B^\circ(c,1)\) ถ้าชุด S มีระยะระหว่างจุดทุกคู่ไม่น้อยกว่า 1 แล้ว
+\[
+|S|\le30.
+\]
+
+## 2. นิยามและสมมติฐาน
+
+- วางจานรัศมี \(1/2\) รอบจุดแต่ละจุด
+- \(Q\oplus B(0,1/2)\) คือ parallel body ของสี่เหลี่ยม Q ที่ขยายออกระยะ \(1/2\) ทุกทิศ
+- จุดศูนย์กลางของทุกจานอยู่ห่างจาก c อย่างน้อย 1
+- จานใช้พื้นที่ \(\pi/4\) ต่อวง และ interiors ของจานไม่ทับกัน
+
+## 3. บทพิสูจน์ทีละขั้น
+
+**ขั้นที่ 1 — จานรอบจุดไม่ทับกันภายใน**
+
+ถ้าจานรัศมี \(1/2\) สองวงมี interior ทับกัน จะมีจุดหนึ่งที่อยู่ห่างจากศูนย์กลางของแต่ละวงน้อยกว่า \(1/2\). จาก triangle inequality ระยะระหว่างศูนย์กลางทั้งสองจะน้อยกว่า 1 ซึ่งขัดกับ packing condition. ดังนั้น interiors ของจานทั้ง \(N=|S|\) วงไม่ทับกัน และพื้นที่รวมเท่ากับ
+\[
+N\cdot\pi(1/2)^2=N\pi/4.
+\]
+
+**ขั้นที่ 2 — จานทุกวงอยู่ใน parallel body**
+
+จุดศูนย์กลางของจานอยู่ใน Q และรัศมีจานเท่ากับ \(1/2\). ดังนั้นจานทั้งหมดอยู่ใน \(Q\oplus B(0,1/2)\).
+
+**ขั้นที่ 3 — คำนวณพื้นที่ parallel body**
+
+ใช้สูตร Steiner สำหรับ convex body ในระนาบ:
+\[
+A(K\oplus B(0,r))=A(K)+rP(K)+\pi r^2.
+\]
+สำหรับสี่เหลี่ยม Q, มีพื้นที่ \(A(Q)=16\), เส้นรอบรูป \(P(Q)=16\), และ \(r=1/2\). จึงได้
+\[
+A(Q\oplus B(0,1/2))
+=16+8+\pi/4.
+\]
+
+**ขั้นที่ 4 — จานรอบจุดหลบจานกลางรัศมี \(1/2\)**
+
+ให้ x อยู่ในจานรอบจุด p, กล่าวคือ \(\|x-p\|_2\le1/2\). เพราะ p feasible,
+\[
+\|p-c\|_2\ge1.
+\]
+Reverse triangle inequality ให้
+\[
+\|x-c\|_2
+\ge \|p-c\|_2-\|x-p\|_2
+\ge1-\frac12=\frac12.
+\]
+ดังนั้นจานรอบจุดทุกวงไม่ตัดเข้าไปในจานเปิด \(B^\circ(c,1/2)\).
+
+**ขั้นที่ 5 — หาพื้นที่ที่มีจานวางได้**
+
+พื้นที่ของบริเวณที่จานทั้งหมดอยู่ภายในไม่เกิน
+\[
+(16+8+\pi/4)-\pi/4=24.
+\]
+
+**ขั้นที่ 6 — ใช้ความไม่ทับกันของจาน**
+\[
+N\pi/4\le24
+\quad\Longrightarrow\quad
+N\le\frac{96}{\pi}.
+\]
+เนื่องจาก \(\pi>96/31\), จึง \(96/\pi<31\). และ N เป็นจำนวนเต็ม ได้ \(N\le30\).
+
+## 4. เงื่อนไขที่อนุญาตให้ใช้
+
+- square side 4, hole center c, hole radius อย่างน้อย 1
+- minimum separation 1
+- disk radius \(1/2\) รอบแต่ละจุด
+- ใช้สูตร Steiner กับ square ซึ่งเป็น convex body
+
+## 5. ข้อจำกัด
+
+- ข้อสรุปนี้เป็น \(N\le30\), ไม่ใช่ exact optimum
+- วิธีพื้นที่ใช้เฉพาะข้อมูลรวม จึงไม่ใช้โครงสร้างของจุดได้เต็มที่
+- Oler bound ใน IN-005 ให้ \(N\le27\) จึงคมกว่า
+- ห้ามนำข้อพิสูจน์นี้ไปขยายไปยังรูปทรงอื่นโดยไม่ตรวจพื้นที่ parallel body และบริเวณที่ถูกตัดออกใหม่
+
+## 6. โปรแกรมหรือ exact certificate
+
+ไม่จำเป็นต้องใช้โปรแกรมสำหรับแกนพิสูจน์นี้; เป็น analytic area argument. การตรวจซ้ำควรตรวจสูตร Steiner, การไม่ทับกันของ interiors, reverse triangle inequality และอสมการ \(96/\pi<31\). ยังไม่พบ exact computational certificate ที่จำเป็นต่อ theorem นี้
+
+## 7. แหล่งอ้างอิงและรุ่นแรก
+
+- รุ่นแรก: V0.3
+- แหล่ง: PROOF_TH.md, Theorem AB-01 ในแพ็กเกจ V0.3
+- ถูกแทนที่ในฐานะ upper bound หลักโดย IN-005 จาก Oler (1961)
+
+---
+
+# IN-004 — Finite-grid optimum certificates q=8, q=12, q=16
+
+**รุ่นแรก:** V0.4; พัฒนาใน V0.5–V0.7  
+**สถานะ:** **retained** — ผลคำนวณที่ถูกต้องในขอบเขต finite grid เท่านั้น  
+**ประเภทหลักฐาน:** (D) finite optimization / exact weighted clique-cover certificate
+
+## 1. ข้อความผลลัพธ์ฉบับเต็ม
+
+ให้ \(G_q\) เป็นชุด candidate points บนกริดตัวส่วน q ตามนิยามในแพ็กเกจ V0.4–V0.6 และสร้าง conflict graph โดยให้ candidate points สองจุดเชื่อมกันเมื่อไม่สามารถอยู่ร่วมกันใน packing ที่มี minimum separation 1 ได้ ผลที่บันทึกไว้คือ:
+
+- q=8: finite-grid optimum เท่ากับ 24
+- q=12: finite-grid optimum เท่ากับ 24 และ solver รายงาน MIP gap 0
+- q=16: มี exact weighted midpoint-clique cover จำนวน 644 cliques ให้ upper bound 24; มี witness 24 จุด จึงได้ finite-grid optimum เท่ากับ 24
+
+## 2. นิยามและสมมติฐาน
+
+- finite grid \(G_q\): candidate points จำกัดที่ระบุในแพ็กเกจ q นั้น
+- conflict graph: กราฟที่ vertex แทน candidate point; edge เชื่อมคู่ที่อยู่ร่วมกันไม่ได้
+- clique: กลุ่ม vertex ที่ทุกคู่ขัดแย้งกัน จึงเลือกพร้อมกันได้ไม่เกินหนึ่ง vertex
+- independent set: กลุ่ม vertex ที่ไม่มีคู่ใดขัดแย้งกัน จึงเป็น candidate packing
+- weighted clique cover: การกำหนดน้ำหนักไม่ลบให้ clique constraints เพื่อรวมเป็น upper-bound certificate
+
+## 3. บทพิสูจน์/ตรรกะของใบรับรองทีละขั้น
+
+**ขั้นที่ 1 — lower bound บนกริด**
+
+ใช้ C24 witness ซึ่งเป็น candidate ในกริดและมี 24 จุดที่ feasible. จึง finite-grid optimum \(\ge24\).
+
+**ขั้นที่ 2 — clique inequality**
+
+สำหรับแต่ละ clique C, ตัวแปรเลือกจุด \(x_v\in\{0,1\}\) ต้องเป็นไปตาม
+\[
+\sum_{v\in C}x_v\le1,
+\]
+เพราะ clique ทุก vertex ขัดแย้งกันเป็นคู่
+
+**ขั้นที่ 3 — รวมข้อจำกัดแบบถ่วงน้ำหนักใน q=16**
+
+ให้ \(\lambda_C\ge0\) เป็นน้ำหนักของ clique C. คูณ clique inequality ด้วย \(\lambda_C\) แล้วรวมทุก clique ได้
+\[
+\sum_v\left(\sum_{C\ni v}\lambda_C\right)x_v
+\le\sum_C\lambda_C.
+\]
+certificate q=16 มี 644 cliques, น้ำหนักรวม 24 และ coverage coefficient ของ candidate vertex ทุกตัวไม่น้อยกว่า 1:
+\[
+\sum_{C\ni v}\lambda_C\ge1.
+\]
+เนื่องจาก \(x_v\ge0\), จึง
+\[
+\sum_vx_v
+\le\sum_v\left(\sum_{C\ni v}\lambda_C\right)x_v
+\le24.
+\]
+จึงได้ upper bound 24 บนกริด q=16.
+
+**ขั้นที่ 4 — ประกบ lower และ upper bounds**
+
+มี witness 24 จุด และ upper bound 24 จึง optimum บนกริด q=16 เท่ากับ 24. q=8 และ q=12 มีผล finite optimization ตาม solver records ที่เก็บในแพ็กเกจของรุ่นนั้น
+
+## 4. เงื่อนไขที่อนุญาตให้ใช้
+
+- ใช้ได้เฉพาะ candidate set \(G_q\) ที่ตรงกับไฟล์และนิยามในแพ็กเกจ
+- q=16 ต้องตรวจครบทุก vertex, clique, weight และ coverage coefficient
+- q=8/q=12 ต้องตรวจ model encoding, candidate set, solver status, optimality gap และ log ให้ตรงกับ run ที่อ้าง
+
+## 5. ข้อจำกัด
+
+- ไม่ได้พิสูจน์ว่า packing ในโดเมนต่อเนื่องมีได้ไม่เกิน 24
+- จุดที่ไม่อยู่บน \(G_q\) ไม่อยู่ใน certificate โดยอัตโนมัติ
+- V0.7 พบ rational point \((7/10,7/10)\) ที่ weighted coverage ต่ำกว่า 1 เมื่อทดลองขยาย certificate q=16 ไปใช้กับ continuous point; จึงยืนยันว่าไม่สามารถยก certificate เดิมเป็น continuous cover
+- ห้ามเขียนว่า “พิสูจน์ \(N^*=24\) บนโดเมนจริง” จากผล q-grid เพียงอย่างเดียว
+
+## 6. โปรแกรมหรือ exact certificate
+
+- q=8/q=12: finite-grid MILP/solver result; ตรวจ log และ MIP gap 0 ของ q=12
+- q=16: exact_clique_cover_certificate_q16.json, 644-clique weighted certificate และ witness
+- V0.5: D4 symmetry, clique constraints และ spatial branching methods
+- V0.7: FINITE_GRID_PROOF_Q16.md บันทึกการจำกัด scope และ rational counterexample ต่อการใช้แบบ continuous
+- ชื่อและรุ่น solver ที่ใช้ใน q=8/q=12 ต้องยืนยันจาก package run logs ก่อน final reproducibility claim
+
+## 7. แหล่งอ้างอิงและรุ่นแรก
+
+- รุ่นแรก: V0.4
+- พัฒนา: V0.5 (symmetry/clique/branch-and-bound), V0.6 (644-clique exact certificate), V0.7 (scope correction)
+- สถานะของผล: exact บน finite grid เท่านั้น
+
+---
+
+# IN-005 — Continuous Oler upper bound \(N^*\le27\)
+
+**รุ่นแรก:** V0.7; ตรวจสมมติฐานซ้ำใน V0.8–V0.10  
+**สถานะ:** **retained** — global continuous upper bound ที่ยังถูกต้อง  
+**ประเภทหลักฐาน:** (B) imported theorem + (C) project deduction
+
+## 1. ข้อความผลลัพธ์ฉบับเต็ม
+
+สำหรับ finite 1-separated set \(S\subseteq Q=[0,4]^2\), รวมถึงชุด feasible ใน \(\Omega_t\), มี
+\[
+|S|\le27.
+\]
+เมื่อนำ C24 มาใช้กับ \(0<t\le1\), ได้ \(24\le N^*(t)\le27\) ก่อนจะมี exact base theorem ใน IN-017.
+
+## 2. นิยามและสมมติฐาน
+
+- \(H=\operatorname{conv}(S)\) คือ convex hull ของ S
+- \(A(H)\) คือพื้นที่ของ convex hull
+- \(P(H)\) คือเส้นรอบรูปของ convex hull
+- Oler inequality ที่นำเข้ามาใช้มีรูป
+\[
+|S|\le\frac{2}{\sqrt3}A(H)+\frac12P(H)+1
+\]
+ภายใต้ hypotheses ของ planar unit-distance packing theorem
+- ถ้า S collinear ต้องแยกใช้ one-dimensional spacing bound แทนกรณี convex polygon
+
+## 3. บทพิสูจน์ทีละขั้น
+
+**ขั้นที่ 1 — ลดไปยัง convex hull**
+
+เพราะ \(S\subseteq Q\) และ Q เป็น convex set จึง
+\[
+H=\operatorname{conv}(S)\subseteq Q.
+\]
+
+**ขั้นที่ 2 — จำกัดพื้นที่**
+
+จาก \(H\subseteq Q\) และ area monotonicity,
+\[
+A(H)\le A(Q)=4\cdot4=16.
+\]
+
+**ขั้นที่ 3 — จำกัดเส้นรอบรูป**
+
+สำหรับ convex set ที่อยู่ภายใน square Q, perimeter ไม่เกิน perimeter ของ Q:
+\[
+P(H)\le P(Q)=4+4+4+4=16.
+\]
+กรณี S มี hull เป็นเส้นตรงให้แยกต่างหาก; เนื่องจากความยาวแนวเส้นภายใน Q ไม่เกินเส้นทแยงมุม \(4\sqrt2\), จำนวนจุดที่ห่างกันอย่างน้อย 1 บนเส้นนั้นไม่เกิน \(\lfloor4\sqrt2\rfloor+1=6\), ซึ่งย่อมไม่เกิน 27.
+
+**ขั้นที่ 4 — ใช้ Oler inequality ในกรณีไม่ collinear**
+
+แทน \(A(H)\le16\), \(P(H)\le16\):
+\[
+|S|\le\frac{2}{\sqrt3}(16)+\frac12(16)+1
+=\frac{32}{\sqrt3}+8+1
+=\frac{32}{\sqrt3}+9.
+\]
+
+**ขั้นที่ 5 — แสดงว่าขอบเขตจริงน้อยกว่า 28**
+
+ต้องการแสดง \(32/\sqrt3<19\). ทั้งสองข้างเป็นบวก จึงยกกำลังสองได้:
+\[
+\frac{1024}{3}<361
+\quad\Longleftrightarrow\quad
+1024<1083.
+\]
+อสมการหลังเป็นจริง ดังนั้น
+\[
+|S|<19+9=28.
+\]
+เพราะ \(|S|\) เป็นจำนวนเต็ม ได้ \(|S|\le27\).
+
+## 4. เงื่อนไขที่อนุญาตให้ใช้
+
+- จุดอยู่ใน square side 4
+- minimum pairwise distance อย่างน้อย 1
+- ใช้ Oler theorem เฉพาะเมื่อ hypotheses ของ theorem ตรงกับชุดจุดและ convex hull
+- ต้องจัดการกรณี collinear แยกตามข้างต้น
+
+## 5. ข้อจำกัด
+
+- Oler bound นี้ไม่ใช้ตำแหน่ง/รัศมีของหลุมโดยตรง; ใช้เพียงว่า S อยู่ใน square
+- ขอบเขต 27 ไม่ได้พิสูจน์ว่า optimum เท่ากับ 27
+- หลัง IN-017 ปิดกรณี \(0<t\le1\) ด้วยคำตอบ 24, bound 27 ยังคงเป็น global bound ที่ถูกต้องแต่ไม่คมในช่วงฐานนั้น
+- ห้ามนำ Oler (1966) “Packings with lacunae” มาอ้างเป็นฐานของอสมการนี้โดยไม่ได้อ่าน theorem ต้นฉบับ; dependency ที่ตรวจไว้คือ Oler (1961)
+
+## 6. โปรแกรมหรือ exact certificate
+
+- แกนหลักเป็น analytic deduction จาก Oler (1961); ไม่ต้องใช้โปรแกรม
+- V0.10 THEOREM_AUDIT_OLER_1961_TH.md ตรวจ hypotheses และอสมการเลข
+- โปรแกรมไม่สามารถแทนการตรวจว่า theorem ต้นฉบับมี hypotheses ตรงกับกรณีนี้ได้
+
+## 7. แหล่งอ้างอิงและรุ่นแรก
+
+- รุ่นแรกในโครงการ: V0.7 CONTINUOUS_BOUND_PROOF_TH.md
+- ตรวจซ้ำ: V0.10 THEOREM_AUDIT_OLER_1961_TH.md
+- แหล่งภายนอก: A. J. Oler (1961), ผลอสมการ packing ในระนาบ (รายละเอียดบรรณานุกรมเต็มให้ยึด EXT-01 ใน Inventory)
+
+---
+
+# IN-006 — Alternate continuous bounds 30 และ 32
+
+**รุ่นแรก:** V0.8–V0.10  
+**สถานะ:** **superseded** — เก็บเป็นเส้นทางประวัติศาสตร์และเปรียบเทียบวิธี  
+**ประเภทหลักฐาน:** (A) geometric bound + (D) finite partition check
+
+## 1. ข้อความผลลัพธ์ฉบับเต็ม
+
+มีขอบเขตทางเลือกสองเส้นทาง:
+- expanded-disk / integral-cover argument ให้ \(N^*\le30\)
+- continuous 6×6 diameter cover ตัดช่องกลาง 4 ช่องออกและให้ \(N^*\le32\)
+
+## 2. นิยามและสมมติฐาน
+
+- ใช้โดเมน square side 4 และ minimum separation 1
+- diameter cover ต้องครอบคลุมทุก feasible point และช่องหนึ่งมี diameter <1
+- expanded-disk bound ต้องตรวจพื้นที่ของบริเวณขยายและส่วนที่หักออกอย่างถูกต้อง
+
+## 3. บทพิสูจน์ทีละขั้น
+
+**6×6 cover:** แบ่ง Q เป็น 36 ช่องด้านละ \(2/3\). ช่องทุกช่องมี diameter กำลังสอง \(8/9<1\), จึงมีได้ไม่เกินหนึ่งจุด. เมื่อ \(t\ge1\), ช่องกลางสี่ช่องอยู่ภายในหลุมรัศมี 1 จึงเหลือ 32 ช่อง และ \(N^*\le32\).
+
+**expanded-disk / integral-cover:** ข้อสรุปที่บันทึกใน V0.8–V0.10 คือ \(N^*\le30\). อย่างไรก็ดี การปิด proof-level audit สำหรับสูตรพื้นที่และการรวม integral cover ต้องเทียบกับข้อความเต็มใน DOMAIN_DECOMPOSITION_AND_CERTIFICATES_TH.md และเอกสาร V0.10 อีกครั้ง; ในรอบนี้ไม่เติมรายละเอียดสูตรที่ยังไม่ได้อ่านจากต้นฉบับ
+
+## 4. เงื่อนไขที่อนุญาตให้ใช้
+
+- 6×6 bound: \(t\ge1\), square side 4 และ separation 1
+- 30-bound: ใช้ได้เมื่อสมมติฐานและการนับพื้นที่ใน proof file ตรงกับ packing model
+
+## 5. ข้อจำกัด
+
+- ทั้งสองขอบเขตอ่อนกว่า Oler bound 27
+- ไม่ใช่ exact optimum
+- การคงเอกสารไว้มีประโยชน์ต่อการอธิบายว่าทำไมวิธี decomposition/covers รุ่นก่อนจึงไม่ใช่เส้นทางหลัก
+
+## 6. โปรแกรมหรือ exact certificate
+
+- 6×6: exact rational partition; 36 cells, 4 removed, 32 retained; diameter squared \(8/9\)
+- 30-bound: ต้องตรวจ integral-cover tables/CSV และ proof derivation จาก ZIP V0.8/V0.10; ยังไม่ผูกชื่อ script หรือ hash ในเอกสารนี้
+
+## 7. แหล่งอ้างอิงและรุ่นแรก
+
+- V0.8 DOMAIN_DECOMPOSITION_AND_CERTIFICATES_TH.md
+- V0.10 RESULTS_REPORT_TH.md
+- ถูกแทนที่ในเชิงความคมโดย IN-005
+
+---
+
+# IN-007 — Annular C24 simplicial complex certificate
+
+**รุ่นแรก:** V0.11  
+**สถานะ:** **retained** — ตัวอย่าง exact สำหรับ C24 เท่านั้น  
+**ประเภทหลักฐาน:** (A) combinatorial/geometric construction + (D) incidence ledger
+
+## 1. ข้อความผลลัพธ์ฉบับเต็ม
+
+จาก witness C24 สามารถสร้าง square-annulus simplicial complex \(K_{24}\) ที่มี
+\[
+V=24,\quad E=48,\quad F=24,\quad
+\chi(K_{24})=V-E+F=0,
+\]
+พื้นที่รวมของ 2-simplexes \(A(K_{24})=12\), และ Folkman–Graham perimeter
+\[
+P(K_{24})=\sum_{e\in K_{24}^{(1)}}(2-\epsilon(e,K_{24}))|e|=24.
+\]
+โดย \(\epsilon(e,K)\) คือจำนวน 2-simplexes ที่มี edge e เป็นด้าน และ \(|e|\) คือความยาว edge
+
+## 2. นิยามและสมมติฐาน
+
+- simplicial complex ประกอบด้วย vertices, edges, triangles และ faces ของแต่ละ simplex
+- V,E,F คือจำนวน vertex, edge, 2-simplex ตามลำดับ
+- \(\chi=V-E+F\) คือ Euler characteristic ของ complex
+- \(A(K)\) คือผลรวมพื้นที่ของ triangles ใน K
+- \(P(K)\) คือ perimeter functional ตามนิยาม Folkman–Graham ไม่ใช่เส้นรอบรูปของ convex hull โดยทั่วไป
+
+## 3. บทพิสูจน์ทีละขั้น
+
+**ขั้นที่ 1 — สร้าง annular region**
+
+ใช้ outer square \([0,4]^2\) และ inner square \([1,3]^2\). บริเวณระหว่างสอง square เป็น square annulus มีพื้นที่
+\[
+16-4=12.
+\]
+
+**ขั้นที่ 2 — นับ vertices**
+
+ใช้ grid vertices ของ C24 ซึ่งมี 24 จุดหลังตัด \((2,2)\) ออก ดังนั้น \(V=24\).
+
+**ขั้นที่ 3 — นับ edges และ triangles**
+
+ใน triangulation ที่ใช้ใน V0.11 edge ledger ให้ \(E=48\) และ \(F=24\). ต้องอ้าง edge/triangle incidence ของ triangulation เฉพาะชุดนี้ ไม่อนุมานจำนวนดังกล่าวจาก Euler formula เพียงอย่างเดียว
+
+**ขั้นที่ 4 — Euler characteristic**
+\[
+\chi=V-E+F=24-48+24=0.
+\]
+
+**ขั้นที่ 5 — คำนวณ Folkman–Graham perimeter**
+
+ขอบของ annulus มี outer boundary length 16, inner boundary length 8. สำหรับ boundary edges แต่ละเส้นมี \(\epsilon=1\), จึง coefficient \(2-\epsilon=1\). สำหรับ internal edges ที่มี incident triangles สองชิ้น coefficient เป็น 0. ดังนั้น
+\[
+P=16+8=24.
+\]
+
+## 4. เงื่อนไขที่อนุญาตให้ใช้
+
+- ใช้กับ complex และ edge incidence ของ C24 ชุดนี้
+- ต้องยืนยันว่า triangles tile square annulus โดยไม่ overlap ภายใน และไม่มี support อยู่นอก annulus
+- P ต้องคำนวณจาก incidence ไม่ใช่แทนด้วย perimeter ของวงกลมหรือ convex hull
+
+## 5. ข้อจำกัด
+
+- เป็น certificate ของ witness C24 ไม่ใช่ construction สำหรับ packing ทุกชุด
+- ไม่พิสูจน์ว่า arbitrary feasible set มี annular complex, connected support หรือ \(\chi=0\)
+- Folkman–Graham inequality ที่ประเมินกับ complex นี้ไม่กลายเป็น global upper bound ของทุก packing
+
+## 6. โปรแกรมหรือ exact certificate
+
+- ANNULAR_COMPLEX_C24_TH.md
+- edge/triangle incidence table ของ V0.11; ต้องตรวจ edge IDs และ incidence ซ้ำเมื่อเปิด ZIP ต้นฉบับ
+- exact count: V=24, E=48, F=24; boundary edge lengths 24 edges ยาวหนึ่งหน่วยรวม 24
+- การตรวจ numerical area ไม่เพียงพอ; ใช้พิกัดจำนวนเต็มและพื้นที่สามเหลี่ยม exact
+
+## 7. แหล่งอ้างอิงและรุ่นแรก
+
+- รุ่นแรก: V0.11
+- แหล่ง: ANNULAR_COMPLEX_C24_TH.md และ FOLKMAN_GRAHAM_AUDIT_TH.md
+- ผลทฤษฎีบทภายนอกที่ใช้ในงานต่อ: Folkman–Graham (1969), ตาม EXT-02
+
+---
+
+# IN-008 — Proposition V12-UHC: Universal Hole-Aware Subcomplex
+
+**รุ่นแรก:** V0.12  
+**สถานะ:** **retained** — construction theorem; ไม่ให้ uniform bound ด้วยตัวเอง  
+**ประเภทหลักฐาน:** (A) project construction theorem
+
+## 1. ข้อความผลลัพธ์ฉบับเต็ม
+
+ให้ \(S=\{p_1,\ldots,p_n\}\) เป็น finite packing ใน allowed domain และให้ T เป็น straight-line triangulation ของ \(H=\operatorname{conv}(S)\) ที่ใช้ vertices เท่ากับ S และไม่มี Steiner vertices. กำหนดให้เก็บ simplex \(\sigma\in T\) เมื่อ closed geometric realization \(|\sigma|\) ไม่ตัดกับ forbidden open disk \(B^\circ(c,r)\). เซตของ simplexes ที่เก็บไว้นี้เป็น finite simplicial subcomplex K ของ T, มี vertex set เท่ากับ S และ support อยู่ใน allowed domain
+
+## 2. นิยามและสมมติฐาน
+
+- S: finite set ของ packing vertices
+- H=conv(S): convex hull
+- T: straight-line triangulation ของ H ด้วย vertex set S
+- \(|\sigma|\): closed geometric realization ของ simplex
+- forbidden set: open disk \(B^\circ(c,r)\)
+- support \(|K|\): union ของ realizations ของ simplexes ใน K
+- subcomplex: ถ้า simplex อยู่ใน K แล้วทุก face ของ simplex นั้นต้องอยู่ใน K
+
+## 3. บทพิสูจน์ทีละขั้น
+
+**ขั้นที่ 1 — finite parent triangulation**
+
+เพราะ S มีจำนวนจำกัด และ T เป็น triangulation ของ convex hull โดยไม่มี Steiner vertices, T มีจำนวน simplexes จำกัด
+
+**ขั้นที่ 2 — นิยาม safe simplex**
+
+เลือก simplex \(\sigma\) เมื่อ
+\[
+|\sigma|\cap B^\circ(c,r)=\varnothing.
+\]
+ใช้ closed realization เพื่อให้การตัดสินใจรวมกรณีขอบ/vertex อย่างชัดเจน
+
+**ขั้นที่ 3 — closure under faces**
+
+ถ้า \(\tau\) เป็น face ของ \(\sigma\), จะมี \(|\tau|\subseteq|\sigma|\). เมื่อ \(|\sigma|\) ไม่ตัด forbidden disk, \(|\tau|\) ก็ไม่ตัด forbidden disk เช่นกัน. ดังนั้นทุก face ของ simplex ที่เก็บไว้จะถูกเก็บด้วย
+
+**ขั้นที่ 4 — ได้ subcomplex**
+
+จากขั้นที่ 3, ชุด safe simplexes ปิดภายใต้การ taking faces จึงเป็น simplicial subcomplex ของ T
+
+**ขั้นที่ 5 — vertex set เท่ากับ S**
+
+ทุก \(p\in S\) เป็น feasible point อยู่ใน allowed domain และจึงไม่อยู่ใน forbidden open disk. 0-simplex \(\{p\}\) จึง safe และถูกเก็บไว้ทุกตัว. ไม่มี vertices อื่นเพราะ T ไม่มี Steiner vertices. ดังนั้น vertex set ของ K เท่ากับ S
+
+**ขั้นที่ 6 — support อยู่ใน allowed domain**
+
+ทุก simplex ที่เก็บมี closed realization ไม่ตัด forbidden disk และอยู่ใน H ซึ่งอยู่ใน Q เพราะ Q convex และ \(S\subseteq Q\). ดังนั้น support ของ K อยู่ใน \(Q\setminus B^\circ(c,r)=\Omega\).
+
+## 4. เงื่อนไขที่อนุญาตให้ใช้
+
+- S finite และอยู่ใน allowed domain
+- parent triangulation เป็น straight-line triangulation ของ convex hull ใช้ vertices S ครบ
+- ใช้ closed realization ใน safe-test
+- ไม่มี Steiner vertices
+
+## 5. ข้อจำกัด
+
+- K อาจมีหลาย connected components
+- K อาจมี isolated vertices หรือไม่มี 2-simplexes
+- K ไม่จำเป็นต้องเป็น annulus และไม่รับประกัน \(\chi=0\)
+- จึงยังไม่ให้ uniform bounds ของ A, P, หรือ \(\chi\) ที่คมพอสำหรับ global packing bound
+
+## 6. โปรแกรมหรือ exact certificate
+
+- V0.12 UNIVERSAL_HOLE_AWARE_CONSTRUCTION_TH.md
+- FG_THEOREM_AUDIT_TH.md สำหรับตรวจว่า object ที่สร้างตรงกับ hypotheses ของ Folkman–Graham หรือไม่
+- exact verifier ที่เหมาะสมต้องตรวจ simplex-face closure, safe/unsafe classification ด้วย rational geometry, vertex set equality และ support containment
+- ชื่อ verifier และ input file hash ต้องยืนยันจาก ZIP V0.12 ก่อน final reproduction claim
+
+## 7. แหล่งอ้างอิงและรุ่นแรก
+
+- รุ่นแรก: V0.12
+- แหล่ง: UNIVERSAL_HOLE_AWARE_CONSTRUCTION_TH.md, FG_THEOREM_AUDIT_TH.md
+
+---
+
+# IN-009 — Theorem V13-1: Pure Hole-Aware Complex
+
+**รุ่นแรก:** V0.13  
+**สถานะ:** **retained** — structural construction พร้อมข้อควรระวังด้านนิยามคำว่า pure  
+**ประเภทหลักฐาน:** (A) project structural theorem
+
+## 1. ข้อความผลลัพธ์ฉบับเต็ม
+
+จาก parent straight-line triangulation T ของ \(H=\operatorname{conv}(S)\), สร้าง \(K_{\rm pure}(S,T)\) โดยเก็บ
+1. singleton vertex ของทุกจุดใน S
+2. safe triangles ซึ่ง closed realization ไม่ตัด forbidden open disk
+3. faces ทุกมิติของ safe triangles เหล่านั้น
+
+ไม่เก็บ parent edges ที่ไม่ได้เป็น face ของ safe triangle. ผลที่ได้เป็น finite simplicial subcomplex มี vertex set S, support อยู่ใน allowed domain และไม่มี dangling 1-simplex หรือ edge ที่ไม่มี incident 2-simplex
+
+## 2. นิยามและสมมติฐาน
+
+- safe triangle: triangle \(\Delta\) ที่ \(|\Delta|\cap B^\circ(c,r)=\varnothing\)
+- dangling edge: edge e ที่ไม่มี 2-simplex ใดมี e เป็น face
+- parent triangulation ใช้ vertices S และไม่มี Steiner vertices
+- จุดทุกจุดใน S เป็น feasible จึง singleton ทุกตัว safe
+
+## 3. บทพิสูจน์ทีละขั้น
+
+**ขั้นที่ 1 — เลือก safe triangles**
+
+ให้ \(\mathcal T_{\rm safe}\) เป็นเซตของ parent triangles ที่ closed realization ไม่ตัด open hole
+
+**ขั้นที่ 2 — เก็บ faces ทั้งหมด**
+
+ให้ K ประกอบด้วยทุก safe triangle, ทุก edge ที่เป็น face ของ safe triangle และทุก vertex ที่เป็น face ของ safe triangle รวมทั้ง singleton ของทุก \(p\in S\)
+
+**ขั้นที่ 3 — subcomplex closure**
+
+faces ของ safe triangle ถูกใส่ไว้ครบตามนิยาม และ faces ของ edge/vertex ก็มีอยู่แล้ว จึง K ปิดภายใต้การ taking faces และเป็น simplicial subcomplex
+
+**ขั้นที่ 4 — vertex set**
+
+ทุกจุดใน S ถูกใส่เป็น singleton โดยตรง และ parent T ไม่มี vertex อื่น จึง \(V(K)=S\)
+
+**ขั้นที่ 5 — support containment**
+
+safe triangle อยู่ใน H และหลบ forbidden disk. ทุก face อยู่ภายใน triangle เดิม. singleton ของ S ก็หลบ forbidden disk เพราะ S feasible. ดังนั้น support ของ K อยู่ใน allowed domain
+
+**ขั้นที่ 6 — ไม่มี dangling edge**
+
+ทุก edge ที่ K เก็บไว้ถูกเก็บเพราะเป็น face ของ safe triangle อย่างน้อยหนึ่งชิ้น จึงมี incident 2-simplex อย่างน้อยหนึ่งชิ้น. ไม่มี dangling edge
+
+## 4. เงื่อนไขที่อนุญาตให้ใช้
+
+ใช้ได้เมื่อ parent triangulation และ safe triangle classification ตรงตามข้อกำหนดข้างต้น และ S มี vertices อยู่ใน allowed domain
+
+## 5. ข้อจำกัด
+
+- การไม่มี dangling edge ไม่ได้แปลว่า K connected หรือเป็น annulus
+- อาจมี isolated vertices ซึ่งไม่ได้เป็น face ของ triangle ใด
+- คำว่า “pure” ในชื่อ theorem ต้องอธิบายเป็น convention ของโครงการว่า “ไม่มี dangling 1-simplex”; ตามนิยาม simplicial-complex purity แบบมิติเดียวกันทุก maximal simplex การมี isolated vertices ร่วมกับ 2-simplexes อาจทำให้ไม่ pure ในความหมายมาตรฐานเคร่งครัด
+- ห้ามใช้ theorem นี้เพื่อสรุป \(\chi=0\) หรือ perimeter bound แบบ annular โดยไม่มี lemma เพิ่ม
+
+## 6. โปรแกรมหรือ exact certificate
+
+- V0.13 UNIFORM_APCHI_CONTROL_TH.md, Theorem V13-1
+- COUNTEREXAMPLES_AND_TOPOLOGY_TH.md สำหรับกรณีที่ topology ไม่เป็น annulus
+- exact verifier ควรตรวจว่าแต่ละ edge ที่เก็บมี safe triangle incident อย่างน้อยหนึ่งชิ้น, ตรวจ closure และตรวจ isolated vertices แยกต่างหาก
+- ยังต้องยืนยันชื่อสคริปต์/ไฟล์ผลตรวจจาก ZIP V0.13 ก่อนระบุเป็น reproduced computation
+
+## 7. แหล่งอ้างอิงและรุ่นแรก
+
+- รุ่นแรก: V0.13
+- แหล่ง: UNIFORM_APCHI_CONTROL_TH.md, Theorem V13-1; COUNTEREXAMPLES_AND_TOPOLOGY_TH.md
+
+---
+
+# IN-010 — Dangling-edge deletion lemma
+
+**รุ่นแรก:** V0.13  
+**สถานะ:** **retained** — exact local identity  
+**ประเภทหลักฐาน:** (A) project lemma
+
+## 1. ข้อความผลลัพธ์ฉบับเต็ม
+
+ให้ K เป็น finite planar simplicial complex ที่ vertices เป็น packing points ระยะห่างกันอย่างน้อย 1. ถ้า edge e มีจำนวน incident 2-simplex เท่ากับศูนย์:
+\[
+\epsilon(e,K)=0,
+\]
+เมื่อลบ e ออกโดยคง vertices และ triangles ไว้ จะได้
+\[
+\Delta P=-2|e|,\qquad \Delta\chi=+1,
+\]
+และ
+\[
+\Delta\left(\frac12P+\chi\right)=1-|e|\le0.
+\]
+
+## 2. นิยามและสมมติฐาน
+
+Folkman–Graham perimeter กำหนดโดย
+\[
+P(K)=\sum_{e\in K^{(1)}}(2-\epsilon(e,K))|e|.
+\]
+โดย
+- \(K^{(1)}\) คือ edge set ของ K
+- \(\epsilon(e,K)\) คือจำนวน triangles ที่มี e เป็น face
+- \(|e|\) คือความยาว Euclidean ของ edge
+- Euler characteristic คือ \(\chi(K)=V-E+F\)
+- endpoints ของ e เป็น vertices ต่างกันใน packing
+
+## 3. บทพิสูจน์ทีละขั้น
+
+**ขั้นที่ 1 — ผลต่อ P**
+
+เมื่อ \(\epsilon(e,K)=0\), edge e มีส่วนในผลรวมเดิมเท่ากับ
+\[
+(2-0)|e|=2|e|.
+\]
+ลบ e ออกและคง triangles ไว้ ทำให้ไม่มีการเปลี่ยนแปลง contribution ของ edges อื่น จึง
+\[
+P(K\setminus\{e\})=P(K)-2|e|,
+\]
+หรือ \(\Delta P=-2|e|\).
+
+**ขั้นที่ 2 — ผลต่อ Euler characteristic**
+
+V และ F ไม่เปลี่ยน แต่ E ลดลงหนึ่ง:
+\[
+\chi'=V-(E-1)+F=\chi+1.
+\]
+ดังนั้น \(\Delta\chi=+1\).
+
+**ขั้นที่ 3 — รวมสองผล**
+\[
+\Delta(P/2+\chi)
+=\frac12(-2|e|)+1
+=1-|e|.
+\]
+
+**ขั้นที่ 4 — ใช้ packing condition**
+
+ปลายทั้งสองของ e เป็นจุดต่างกันใน packing จึงมีระยะอย่างน้อย 1:
+\[
+|e|\ge1.
+\]
+ดังนั้น \(1-|e|\le0\). การลบ dangling edge จึงไม่เพิ่มค่า \(P/2+\chi\).
+
+## 4. เงื่อนไขที่อนุญาตให้ใช้
+
+- edge e ต้องมี incident 2-simplex เท่ากับศูนย์
+- การลบ e ต้องคง vertices และ triangles ไว้
+- endpoints เป็น distinct packing vertices ที่ห่างกันอย่างน้อย 1
+- นิยาม P ต้องเป็น Folkman–Graham perimeter ตามสูตรข้างต้น
+
+## 5. ข้อจำกัด
+
+- lemma นี้ไม่กล่าวถึงการลบ edge ที่มี incident triangle
+- ไม่ได้พิสูจน์ว่าการลบ edge ทุกชนิดคง subcomplex หรือ topology ตามต้องการ
+- เป็น identity เฉพาะ local operation ไม่ใช่ global packing upper bound ด้วยตัวเอง
+
+## 6. โปรแกรมหรือ exact certificate
+
+ไม่ต้องใช้โปรแกรมสำหรับ proof; ตรวจด้วย symbolic algebra ได้โดยตรง. Test ที่เหมาะสมคือเลือก edge ยาวเป็น rational/square-root exact และตรวจค่า \(\Delta P,\Delta\chi\) ก่อน–หลังการลบ. หลักฐานเชิงเอกสารอยู่ใน V0.13 UNIFORM_APCHI_CONTROL_TH.md และ COUNTEREXAMPLES_AND_TOPOLOGY_TH.md
+
+## 7. แหล่งอ้างอิงและรุ่นแรก
+
+- รุ่นแรก: V0.13
+- แหล่ง: UNIFORM_APCHI_CONTROL_TH.md; COUNTEREXAMPLES_AND_TOPOLOGY_TH.md
+
+---
+
+# IN-011 — Uniform triangulation counts and perimeter controls
+
+**รุ่นแรก:** V0.13; ปรับ decomposition ใน V0.14  
+**สถานะ:** **retained** — เป็น coarse structural inequalities ที่ต้องใช้ภายใต้เงื่อนไขชัดเจน  
+**ประเภทหลักฐาน:** (A) planar triangulation identities + (A) geometric estimates
+
+## 1. ข้อความผลลัพธ์ฉบับเต็ม
+
+ให้ T เป็น straight-line triangulation ของ convex hull ของ n จุด โดยมี h vertices บน convex-hull boundary และไม่มี Steiner vertices. ถ้า T เป็น triangulation ของ convex polygonal point set ตามปกติ จะมี
+\[
+E_T=3n-h-3,\qquad E_{\rm int}=3n-2h-3.
+\]
+สำหรับ pure hole-aware complex ที่ไม่มี dangling edge มี coarse controls:
+\[
+A(K)\le16-\pi,\qquad
+P(K)\le4\sqrt2(3n-6),\qquad
+\chi(K)\le n.
+\]
+V0.14 ปรับ perimeter estimate เป็น
+\[
+P(K)\le16+4\sqrt2(3n-2h-3).
+\]
+
+## 2. นิยามและสมมติฐาน
+
+- n: จำนวน vertices ทั้งหมด
+- h: จำนวน vertices บนขอบ convex hull; ต้องนับให้สอดคล้องกับ hull polygon และ triangulation
+- \(E_T\): จำนวน edges ใน parent triangulation
+- \(E_{\rm int}=E_T-h\): จำนวน internal edges เมื่อ boundary edges มี h เส้น
+- K: safe/pure subcomplex ของ T
+- ทุก parent edge มีความยาวไม่เกินเส้นทแยงมุมสี่เหลี่ยม \(4\sqrt2\)
+- support ของ triangles ใน K อยู่ใน Q และหลบ open disk รัศมี 1
+- ทุก edge ที่ถูกเก็บใน K มี incident triangle อย่างน้อยหนึ่งชิ้น
+
+## 3. บทพิสูจน์ทีละขั้น
+
+### 3.1 สูตรนับ edges
+
+ใน triangulation ของ convex polygonal point set, ให้ F เป็นจำนวน triangles. Euler formula สำหรับ triangulated disk ให้
+\[
+n-E_T+F=1.
+\]
+นับ incidences ระหว่าง triangle กับ edge: internal edge ถูกนับสองครั้ง ส่วน boundary edge ถูกนับหนึ่งครั้ง. มี boundary edges h เส้น จึง
+\[
+3F=2E_T-h.
+\]
+จาก Euler ได้ \(F=1-n+E_T\). แทนลงในสมการ incidence:
+\[
+3(1-n+E_T)=2E_T-h.
+\]
+จัดรูป:
+\[
+3-3n+3E_T=2E_T-h,
+\]
+จึง
+\[
+E_T=3n-h-3.
+\]
+ลบ boundary edges h เส้น:
+\[
+E_{\rm int}=E_T-h=3n-2h-3.
+\]
+
+### 3.2 Area bound
+
+ทุก safe triangle อยู่ใน Q และไม่ตัด forbidden open disk \(B^\circ(c,1)\). พื้นที่รวมของ triangles จึงไม่เกินพื้นที่ของ Q ที่อยู่นอก open unit disk:
+\[
+A(K)\le A(Q)-\pi=16-\pi.
+\]
+การแตะเส้นวงกลมไม่เปลี่ยนพื้นที่ จึงไม่กระทบอสมการนี้
+
+### 3.3 Euler characteristic bound
+
+ให้ E และ F เป็นจำนวน edges และ triangles ใน K. เพราะไม่มี dangling edge ทุก edge มี incident triangle อย่างน้อยหนึ่งชิ้น และใน planar simplicial complex edge หนึ่งมี incident triangles ได้ไม่เกินสองชิ้น:
+\[
+3F=\sum_e\epsilon(e,K)\le2E.
+\]
+ดังนั้น \(F\le2E/3\). เมื่อ \(\chi=n-E+F\),
+\[
+\chi\le n-E+\frac{2E}{3}=n-\frac E3\le n.
+\]
+
+### 3.4 Perimeter bound แบบ V0.13
+
+ไม่มี dangling edge จึง \(\epsilon(e,K)\ge1\). สำหรับ edge ที่อยู่ใน K, coefficient \(2-\epsilon(e,K)\) มีค่า 0 หรือ 1. ดังนั้น
+\[
+P(K)\le\sum_{e\in K^{(1)}}|e|
+\le\sum_{e\in T^{(1)}}|e|.
+\]
+มี \(E_T=3n-h-3\le3n-6\), เพราะ convex polygon มี h อย่างน้อย 3. แต่ละ edge ยาวไม่เกินเส้นทแยงมุมของ Q คือ
+\[
+\sqrt{4^2+4^2}=4\sqrt2.
+\]
+จึง
+\[
+P(K)\le4\sqrt2 E_T\le4\sqrt2(3n-6).
+\]
+
+### 3.5 Perimeter bound แบบ V0.14
+
+แยก P เป็น outer boundary contribution และ internal/cut contribution. outer boundary contribution ไม่เกิน perimeter ของ Q ซึ่งเท่ากับ 16. มี internal parent edges ไม่เกิน \(E_{\rm int}=3n-2h-3\), แต่ละเส้นยาวไม่เกิน \(4\sqrt2\), และ contribution ของแต่ละเส้นไม่เกินความยาวเส้นนั้น. ดังนั้น
+\[
+P(K)\le16+4\sqrt2(3n-2h-3).
+\]
+
+## 4. เงื่อนไขที่อนุญาตให้ใช้
+
+- T เป็น triangulation ของ convex hull โดยไม่มี Steiner vertices
+- h ต้องเป็นจำนวน boundary vertices ที่ถูกต้อง; ถ้ามี collinear hull points ต้องตรวจว่าข้อกำหนด triangulation และสูตร boundary incidence ยังใช้รูปนี้หรือไม่
+- K ต้องไม่มี dangling edges สำหรับ perimeter inequalities และ Euler bound ที่ใช้ \(3F\le2E\)
+- safe triangles ต้องหลบ open disk รัศมี 1
+- ใช้ maximum edge length \(4\sqrt2\) ได้เพราะ parent hull อยู่ใน Q
+
+## 5. ข้อจำกัด
+
+- เป็น bounds หยาบและไม่เพียงพอจะปรับ Oler upper bound 27 ให้คมขึ้นตามการวิเคราะห์ V0.13–V0.14
+- \(A,P,\chi\) ที่ถูกควบคุมแยกกันอาจไม่เกิด equality พร้อมกัน
+- สูตรไม่ได้รับประกันว่า K connected, annular หรือ \(\chi=0\)
+- กรณีที่ h นับรวมจุด collinear บน hull boundary ต้องเทียบกับนิยามในต้นฉบับและพิสูจน์ edge-count formula ให้ตรง
+
+## 6. โปรแกรมหรือ exact certificate
+
+- V0.13 UNIFORM_APCHI_CONTROL_TH.md
+- V0.14 UNIFORM_BOUNDARY_CONTROL_TH.md
+- การตรวจ exact ควรตรวจ Euler count, triangle-edge incidence และ edge ledger; ความยาวขอบใช้พิกัด exact หรือ upper bound \(4\sqrt2\)
+- เอกสารนี้ยังไม่บันทึกชื่อ script และ hash เฉพาะสำหรับการสร้าง parent triangulation ทุกกรณี
+
+## 7. แหล่งอ้างอิงและรุ่นแรก
+
+- รุ่นแรก: V0.13
+- ปรับปรุง: V0.14
+- แหล่ง: UNIFORM_APCHI_CONTROL_TH.md, UNIFORM_BOUNDARY_CONTROL_TH.md
+
+---
+
+# IN-012 — Boundary decomposition and cut-perimeter counterexample
+
+**รุ่นแรก:** V0.14  
+**สถานะ:** **retained** — negative result/counterexample ที่ห้ามลบ  
+**ประเภทหลักฐาน:** (A) exact geometric counterexample + (D) edge ledger
+
+## 1. ข้อความผลลัพธ์ฉบับเต็ม
+
+สำหรับ annular C24 complex ใน V0.14, แยก Folkman–Graham perimeter เป็น outer-boundary และ pond-cut contributions:
+\[
+P=P_{\rm outer}+P_{\rm cut}.
+\]
+สำหรับ C24:
+\[
+P_{\rm outer}=16,\qquad P_{\rm cut}=8,\qquad P=24.
+\]
+ดังนั้น conjecture ว่า pond-cut contribution ของทุก complex ต้องไม่เกิน \(2\pi\) เป็นเท็จ เพราะ \(8>2\pi\) เมื่อใช้ \(\pi<4\).
+
+## 2. นิยามและสมมติฐาน
+
+- \(P_{\rm outer}\): contribution ของขอบนอกของ complex
+- \(P_{\rm cut}\): contribution ของขอบที่เกิดจากการตัดบริเวณหลุม
+- contributions คำนวณจาก edge incidence ตาม Folkman–Graham perimeter
+- ตัวอย่างนี้ผูกกับ C24 complex ของ V0.11/V0.14
+
+## 3. บทพิสูจน์ทีละขั้น
+
+**ขั้นที่ 1 — outer boundary**
+
+ขอบนอกเป็นสี่เหลี่ยมด้าน 4 จึงมี perimeter \(4+4+4+4=16\). ขอบนอกแต่ละ edge มี incident triangle หนึ่งชิ้น จึงมี coefficient \(2-1=1\). ดังนั้น \(P_{\rm outer}=16\).
+
+**ขั้นที่ 2 — pond-cut boundary**
+
+ขอบด้านในของ annular complex เป็น inner square ด้าน 2 จึงมี perimeter \(2+2+2+2=8\). แต่ละ cut edge มี incident triangle หนึ่งชิ้น จึง coefficient 1. ดังนั้น \(P_{\rm cut}=8\).
+
+**ขั้นที่ 3 — รวม**
+\[
+P=16+8=24.
+\]
+
+**ขั้นที่ 4 — หักล้าง conjecture**
+
+เพราะ \(\pi<4\), คูณสองได้ \(2\pi<8\). ดังนั้น \(P_{\rm cut}=8>2\pi\). เพียง counterexample เดียวก็หักล้างข้อความ universal \(P_{\rm cut}\le2\pi\) ได้
+
+## 4. เงื่อนไขที่อนุญาตให้ใช้
+
+ใช้เพื่อหักล้าง conjecture \(P_{\rm cut}\le2\pi\) และอธิบาย decomposition ของ C24 complex เท่านั้น
+
+## 5. ข้อจำกัด
+
+- ไม่ได้แปลว่าทุก packing มี cut perimeter เท่ากับ 8
+- ไม่ได้พิสูจน์ lower bound 8 สำหรับ packing ใด ๆ โดยทั่วไป
+- ไม่ได้ให้ global upper bound สำหรับ \(N^*(t)\)
+- ขอบเขตนี้เป็น counterexample ต่อ conjecture เฉพาะ ไม่ใช่ข้อสรุปว่า perimeter method ทั้งหมดใช้ไม่ได้
+
+## 6. โปรแกรมหรือ exact certificate
+
+- BOUNDARY_EDGE_DECOMPOSITION_TH.md
+- edge_ledger_C24.csv
+- ตรวจ edge ทุกเส้น: length, incident triangle count, outer/cut classification และ contribution \((2-\epsilon)|e|\)
+- ผลรวมเป็น integer exact: outer 16, cut 8, total 24
+
+## 7. แหล่งอ้างอิงและรุ่นแรก
+
+- รุ่นแรก: V0.14
+- แหล่ง: BOUNDARY_EDGE_DECOMPOSITION_TH.md, UNIFORM_BOUNDARY_CONTROL_TH.md, edge_ledger_C24.csv
+
+---
+
+# IN-013 — One-edge-flip local minimum and shortest separating cycle
+
+**รุ่นแรก:** V0.15  
+**สถานะ:** **retained** — finite/local structural results เท่านั้น  
+**ประเภทหลักฐาน:** (D) finite local-neighborhood audit + (A/D) cycle argument/certificate
+
+## 1. ข้อความผลลัพธ์ฉบับเต็ม
+
+มีผลสองข้อที่ต้องแยกจากกัน:
+
+**(i) One-edge-flip local result.** เมื่อตรวจ valid one-edge-flip neighborhood ของ parent triangulation ที่ใช้กับ C24 พบ triangulations 26 แบบที่ให้ certificate value เท่าเดิม และ 3 แบบที่ให้ค่าแย่กว่า ไม่มี neighbor ที่ตรวจใน neighborhood นี้ให้ค่าดีกว่า จึงเป็น non-strict local minimum ใน neighborhood ที่กำหนด
+
+**(ii) Shortest separating cycle.** ในกราฟ polygonal cycles ที่ใช้ vertices จาก C24 ตาม admissibility definition ของ V0.15 และล้อม central disk, ความยาว cycle ต่ำสุดเท่ากับ 8
+
+## 2. นิยามและสมมติฐาน
+
+- edge flip: แทน diagonal ของ quadrilateral ที่ triangulated อยู่ด้วย diagonal อีกเส้น หากเส้นใหม่นั้นทำให้ได้ valid triangulation
+- one-edge-flip neighborhood: triangulations ที่เข้าถึงได้ด้วยการ flip เพียงหนึ่งครั้งจาก triangulation ตั้งต้น
+- certificate value: objective quantity ที่เอกสาร V0.15 ใช้เปรียบเทียบ triangulation
+- separating cycle: simple polygonal cycle จาก candidate vertices ที่ล้อม central disk ตามนิยามใน proof file
+
+## 3. บทพิสูจน์/การตรวจทีละขั้น
+
+**ขั้นที่ 1 — กำหนด triangulation ตั้งต้นและ objective**
+
+ใช้ parent triangulation ของ C24 และ objective/certificate ตาม TRIANGULATION_LOCAL_OPTIMUM_TH.md. การเปรียบเทียบต้องใช้ค่าเดียวกันในทุก neighbor
+
+**ขั้นที่ 2 — สร้าง one-flip neighborhood**
+
+แจกแจง edge ที่ flip ได้และสร้าง triangulation ใหม่ทุกแบบที่เป็น valid. ต้องตัด flip ที่ให้เส้นทับ edge เดิมหรือไม่เป็น planar triangulation ออก
+
+**ขั้นที่ 3 — ตรวจทุก neighbor**
+
+ผลที่ inventory บันทึกไว้คือ 26 neighbors มีค่าเท่าเดิม และ 3 neighbors มีค่าแย่กว่า. ไม่มี neighbor ที่ให้ค่าดีกว่า จึงเป็น local minimum แบบไม่ strict ภายใน neighborhood นี้เท่านั้น
+
+**ขั้นที่ 4 — ตรวจ separating cycles**
+
+สร้าง candidate graph จาก C24 vertices และตรวจ simple cycles ที่ผ่าน admissibility condition และล้อม disk. ใช้ exact dynamic programming/cycle certificate เพื่อหาความยาวต่ำสุดที่เป็นไปได้
+
+**ขั้นที่ 5 — เปรียบเทียบ cycle ที่สั้นที่สุด**
+
+ใบรับรองของ V0.15 รายงาน shortest separating polygonal cycle length เท่ากับ 8. การตรวจนี้จำกัดอยู่กับ candidate vertices และเงื่อนไข cycle ที่ระบุในไฟล์ต้นฉบับ
+
+## 4. เงื่อนไขที่อนุญาตให้ใช้
+
+- local optimum: ใช้เฉพาะ one-edge-flip neighborhood ที่ถูกแจกแจงครบ
+- cycle length: ใช้เฉพาะ vertex set C24 และ admissibility/lifting rules ที่กำหนดในไฟล์ proof
+- ต้องระบุ objective value และ exact cycle certificate ให้ตรงกับต้นฉบับ
+
+## 5. ข้อจำกัด
+
+- ไม่ใช่ global minimum เหนือ triangulations ทุกชุด
+- one-flip local minimum ไม่ตัด possibility ว่าการ flip หลายครั้งอาจทำให้ค่า objective ดีขึ้น
+- shortest cycle ใน C24 ไม่ได้ให้ lower bound ของ separating cycle สำหรับ arbitrary packing
+- ไม่ได้พิสูจน์ universal cut-perimeter bound หรือปรับ \(N^*\le27\)
+
+## 6. โปรแกรมหรือ exact certificate
+
+- TRIANGULATION_LOCAL_OPTIMUM_TH.md
+- SHORTEST_SEPARATING_CYCLE_TH.md
+- UNIFORMITY_LIMITATIONS_TH.md
+- one-flip neighborhood ledger: 26 equal, 3 worse
+- shortest-cycle exact dynamic programming/cycle certificate; ชื่อสคริปต์, cycle witness และ lower-bound certificate ต้องดึงจาก ZIP V0.15 แล้วลง hash ก่อนปิด provenance audit
+
+## 7. แหล่งอ้างอิงและรุ่นแรก
+
+- รุ่นแรก: V0.15
+- แหล่ง: TRIANGULATION_LOCAL_OPTIMUM_TH.md, SHORTEST_SEPARATING_CYCLE_TH.md, UNIFORMITY_LIMITATIONS_TH.md
+
+---
+
+# IN-014 — Convex-hull containment theorem
+
+**รุ่นแรก:** V0.16  
+**สถานะ:** **open** — statement และ proof strategy ถูกบันทึก แต่ยังไม่ปิด line-by-line audit ในเอกสารชุดนี้  
+**ประเภทหลักฐานที่อ้าง:** (A) project theorem + (C) Oler dependency
+
+## 1. ข้อความทฤษฎีบทฉบับเต็ม
+
+ให้
+\[
+\Omega=[0,4]^2\setminus B^\circ((2,2),1)
+\]
+และให้ S เป็น feasible packing ใน \(\Omega\) ที่มี \(|S|\ge24\) และ minimum separation อย่างน้อย 1. ข้ออ้างของ V0.16 คือ
+\[
+\overline{B}((2,2),1)\subseteq\operatorname{conv}(S).
+\]
+กล่าวคือ closed unit disk รอบศูนย์กลางต้องอยู่ภายใน convex hull ของ S ทั้งหมด
+
+## 2. นิยามและสมมติฐาน
+
+- ใช้ closed disk ใน conclusion แม้ forbidden hole เป็น open disk
+- H=conv(S) เป็น convex hull
+- \(|S|\ge24\), separation อย่างน้อย 1, และ S อยู่ใน Q นอก open unit disk
+- ใช้ Oler (1961) inequality ตาม IN-005
+- กรณี collinear ต้องแยกจากกรณี hull มีพื้นที่บวก
+
+## 3. โครงบทพิสูจน์ที่ยืนยันได้จาก inventory
+
+**ขั้นที่ 1 — ตั้งข้อขัดแย้ง**
+
+สมมติว่ามีจุด z ใน closed unit disk ที่ไม่อยู่ใน H.
+
+**ขั้นที่ 2 — ใช้ separating hyperplane**
+
+เนื่องจาก H เป็น convex compact set และ z อยู่นอก H, ใช้ separating-hyperplane theorem เพื่อหาเส้นตรงที่แยก z ออกจาก H.
+
+**ขั้นที่ 3 — จำกัดรูปร่างของ H**
+
+ใช้ตำแหน่งของ z ภายใน unit disk ร่วมกับการที่ H อยู่ใน square เพื่อจำกัดบริเวณ convex hull ที่เป็นไปได้ และหาขอบเขตพื้นที่/เส้นรอบรูปของ H.
+
+**ขั้นที่ 4 — ใช้ Oler inequality**
+
+แทน bounds ของ area และ perimeter ลงใน Oler inequality เพื่อได้ \(|S|<24\), ขัดแย้งกับ \(|S|\ge24\).
+
+**สถานะของขั้นที่ 3:** เอกสาร inventory ไม่ได้เก็บสูตร support-line parameterization, area bound, perimeter bound หรือการแยกกรณีทิศทางครบถ้วนพอที่จะเขียนอสมการทุกบรรทัดอย่างรับรองได้ในรอบนี้ จึงไม่เติมสูตรขึ้นเอง
+
+## 4. เงื่อนไขที่อนุญาตให้ใช้
+
+ห้ามใช้ theorem เป็น established project proof ใน manuscript ฉบับสุดท้ายจนกว่าจะตรวจ:
+- exact statement ของ separating-line lemma
+- area/perimeter inequalities สำหรับทุกทิศทาง
+- กรณี tangent, boundary contact และ collinear
+- การแทนค่า Oler และ strict inequality ที่ได้ \(|S|<24\)
+
+## 5. ข้อจำกัด
+
+- แม้ theorem ถูกต้อง ก็ไม่ลด global bound 27 ด้วยตัวเองจนกว่าจะมีขั้นต่อไปที่ใช้ hull containment อย่างมีผล
+- การ scan 20,001 directions เป็นเพียง sanity check ไม่ใช่ proof
+- numerical direction scan ห้ามใช้แทนการพิสูจน์ทุก real direction
+
+## 6. โปรแกรมหรือ exact certificate
+
+- ต้นฉบับ: STRUCTURAL_HULL_THEOREM_TH.md
+- numerical check: scan 20,001 directions (sanity check เท่านั้น)
+- proof certificate ที่ต้องแนบ: analytic direction-independent inequalities, case split และ Oler substitution
+- สคริปต์/พิกัด/ผลตรวจและ exact status ของ collinear branch ต้องตรวจจาก ZIP V0.16
+
+## 7. แหล่งอ้างอิงและรุ่นแรก
+
+- รุ่นแรก: V0.16
+- แหล่ง: STRUCTURAL_HULL_THEOREM_TH.md
+- dependency: Oler (1961), EXT-01
+- **รายการที่ต้องทำต่อ:** เปิด ZIP V0.16 แล้วเทียบทุกบรรทัดก่อนยกระดับสถานะ open เป็น retained
+
+---
+
+# IN-015 — P25-UB: 25-point square upper bound
+
+**รุ่นที่ใช้ครั้งแรกในโครงการ:** V0.17  
+**ฐานอ้างอิงปัจจุบัน:** Nurmela–Östergård (1999), ตรวจทานข้อมูลเพิ่มเติม 2–4 ธันวาคม 2026  
+**สถานะ:** **retained** — imported published computer-assisted result  
+**ประเภทหลักฐาน:** (B) imported theorem
+
+## 1. ข้อความทฤษฎีบทฉบับเต็ม
+
+ให้
+\[
+d_{25}=\sup_{P_1,\ldots,P_{25}\in[0,1]^2}
+\min_{i\ne j}\|P_i-P_j\|_2.
+\]
+P25-UB กล่าวว่าค่า optimum ไม่เกิน \(1/4\):
+\[
+d_{25}\le\frac14.
+\]
+กริด \(5\times5\) ทำระยะต่ำสุดได้ \(1/4\), จึง \(d_{25}=1/4\).
+
+## 2. นิยามและสมมติฐาน
+
+- โดเมนเป็น closed unit square
+- มีจุด 25 จุด
+- objective คือ maximum possible minimum pairwise distance
+- ต้องแยก P25-UB (ค่าขอบเขตบน) ออกจาก P25-EQ (ความ rigid ของ equality configuration)
+
+## 3. บทพิสูจน์/ที่มาของผลลัพธ์
+
+**ขั้นที่ 1 — lower bound ของ square problem**
+
+กริด
+\[
+G=\{(i/4,j/4):i,j=0,1,2,3,4\}
+\]
+มี 25 จุดและระยะต่ำสุดเท่ากับ \(1/4\). จึง \(d_{25}\ge1/4\).
+
+**ขั้นที่ 2 — upper bound จากวรรณกรรม**
+
+Nurmela–Östergård (1999) แปลงปัญหา point spreading เป็นปัญหา packing ของวงกลมเท่ากันใน square โดยใช้ความสัมพันธ์
+\[
+r_n=\frac{d_n}{2d_n+2}.
+\]
+เมื่อ \(d_{25}=1/4\), ได้
+\[
+r_{25}=\frac{1/4}{2(1/4)+2}=\frac{1/4}{5/2}=\frac1{10}.
+\]
+
+**ขั้นที่ 3 — affine correspondence**
+
+ใช้ affine map
+\[
+F(x,y)=\left(\frac1{10}+\frac45x,\frac1{10}+\frac45y\right).
+\]
+ระยะระหว่างจุดถูกคูณด้วย \(4/5\). ถ้าจุดต้นฉบับมี minimum separation \(1/4\), จุดศูนย์กลางวงกลมภาพมี separation อย่างน้อย
+\[
+\frac45\cdot\frac14=\frac15=2\left(\frac1{10}\right).
+\]
+และขอบ square มี margin \(1/10\), จึงได้วงกลมรัศมี \(1/10\) อยู่ภายใน square โดยไม่ทับกัน
+
+**ขั้นที่ 4 — upper bound**
+
+ใช้ published global optimality result ของ NO99 สำหรับ 25 equal circles ใน square เพื่อห้ามการจัดวาง point set ที่มี minimum separation มากกว่า \(1/4\). จึง \(d_{25}\le1/4\). ประกบกับ grid witness ในขั้นที่ 1 ได้ \(d_{25}=1/4\).
+
+## 4. เงื่อนไขที่อนุญาตให้ใช้
+
+- ต้องใช้นิยาม square circle-packing และ point-spreading ที่ affine-equivalent ตาม NO99
+- ห้ามนำค่ารัศมีวงกลมไปเทียบกับระยะจุดโดยไม่ใช้ความสัมพันธ์/affine map
+- P25-UB ใช้สรุปค่า optimum แต่ไม่เพียงพอสำหรับ rigidity
+
+## 5. ข้อจำกัด
+
+- P25-UB เพียงอย่างเดียวไม่บอกว่า arrangement ที่ทำ equality มีแบบเดียว
+- โครงการไม่ได้รัน global enumeration ของ NO99 เอง
+- การตรวจ coordinate files และ 136 records เป็น structural/source audit; ไม่ใช่การพิสูจน์ upper bound แทน NO99
+
+## 6. โปรแกรมหรือ exact certificate
+
+**หลักฐานต้นฉบับ:** NO99 ใช้ 6×6 tiling, D4 symmetry, tile-combination enumeration, elimination และ interval methods ตามที่อธิบายในบทความ
+
+**สถานะการทำซ้ำในโครงการ:**
+- ยังไม่ได้ rerun initial 75,112,674 combinations
+- ผู้เขียนเผยแพร่รายการ 25 และ 25.dat; การตรวจรายการและ D4 reconstruction เป็น cross-check เฉพาะข้อมูลที่เข้าถึงได้
+- ห้ามระบุว่า project verifier พิสูจน์ P25-UB ด้วยตัวเอง
+
+## 7. แหล่งอ้างอิงและรุ่นแรก
+
+- รุ่นแรกในโครงการ: V0.17 ผ่านเส้นทาง Wengerodt (1987)
+- ฐานอ้างอิงปัจจุบัน: K. J. Nurmela and P. R. J. Östergård (1999), “More Optimal Packings of Equal Circles in a Square,” Discrete & Computational Geometry 22, 439–457, DOI 10.1007/PL00009472
+- Wengerodt คงไว้ใน historical register; ไม่อ้างว่าได้ตรวจ Mathematical Reviews MR1453444 ฉบับจริง
+
+---
+
+# IN-016 — P25-EQ: 25-point square equality rigidity
+
+**รุ่นที่ใช้ครั้งแรกในโครงการ:** V0.17 ผ่าน Wengerodt (1987)  
+**ฐานอ้างอิงปัจจุบัน:** Nurmela–Östergård (1999)  
+**สถานะ:** **retained** — imported published computer-assisted rigidity result; independent reproduction open  
+**ประเภทหลักฐาน:** (B) imported theorem
+
+## 1. ข้อความทฤษฎีบทฉบับเต็ม
+
+ถ้า \(P_1,\ldots,P_{25}\in[0,1]^2\) และ
+\[
+\|P_i-P_j\|_2\ge\frac14\qquad(i\ne j),
+\]
+แล้วชุดจุดต้องเป็นกริด
+\[
+G=\{(i/4,j/4):i,j=0,1,2,3,4\}
+\]
+ภายใต้ square symmetries และ relabeling ของจุด
+
+## 2. นิยามและสมมติฐาน
+
+- ใช้ closed unit square
+- มี 25 distinct points
+- minimum separation อย่างน้อย 1/4
+- P25-EQ เป็น equality-rigidity result ที่แรงกว่า P25-UB
+- square symmetries รวมการหมุน/สะท้อนที่รักษาสี่เหลี่ยม
+
+## 3. ที่มาของบทพิสูจน์และเหตุผลที่นำมาใช้
+
+**ขั้นที่ 1 — P25-UB บังคับ equality**
+
+จาก P25-UB, minimum separation ของ 25-point configuration ไม่เกิน \(1/4\). เมื่อสมมติว่าระยะทุกคู่ไม่น้อยกว่า \(1/4\), configuration จึงอยู่ใน equality case
+
+**ขั้นที่ 2 — ต้องใช้ rigidity ไม่ใช่ upper bound อย่างเดียว**
+
+P25-UB บอกเพียงว่าไม่มี minimum separation มากกว่า \(1/4\). ยังไม่ตัด arrangement อื่นที่ทำค่าเท่ากับ \(1/4\). P25-EQ เพิ่มข้อสรุปว่า equality configuration ทั้งหมดเป็น 5×5 grid ภายใต้สมมาตร
+
+**ขั้นที่ 3 — ฐาน computer-assisted ของ NO99**
+
+บทความ NO99 ใช้การแบ่งเป็น 6×6 tiles และลดกรณีด้วย square symmetry. Table 3 ระบุจำนวน initial symmetry-reduced combinations \(T=75,112,674\) และจำนวน \(T'=136\) หลัง initial elimination; advanced elimination เป็นคนละขั้นกับ initial elimination. จากนั้นใช้ interval-based local analysis รวมถึง Theorem 3 และการเปรียบเทียบ combination ที่เหลือเพื่อรองรับข้อสรุป global
+
+**ขั้นที่ 4 — local uniqueness ไม่ใช่ global uniqueness เพียงลำพัง**
+
+Theorem 3 ให้ local existence/uniqueness ใน error-square neighborhoods ที่กำหนด. การสรุป global equality rigidity ต้องประกอบกับการแจกแจงและกำจัด tile combinations ทั้งหมด และการเปรียบเทียบกรณีที่เหลือ ไม่ใช่อ้าง local theorem เพียงข้อเดียว
+
+**ขั้นที่ 5 — ข้อสรุปนำเข้า**
+
+เมื่อรับ published global proof ของ NO99, ทุก 25-point equality arrangement จึงเป็น 5×5 grid modulo symmetries/relabeling
+
+## 4. เงื่อนไขที่อนุญาตให้ใช้
+
+- ต้องอ้างทั้ง global enumeration/elimination และ local certification ของ NO99 ตามที่ paper ใช้
+- ห้ามอ้าง Theorem 3 (local uniqueness) อย่างโดดเดี่ยวเป็น global uniqueness proof
+- ต้องระบุว่าเป็น imported computer-assisted result เมื่อใช้ใน P.A.R.A.M.Y
+- ต้องแยกจำนวน 75,112,674 initial combinations ออกจาก 136 รายการหลัง initial elimination และแยก advanced elimination ออกจาก initial elimination
+
+## 5. ข้อจำกัด
+
+- P.A.R.A.M.Y ยังไม่ได้ทำซ้ำการ elimination ทั้ง 75,112,674 combinations
+- Proceedings [17] ที่ NO99 อ้างสำหรับ proof-of-correctness ของ Theorem 3 ยังไม่ได้รับฉบับเต็มและอ่านตรวจ
+- D4 reconstruction 1,024 assignments → 136 orbits และการ match records จาก author listing ยืนยัน structural crosswalk ของรายการที่เข้าถึงได้ ไม่ใช่การทำซ้ำ global search
+- 25.dat.pac exact coordinate audit เป็นหลักฐานข้อมูล witness/coordinates เท่าที่ไฟล์และ provenance อนุญาต ไม่ใช่หลักฐานแทน global rigidity theorem
+- Wengerodt ถูกเก็บเป็น historical route; รายงานเรื่อง gap จากแหล่งทุติยภูมิยังไม่สามารถระบุรายละเอียด gap โดยตรงเพราะยังไม่ได้อ่านข้อความ MR1453444 ฉบับจริง
+
+## 6. โปรแกรมหรือ exact certificate
+
+**ต้นฉบับ NO99:** computer-assisted search และ interval arithmetic; ต้องอธิบายรายละเอียดตามบทความและ supplementary/proceedings proof เมื่อเข้าถึงได้
+
+**สิ่งที่โครงการตรวจแล้ว:**
+- author-hosted 25 listing: 136 rank/binary-string records
+- 25.dat / coordinate data audit
+- 1,024 boundary assignments; Burnside count 136 D4 orbits
+- canonical orbit representatives match 136 listing records
+- one 36-bit string/rank cross-check against article appendix
+
+**สิ่งที่ยังไม่ทำ:** full 75,112,674-combination elimination reproduction
+
+## 7. แหล่งอ้างอิงและรุ่นแรก
+
+- รุ่นแรกในโครงการ: V0.17 อ้าง Wengerodt (1987)
+- ฐานปัจจุบัน: Nurmela–Östergård (1999), Discrete & Computational Geometry 22, 439–457, DOI 10.1007/PL00009472
+- รายละเอียดข้อมูลเพิ่มเติม: NO99_N25_UPLOADED_SOURCE_AUDIT_2026-12-04_TH.md, NO99_N25_BOUNDARY_ORBIT_RECONSTRUCTION_2026-12-04_TH.md, NO99_NEXT_ACTION_PLAN_2026-12-03_TH.md
+
+---
+
+# IN-017 — Scaling lemma and exact base-domain deduction
+
+**รุ่นแรก:** V0.17–V0.18  
+**สถานะ:** **retained** — exact deduction จาก P25-EQ + C24  
+**ประเภทหลักฐาน:** (C) project deduction จาก imported theorem + (A/D) witness
+
+## 1. ข้อความทฤษฎีบทฉบับเต็ม
+
+สำหรับ
+\[
+\Omega_t=[0,4]^2\setminus B^\circ((2,2),t),
+\]
+ถ้า \(0<t\le1\) และจุดต่างกันทุกคู่มีระยะอย่างน้อย 1 แล้ว maximum cardinality เท่ากับ
+\[
+N^*(t)=24.
+\]
+
+## 2. นิยามและสมมติฐาน
+
+- scale map \(T(x,y)=(x/4,y/4)\)
+- square side 4 แปลงเป็น unit square
+- minimum separation 1 แปลงเป็น \(1/4\)
+- P25-EQ ใช้กับ 25 จุดใน closed unit square
+- hole เปิดและมี radius \(t>0\)
+- C24 witness อยู่ห่าง center อย่างน้อย 1
+
+## 3. บทพิสูจน์ทีละขั้น
+
+### Upper bound: \(N^*(t)\le24\)
+
+**ขั้นที่ 1 — สมมติว่ามี 25 จุด feasible**
+
+ถ้า \(N^*(t)\ge25\), เลือก feasible subset จำนวน 25 จุด \(S_{25}\).
+
+**ขั้นที่ 2 — ปรับสเกล**
+
+ใช้ \(T(x,y)=(x/4,y/4)\). จุดภาพอยู่ใน \([0,1]^2\). สำหรับจุด p,q:
+\[
+\|T(p)-T(q)\|_2=\frac14\|p-q\|_2\ge\frac14.
+\]
+
+**ขั้นที่ 3 — ใช้ P25-EQ**
+
+จาก IN-016, จุดภาพ 25 จุดต้องเป็นกริด
+\[
+\{(i/4,j/4):i,j=0,1,2,3,4\}.
+\]
+
+**ขั้นที่ 4 — ปรับกลับ**
+
+เมื่อคูณพิกัดกลับด้วย 4, จุดต้องเป็น integer grid
+\[
+\{(i,j):i,j=0,1,2,3,4\},
+\]
+ซึ่งมีจุดตรงกลาง \((2,2)=c\) อยู่ด้วย
+
+**ขั้นที่ 5 — เกิดข้อขัดแย้ง**
+
+เพราะ \(t>0\), ศูนย์กลาง c อยู่ใน open hole \(B^\circ(c,t)\). จึงไม่เป็น feasible point. แต่ P25-EQ บังคับให้มี c ใน 25-point grid ซึ่งขัดแย้ง
+
+ดังนั้นไม่มี feasible set 25 จุด และ \(N^*(t)\le24\).
+
+### Lower bound: \(N^*(t)\ge24\)
+
+**ขั้นที่ 6 — ใช้ C24 witness**
+
+จาก IN-001, C24 มี 24 จุด ทุกคู่ห่างกันอย่างน้อย 1 และทุกจุดห่างจาก c อย่างน้อย 1
+
+**ขั้นที่ 7 — ใช้ \(0<t\le1\)**
+
+ทุกจุดมีระยะจาก c อย่างน้อย \(1\ge t\), จึงอยู่นอกหรือบนขอบหลุมเปิด. ดังนั้น C24 feasible และ \(N^*(t)\ge24\).
+
+**ขั้นที่ 8 — ประกบขอบเขต**
+\[
+24\le N^*(t)\le24
+\quad\Longrightarrow\quad
+\boxed{N^*(t)=24}.
+\]
+
+## 4. เงื่อนไขที่อนุญาตให้ใช้
+
+- square side 4, center c, minimum separation 1
+- \(t>0\) สำหรับ contradiction จาก center
+- \(t\le1\) สำหรับ C24 lower-bound witness
+- P25-EQ ต้องใช้ในรูป equality rigidity; P25-UB อย่างเดียวไม่พอจะบังคับว่ามี center point
+
+## 5. ข้อจำกัด
+
+- ไม่ขยายไป \(t>1\) ด้วย C24 witness เดิม
+- ผลนี้ไม่ใช่ proof ที่ P.A.R.A.M.Y ค้นหา 25-point square packing เอง; P25-EQ เป็น imported result
+- เส้นทางที่ใช้เพียง \(d_{26}<1/4\) ให้เพียง \(N^*\le25\), ไม่พอปิด \(N^*=24\)
+
+## 6. โปรแกรมหรือ exact certificate
+
+- verify_v017.py: ตรวจ C24, scaling relation, forbidden center และ witness conditions ตาม source audit; ไม่ได้พิสูจน์ P25-EQ
+- C24 exact witness: IN-001
+- P25-EQ: imported NO99 computer-assisted proof
+- การตรวจ arithmetic ของ map T ทำได้ exact ด้วย rational coordinates
+
+## 7. แหล่งอ้างอิงและรุ่นแรก
+
+- รุ่นแรก: V0.17 FINAL_PROOF_TH.md ผ่าน Wengerodt route
+- การอัปเดต dependency: NO99 (1999) P25-UB/P25-EQ
+- Proof Companion Sections B–C; V0_17_TO_V0_20_THEOREM_DEPENDENCY_AUDIT_2026-12-02_TH.md
+
+---
+
+# IN-018 — Parameter-family theorem
+
+**รุ่นแรก:** V0.18  
+**สถานะ:** **retained** — parameter corollary จาก IN-016/IN-001  
+**ประเภทหลักฐาน:** (C) project deduction จาก imported theorem + scaled exact witness
+
+## 1. ข้อความทฤษฎีบทฉบับเต็ม
+
+ให้
+\[
+\Omega_{s,r}=[0,4s]^2\setminus B^\circ((2s,2s),r)
+\]
+และให้ minimum separation เป็น \(s\). ถ้า
+\[
+s>0,\qquad 0<r\le s,
+\]
+แล้ว
+\[
+\boxed{N^*(s,r)=24}.
+\]
+
+## 2. นิยามและสมมติฐาน
+
+- s เป็น scale ของ minimum separation และ side-length unit
+- r เป็นรัศมีหลุมเปิด
+- square มี side \(4s\), center \((2s,2s)\)
+- จุดบน hole boundary อนุญาต
+- P25-EQ ใช้ใน unit-square normalization
+
+## 3. บทพิสูจน์ทีละขั้น
+
+### Upper bound
+
+**ขั้นที่ 1 — สมมติว่ามี 25 จุด**
+
+สมมติว่ามี feasible set S จำนวน 25 จุดใน \([0,4s]^2\).
+
+**ขั้นที่ 2 — normalize square**
+
+กำหนด
+\[
+T_s(x,y)=\left(\frac{x}{4s},\frac{y}{4s}\right).
+\]
+เพราะ \(s>0\), map นี้นิยามได้และส่ง square ไปเป็น \([0,1]^2\).
+
+**ขั้นที่ 3 — normalize separation**
+
+สำหรับ p,q ใน S:
+\[
+\|T_s(p)-T_s(q)\|_2
+=\frac{\|p-q\|_2}{4s}
+\ge\frac{s}{4s}=\frac14.
+\]
+
+**ขั้นที่ 4 — ใช้ P25-EQ**
+
+P25-EQ บังคับว่าชุดภาพต้องเป็น 5×5 grid ซึ่งมีจุด center \((1/2,1/2)\). เมื่อปรับกลับ จุดนั้นคือ \((2s,2s)\).
+
+**ขั้นที่ 5 — ใช้ \(r>0\)**
+
+จุด center อยู่ใน open hole ทุกครั้งที่ \(r>0\), จึงเป็นไปไม่ได้ที่ S จะเป็น feasible set จำนวน 25 จุด. ดังนั้น \(N^*(s,r)\le24\).
+
+### Lower bound
+
+**ขั้นที่ 6 — สร้าง scaled C24**
+
+กำหนด
+\[
+G_{24}^{(s)}
+=\{(si,sj):i,j\in\{0,1,2,3,4\}\}\setminus\{(2s,2s)\}.
+\]
+
+**ขั้นที่ 7 — ตรวจ separation**
+
+ระยะระหว่างจุดต่างกันทุกคู่เป็น s คูณระยะระหว่าง integer grid points เดิม จึงไม่น้อยกว่า s.
+
+**ขั้นที่ 8 — ตรวจหลุม**
+
+จุดทุกจุดอยู่ห่างจาก \((2s,2s)\) อย่างน้อย s. เมื่อ \(r\le s\), จึงมีระยะอย่างน้อย r และไม่อยู่ใน open hole. โดยเฉพาะ \(r=s\) จุดที่ระยะเท่ากับ r อยู่บน boundary และยังอนุญาต
+
+**ขั้นที่ 9 — นับจุด**
+
+มี 25 จุดใน full scaled grid และตัด center ออกหนึ่งจุด จึงเหลือ 24 จุด. ดังนั้น \(N^*(s,r)\ge24\).
+
+**ขั้นที่ 10 — ประกบ bounds**
+\[
+24\le N^*(s,r)\le24
+\quad\Longrightarrow\quad
+N^*(s,r)=24.
+\]
+
+## 4. เงื่อนไขที่อนุญาตให้ใช้
+
+ใช้ได้ทุก real parameters \(s,r\) ที่ \(s>0\) และ \(0<r\le s\), โดย square side ต้องเป็น \(4s\), hole center ต้องตรงกับ square center และ minimum separation ต้องเป็น s.
+
+## 5. ข้อจำกัด
+
+- ไม่ครอบคลุม \(r>s\); scaled C24 witness ไม่รับประกันว่า feasible
+- ไม่ใช่ทฤษฎีบท packing สากลใหม่ที่พิสูจน์โดยไม่พึ่ง square equality rigidity; เป็น corollary ของ P25-EQ + scaling + C24
+- smoke tests ของ rational parameter examples เป็นเพียงการตรวจตัวอย่าง ไม่ใช่หลักฐานสำหรับ real parameters ทุกคู่
+
+## 6. โปรแกรมหรือ exact certificate
+
+- V0.18 PARAMETER_FAMILY_THEOREM_TH.md
+- V0.18 verifier ตรวจตัวอย่าง rational 6 ชุดตาม dependency audit; ชื่อไฟล์ verifier และ hash ให้ยืนยันจาก archive ก่อนการทำซ้ำระดับ byte
+- พิสูจน์สำหรับทุก real \(s,r\) มาจาก scaling argument ใน Sections 3 ไม่ได้มาจากจำนวน smoke tests
+- exact scaled witness ใช้ integer coordinates multiplied by s; proof เป็น symbolic และรองรับ real s>0
+
+## 7. แหล่งอ้างอิงและรุ่นแรก
+
+- รุ่นแรก: V0.18 PARAMETER_FAMILY_THEOREM_TH.md
+- dependency ปัจจุบัน: IN-016 จาก NO99 (1999), C24 witness IN-001
+- Proof Companion Section C3
+- V0_17_TO_V0_20_THEOREM_DEPENDENCY_AUDIT_2026-12-02_TH.md
+
+---
+
+## 19. สรุปสถานะชุด IN-001 ถึง IN-018
+
+| ID | ผลลัพธ์โดยย่อ | สถานะ | ข้อจำกัด/งานต่อ |
+|---|---|---|---|
+| IN-001 | C24 witness | retained | ผูก exact verifier/hash ของ V0.1 |
+| IN-002 | 60/32 diameter covers | superseded | historical bound; ใช้เมื่อ t≥1 |
+| IN-003 | Area bound 30 | superseded | valid but weaker than Oler 27 |
+| IN-004 | q8/q12/q16 finite-grid optimum | retained | finite-grid only; q8/q12 solver logs ต้องตรวจ |
+| IN-005 | Oler continuous bound 27 | retained | imported theorem; collinear handled separately |
+| IN-006 | alternate bounds 30/32 | superseded | verify full V0.8 integral-cover derivation |
+| IN-007 | C24 annular complex | retained | witness-specific only |
+| IN-008 | universal safe subcomplex | retained | no uniform topology/perimeter control |
+| IN-009 | pure hole-aware complex | retained | “pure” ใช้ในความหมาย no dangling edge; isolated vertices allowed |
+| IN-010 | dangling-edge deletion | retained | local identity only |
+| IN-011 | triangulation/perimeter bounds | retained | coarse; verify h convention with source |
+| IN-012 | cut-perimeter counterexample | retained | C24-specific negative result |
+| IN-013 | one-flip/cycle results | retained | local/finite only; attach exact cycle/flip records |
+| IN-014 | convex-hull containment | open | line-by-line inequalities and all cases need source audit |
+| IN-015 | P25-UB | retained | imported NO99; not independently rerun |
+| IN-016 | P25-EQ | retained | imported NO99 computer-assisted proof; reproduction open |
+| IN-017 | base \(N^*(t)=24\) | retained | depends on P25-EQ + C24 |
+| IN-018 | parameter family | retained | depends on P25-EQ + scaled C24 |
+
+## 20. จุดตรวจค้างก่อนปิดชุดแรก
+
+1. เปิด ZIP V0.1–V0.16 และบันทึกชื่อไฟล์จริง, SHA256, script names, command line และ exact outputs ที่เกี่ยวข้องกับ IN-001 ถึง IN-014
+2. IN-003: เทียบสูตร area proof กับ V0.3 ต้นฉบับ; ตรวจ Steiner formula และพื้นที่ inner disk
+3. IN-004: แยก solver logs ของ q8/q12 ออกจาก q16 exact weighted certificate; ห้ามใช้คำว่า exact certificate เหมารวมทั้งสาม q
+4. IN-007: ตรวจ triangulation/edge incidence ledger และพื้นที่ 12 ด้วยพิกัด exact
+5. IN-009: ตัดสินใจคำศัพท์ “pure” และกำหนดนิยามโครงการให้ไม่ขัดกับ standard purity
+6. IN-011: ตรวจกรณี collinear hull vertices และนิยาม h ในสูตร edge count
+7. IN-013: แนบ complete one-flip neighbor list, shortest-cycle witness และ lower-bound certificate
+8. IN-014: ตรวจ proof file ทุกบรรทัด รวม separating-line direction, area/perimeter bounds, strict inequality และ collinear case
+9. IN-015/016: รักษาความต่างระหว่าง P25-UB กับ P25-EQ; ไม่อ้าง project reproduction
+10. หลังปิดจุดข้างต้นแล้วจึงเลื่อนสถานะ audit ของรายการที่ยังค้าง และทำชุด IN-019 ถึง IN-032 ต่อด้วยแม่แบบเดียวกัน
+
+---
+
+## แหล่งเอกสารของโครงการ
+
+- Theorem–Lemma Inventory V0.1–V0.23: https://github.com/number-theory-Lab/PAJAMY-EXP-MATH-007-Archives/blob/main/THEOREM_LEMMA_INVENTORY_V0_1_TO_V0_23_2026-12-06_TH.md
+- Working Master TOC and Version Crosswalk: https://github.com/number-theory-Lab/PAJAMY-EXP-MATH-007-Archives/blob/main/MASTER_TOC_VERSION_CROSSWALK_WORKING_2026-12-06_TH.md
+- Proof Companion and project status: https://github.com/number-theory-Lab/PAJAMY-EXP-MATH-007-Archives/blob/main/P.A.R.A.M.Y_EXP_MATH_007_PROOF_COMPANION_AND_STATUS_2026-12-02_TH.md
+- V0.17–V0.20 theorem dependency audit: https://github.com/number-theory-Lab/PAJAMY-EXP-MATH-007-Archives/blob/main/V0_17_TO_V0_20_THEOREM_DEPENDENCY_AUDIT_2026-12-02_TH.md
+- NO99 n=25 source audit: https://github.com/number-theory-Lab/PAJAMY-EXP-MATH-007-Archives/blob/main/NO99_N25_UPLOADED_SOURCE_AUDIT_2026-12-04_TH.md
+- NO99 D4 boundary-orbit reconstruction: https://github.com/number-theory-Lab/PAJAMY-EXP-MATH-007-Archives/blob/main/NO99_N25_BOUNDARY_ORBIT_RECONSTRUCTION_2026-12-04_TH.md
+- NO99 reproduction gate and action plan: https://github.com/number-theory-Lab/PAJAMY-EXP-MATH-007-Archives/blob/main/NO99_NEXT_ACTION_PLAN_2026-12-03_TH.md
