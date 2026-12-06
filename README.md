@@ -109,3 +109,7 @@ See [THEOREM_LEMMA_INVENTORY_V0_1_TO_V0_23_2026-12-06_TH.md](THEOREM_LEMMA_INVEN
 ## Proof-Level Audit Sheets: IN-001 to IN-018 (first pass, 2026-12-06)
 
 The first proof-level audit set applies the same seven-part template to IN-001–IN-018: full statement, definitions and assumptions, stepwise proof, conditions of use, limitations, verifier/certificate, source and first version, plus retained/superseded/open status. IN-014 remains open pending line-by-line review of its source inequalities; NO99 P25-EQ remains an imported computer-assisted result and has not been independently reproduced by this project. See [PROOF_LEVEL_AUDIT_SHEETS_IN001_IN018_2026-12-06_TH.md](PROOF_LEVEL_AUDIT_SHEETS_IN001_IN018_2026-12-06_TH.md).
+
+## Certificate provenance audit — IN-001 to IN-014 (2026-12-06)
+
+The archive register maps the original V0.1–V0.16 ZIP packages by size and GitHub blob SHA-1, then links each theorem claim to its archived proof, witness, certificate, verifier and run log. It separates source provenance from independent verifier reruns; V0.16/IN-014 proof audit is closed, while reruns for earlier verifier suites remain tracked as open. See [CERTIFICATE_PROVENANCE_AUDIT_IN001_IN014_2026-12-06_TH.md](CERTIFICATE_PROVENANCE_AUDIT_IN001_IN014_2026-12-06_TH.md).
