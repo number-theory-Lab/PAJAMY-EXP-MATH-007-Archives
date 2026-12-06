@@ -1031,10 +1031,10 @@ P(K)\le16+4\sqrt2(3n-2h-3).
 
 ## 6. โปรแกรมหรือ exact certificate
 
-- V0.13 UNIFORM_APCHI_CONTROL_TH.md
-- V0.14 UNIFORM_BOUNDARY_CONTROL_TH.md (ระบุ h รวม collinear boundary vertices)
-- การตรวจ exact ควรตรวจ Euler count, triangle-edge incidence และ edge ledger; ความยาวขอบใช้พิกัด exact หรือ upper bound \(4\sqrt2\)
-- เอกสารนี้ยังไม่บันทึกชื่อ script และ hash เฉพาะสำหรับการสร้าง parent triangulation ทุกกรณี
+- V0.13 UNIFORM_APCHI_CONTROL_TH.md, verify_uniform_bounds.py และ verify_pure_complex.py (ทั้งสองใช้ Fraction; member SHA-1 อยู่ใน provenance report)
+- V0.14 UNIFORM_BOUNDARY_CONTROL_TH.md ยืนยัน convention ของ h ว่านับ boundary-chain vertices รวม collinear boundary points
+- V0.13 parent/pure-complex example files มีข้อมูล vertices.csv, parent_triangles.csv, pure_complex/triangles.csv และ pure_complex/edges.csv สำหรับ C24; ตรวจ exact incidence จากข้อมูลเหล่านี้ได้
+- V0.14 boundary checker และ source member hashes ถูกบันทึกใน provenance report; ในรอบนี้ตรวจ source และไฟล์ แต่ไม่ได้ execute Python checker ใหม่
 
 ## 7. แหล่งอ้างอิงและรุ่นแรก
 
@@ -1047,7 +1047,7 @@ P(K)\le16+4\sqrt2(3n-2h-3).
 # IN-012 — Boundary decomposition and cut-perimeter counterexample
 
 **รุ่นแรก:** V0.14  
-**สถานะ:** **retained** — negative result/counterexample ที่ห้ามลบ  
+**สถานะ:** **retained** — negative result/counterexample ที่ตรวจจาก edge ledger แบบ exact  
 **ประเภทหลักฐาน:** (A) exact geometric counterexample + (D) edge ledger
 
 ## 1. ข้อความผลลัพธ์ฉบับเต็ม
@@ -1060,7 +1060,7 @@ P=P_{\rm outer}+P_{\rm cut}.
 \[
 P_{\rm outer}=16,\qquad P_{\rm cut}=8,\qquad P=24.
 \]
-ดังนั้น conjecture ว่า pond-cut contribution ของทุก complex ต้องไม่เกิน \(2\pi\) เป็นเท็จ เพราะ \(8>2\pi\) เมื่อใช้ \(\pi<4\).
+ดังนั้น conjecture ว่า pond-cut contribution ของทุก complex ต้องไม่เกิน \(2\pi\) เป็นเท็จ เพราะ \(8>44/7>2\pi\) จาก Archimedes' bound \(\pi<22/7\).
 
 ## 2. นิยามและสมมติฐาน
 
@@ -1116,7 +1116,7 @@ P=16+8=24.
 # IN-013 — One-edge-flip local minimum and shortest separating cycle
 
 **รุ่นแรก:** V0.15  
-**สถานะ:** **retained** — finite/local structural results เท่านั้น  
+**สถานะ:** **retained** — finite/local structural results; source and certificate provenance closed  
 **ประเภทหลักฐาน:** (D) finite local-neighborhood audit + (A/D) cycle argument/certificate
 
 ## 1. ข้อความผลลัพธ์ฉบับเต็ม
@@ -1171,16 +1171,18 @@ source core.py ลด separator เป็น convex cycle ได้เพรา�
 
 ## 6. โปรแกรมหรือ exact certificate
 
-- TRIANGULATION_LOCAL_OPTIMUM_TH.md
-- SHORTEST_SEPARATING_CYCLE_TH.md
-- UNIFORMITY_LIMITATIONS_TH.md
+- TRIANGULATION_LOCAL_OPTIMUM_TH.md; SHORTEST_SEPARATING_CYCLE_TH.md; UNIFORMITY_LIMITATIONS_TH.md
+- verify_parent_triangulation.py ตรวจ parent triangulation: 30 nondegenerate triangles, 53 edges, area 16 และ pairwise simplicial intersections
 - one_flip_neighborhood.csv: 29 legal flips, 26 equal, 3 worse, 0 improving; SHA-1 21c79b0826dd8b54f4464ad3042bf4bacd70912f
 - core.py ใช้ exact Fraction, ตรวจ legal flips และสร้าง cyclic-DAG shortest-path DP; SHA-1 0a93bacebb422b323c97c89faebe082cef6e9e0b
+- verify_one_flip_local_minimum.py SHA-1 cf34def612840697e880c101adcd7466ab4b210e; verify_shortest_cycle.py SHA-1 fcb8cefbf1d33e3af07aa6aa833b982fd90ff8ba
+- shortest_cycle_certificate.json SHA-1 d8468d867dcfdc6dd261e8ef4f5cb63ffd6f57b1; records 160 eligible directed edges, rational DP lower bound 8 and expanded 8-edge witness of exact length 8
+- V0_15_CHECK_LOG.txt records ALL V0.15 CHECKS: PASS; scripts were source-inspected, not re-executed in this runtime
 
 ## 7. แหล่งอ้างอิงและรุ่นแรก
 
 - รุ่นแรก: V0.15
-- verify_one_flip_local_minimum.py SHA-1 cf34def612840697e880c101adcd7466ab4b210e; verify_shortest_cycle.py SHA-1 fcb8cefbf1d33e3af07aa6aa833b982fd90ff8ba; shortest_cycle_certificate.json SHA-1 d8468d867dcfdc6dd261e8ef4f5cb63ffd6f57b1
+- แหล่ง: TRIANGULATION_LOCAL_OPTIMUM_TH.md, SHORTEST_SEPARATING_CYCLE_TH.md, UNIFORMITY_LIMITATIONS_TH.md, core.py, V0_15_CHECK_LOG.txt
 
 ---
 
