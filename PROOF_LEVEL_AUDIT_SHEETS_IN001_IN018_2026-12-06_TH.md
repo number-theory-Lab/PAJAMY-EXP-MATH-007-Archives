@@ -1178,78 +1178,223 @@ P=16+8=24.
 # IN-014 — Convex-hull containment theorem
 
 **รุ่นแรก:** V0.16  
-**สถานะ:** **open** — statement และ proof strategy ถูกบันทึก แต่ยังไม่ปิด line-by-line audit ในเอกสารชุดนี้  
-**ประเภทหลักฐานที่อ้าง:** (A) project theorem + (C) Oler dependency
+**ผลการตรวจ:** **retained — proof-level audit closed (6 ธันวาคม 2026)**  
+**ประเภทหลักฐาน:** (A) project theorem + (C) Oler dependency + (D) exact arithmetic/witness verification
 
 ## 1. ข้อความทฤษฎีบทฉบับเต็ม
 
 ให้
 \[
-\Omega=[0,4]^2\setminus B^\circ((2,2),1)
+Q=[0,4]^2,\quad c_0=(2,2),\quad
+\Omega=Q\setminus B^\circ(c_0,1).
 \]
-และให้ S เป็น feasible packing ใน \(\Omega\) ที่มี \(|S|\ge24\) และ minimum separation อย่างน้อย 1. ข้ออ้างของ V0.16 คือ
+ให้ \(S\subseteq\Omega\) เป็น finite set ที่จุดต่างกันทุกคู่มีระยะยุคลิดอย่างน้อย 1 และสมมติว่า \(|S|\ge24\). ให้ \(H=\operatorname{conv}(S)\). แล้ว
 \[
-\overline{B}((2,2),1)\subseteq\operatorname{conv}(S).
+\boxed{\overline B(c_0,1)\subseteq H.}
 \]
-กล่าวคือ closed unit disk รอบศูนย์กลางต้องอยู่ภายใน convex hull ของ S ทั้งหมด
 
-## 2. นิยามและสมมติฐาน
+## 2. นิยามและสมมติฐานทุกข้อ
 
-- ใช้ closed disk ใน conclusion แม้ forbidden hole เป็น open disk
-- H=conv(S) เป็น convex hull
-- \(|S|\ge24\), separation อย่างน้อย 1, และ S อยู่ใน Q นอก open unit disk
-- ใช้ Oler (1961) inequality ตาม IN-005
-- กรณี collinear ต้องแยกจากกรณี hull มีพื้นที่บวก
+- Q คือสี่เหลี่ยมปิดขนาด 4×4; \(c_0\) คือจุดศูนย์กลาง
+- \(B^\circ(c_0,1)\) เป็นจานเปิด ดังนั้นจุดบนขอบรัศมี 1 ยังอนุญาต
+- S เป็น finite 1-separated set: \(\|p-q\|_2\ge1\) สำหรับทุก p,q ต่างกันใน S
+- H เป็น convex hull ของ S; เมื่อ S ไม่ collinear, H เป็น convex polygon
+- A(H) คือพื้นที่ และ P(H) คือเส้นรอบรูปของ H
+- ใช้สมมาตร D4 ของ square เพื่อลดทิศทางของ separating line
+- ผลภายนอกที่ใช้คือ Oler inequality ใน Euclidean metric พร้อม critical determinant \(\Delta=\sqrt3/2\)
 
-## 3. โครงบทพิสูจน์ที่ยืนยันได้จาก inventory
+## 3. บทพิสูจน์ทีละขั้น พร้อมที่มาของอสมการ
 
-**ขั้นที่ 1 — ตั้งข้อขัดแย้ง**
+### ขั้นที่ 1 — พิสูจน์โดยขัดแย้งและ separating hyperplane
 
-สมมติว่ามีจุด z ใน closed unit disk ที่ไม่อยู่ใน H.
+สมมติว่ามี \(q\in B^\circ(c_0,1)\) ซึ่ง \(q\notin H\). เพราะ S finite, H เป็น compact convex set. ทฤษฎีบท separating hyperplane ให้เวกเตอร์หน่วย u และจำนวนจริง d ที่
+\[
+u\cdot(x-c_0)\le d<u\cdot(q-c_0)\qquad(x\in H).
+\]
+จาก Cauchy–Schwarz และ \(\|u\|_2=1\),
+\[
+u\cdot(q-c_0)\le\|q-c_0\|_2<1.
+\]
+ดังนั้น
+\[
+H\subseteq Q_u:=Q\cap\{x:u\cdot(x-c_0)\le1\}.
+\tag{1}
+\]
 
-**ขั้นที่ 2 — ใช้ separating hyperplane**
+### ขั้นที่ 2 — ลดทิศทางด้วยสมมาตรของสี่เหลี่ยม
 
-เนื่องจาก H เป็น convex compact set และ z อยู่นอก H, ใช้ separating-hyperplane theorem เพื่อหาเส้นตรงที่แยก z ออกจาก H.
+จาก D4 symmetry เลือกพิกัดได้โดยไม่เสียความทั่วไปให้ \(u=(a,b)\) โดย
+\[
+a\ge b\ge0,\qquad a^2+b^2=1.
+\]
+เลื่อนจุดกำเนิดไปยัง c0: \(X=x_1-2,\ Y=x_2-2\). Q กลายเป็น \([-2,2]^2\). ส่วนที่ถูกตัดออกจาก Q_u คือ
+\[
+C_u=\{(X,Y)\in[-2,2]^2:aX+bY>1\}.
+\]
+ให้ \(r=a+b\) และ C เป็นพื้นที่ของ cap นี้. จะได้
+\[
+A(Q_u)=16-C.
+\tag{2}
+\]
 
-**ขั้นที่ 3 — จำกัดรูปร่างของ H**
+### ขั้นที่ 3 — คำนวณพื้นที่ cap สองกรณี
 
-ใช้ตำแหน่งของ z ภายใน unit disk ร่วมกับการที่ H อยู่ใน square เพื่อจำกัดบริเวณ convex hull ที่เป็นไปได้ และหาขอบเขตพื้นที่/เส้นรอบรูปของ H.
+**กรณี I: \(a-b\ge1/2\).** เส้นตัดเขียนได้เป็น \(X=(1-bY)/a\) และอยู่ระหว่างขอบ \(X=-2\) กับ \(X=2\) ตลอด \(Y\in[-2,2]\). ดังนั้น
+\[
+\begin{aligned}
+C&=\int_{-2}^{2}\left(2-\frac{1-bY}{a}\right)dY\\
+&=8-\frac4a,
+\end{aligned}
+\tag{3}
+\]
+เพราะ \(\int_{-2}^{2}bY\,dY=0\).
 
-**ขั้นที่ 4 — ใช้ Oler inequality**
+กำหนด \(\delta=a-b\in[1/2,1]\). จาก \(a^2+b^2=1\),
+\[
+a=\frac{\sqrt{2-\delta^2}+\delta}{2}.
+\]
+อนุพันธ์คือ
+\[
+\frac12\left(1-\frac{\delta}{\sqrt{2-\delta^2}}\right)\ge0,
+\]
+จึง a มีค่าต่ำสุดเมื่อ \(\delta=1/2\):
+\[
+a\ge\frac{\sqrt7+1}{4}>\frac9{10},
+\]
+โดย \(\sqrt7>13/5\) ตรวจได้ด้วย \(175>169\). แทนลงใน (3):
+\[
+C>8-\frac{40}{9}=\frac{32}{9}>9-4\sqrt2.
+\]
+อสมการสุดท้ายเทียบเท่ากับ \(2592>2401\) หลังยกกำลังสองจำนวนบวก
 
-แทน bounds ของ area และ perimeter ลงใน Oler inequality เพื่อได้ \(|S|<24\), ขัดแย้งกับ \(|S|\ge24\).
+**กรณี II: \(a-b<1/2\).** Cap เป็นสามเหลี่ยมมุมฉากที่มีขา \((2r-1)/a\) และ \((2r-1)/b\). ดังนั้น
+\[
+C=\frac{(2r-1)^2}{2ab}
+=\frac{(2r-1)^2}{r^2-1},
+\tag{4}
+\]
+เพราะ \(r^2=1+2ab\). จาก
+\[
+(a-b)^2+(a+b)^2=2
+\]
+ได้ \(\sqrt7/2<r\le\sqrt2\). หาอนุพันธ์ของ (4):
+\[
+C'(r)=\frac{2(2r-1)(r-2)}{(r^2-1)^2}<0,
+\]
+เพราะ \(1<r\le\sqrt2<2\). ดังนั้นค่าต่ำสุดเกิดที่ \(r=\sqrt2\):
+\[
+C\ge C(\sqrt2)=(2\sqrt2-1)^2=9-4\sqrt2.
+\]
 
-**สถานะของขั้นที่ 3:** เอกสาร inventory ไม่ได้เก็บสูตร support-line parameterization, area bound, perimeter bound หรือการแยกกรณีทิศทางครบถ้วนพอที่จะเขียนอสมการทุกบรรทัดอย่างรับรองได้ในรอบนี้ จึงไม่เติมสูตรขึ้นเอง
+ทั้งสองกรณีจึงให้
+\[
+C\ge9-4\sqrt2,\qquad
+\boxed{A(Q_u)\le7+4\sqrt2.}
+\tag{5}
+\]
+
+### ขั้นที่ 4 — กรณี collinear และเส้นรอบรูป
+
+ถ้า S อยู่บนเส้นตรงเดียวกัน ความยาวส่วนของเส้นตรงภายใน Q ไม่เกินเส้นทแยงมุม \(4\sqrt2\). เมื่อจุดเรียงตามแนวเส้นและระยะติดกันไม่น้อยกว่า 1:
+\[
+|S|-1\le4\sqrt2<6,
+\]
+จึง \(|S|\le6\), ซึ่งขัดกับ \(|S|\ge24\).
+
+ถ้า S ไม่ collinear, H เป็น convex polygon. จาก (1), H⊂Q. สูตร Cauchy สำหรับ convex body
+\[
+P(K)=\int_0^\pi w_K(\theta)\,d\theta
+\]
+โดย \(w_K(\theta)\) คือ width ในทิศทาง \(\theta\), แสดงว่า perimeter monotone under inclusion. จึง
+\[
+P(H)\le P(Q)=16.
+\tag{6}
+\]
+
+### ขั้นที่ 5 — ตรวจ hypotheses ของ Oler ก่อนใช้
+
+ใช้ Oler Theorem 1 กับ polygon \(\Pi=\partial H\) และ point set \(E=S\):
+1. vertices ของ H เป็นจุดสุดขั้วของ conv(S), จึงเป็นสมาชิกของ S
+2. S⊂H
+3. ทุกคู่ p,q ใน S มี Euclidean distance อย่างน้อย 1; ดังนั้นเงื่อนไข weak admissibility ของ Oler ที่พิจารณาคู่ซึ่ง segment pq อยู่ใน polygon domain เป็นจริง
+
+สำหรับ Euclidean unit disk, Minkowski distance \(\mu\) คือ Euclidean distance และ critical determinant คือ \(\Delta=\sqrt3/2\). Oler inequality จึงเป็น
+\[
+|S|\le\frac{A(H)}{\Delta}+\frac12P(H)+1
+=\frac2{\sqrt3}A(H)+\frac12P(H)+1.
+\tag{7}
+\]
+
+### ขั้นที่ 6 — แทนขอบเขตและปิดข้อขัดแย้ง
+
+จาก (5)–(7):
+\[
+\begin{aligned}
+|S|
+&\le\frac2{\sqrt3}(7+4\sqrt2)+8+1\\
+&=9+\frac{14+8\sqrt2}{\sqrt3}\\
+&<24.
+\end{aligned}
+\]
+บรรทัดสุดท้ายเทียบเท่ากับ \(14+8\sqrt2<15\sqrt3\). ยกกำลังสองจำนวนบวกแล้วจัดรูปได้ \(224\sqrt2<351\); ยกกำลังสองอีกครั้งได้
+\[
+100352<123201.
+\]
+ดังนั้น \(|S|<24\), และเพราะ |S| เป็นจำนวนเต็ม จึง \(|S|\le23\), ขัดกับสมมติฐาน |S|≥24.
+
+จึงไม่มี q ใน open unit disk ที่อยู่นอก H. ดังนั้น \(B^\circ(c_0,1)\subseteq H\). เนื่องจาก H เป็น closed set จึงครอบคลุม closure ของ open disk:
+\[
+\boxed{\overline B(c_0,1)\subseteq H.}\quad\square
+\]
 
 ## 4. เงื่อนไขที่อนุญาตให้ใช้
 
-ห้ามใช้ theorem เป็น established project proof ใน manuscript ฉบับสุดท้ายจนกว่าจะตรวจ:
-- exact statement ของ separating-line lemma
-- area/perimeter inequalities สำหรับทุกทิศทาง
-- กรณี tangent, boundary contact และ collinear
-- การแทนค่า Oler และ strict inequality ที่ได้ \(|S|<24\)
+- square ต้องเป็น \([0,4]^2\), hole เป็น open unit disk ที่ศูนย์กลาง (2,2)
+- minimum pairwise Euclidean separation ต้องไม่น้อยกว่า 1
+- ต้องมีอย่างน้อย 24 จุด
+- กรณี non-collinear ใช้ Oler กับ convex hull หลังตรวจ weak-admissibility; กรณี collinear แยกจัดการแล้ว
+- การลดทิศทางด้วยสมมาตรใช้ได้เพราะ square เป็น D4-symmetric
 
-## 5. ข้อจำกัด
+## 5. ข้อจำกัดและกรณีที่ใช้ไม่ได้
 
-- แม้ theorem ถูกต้อง ก็ไม่ลด global bound 27 ด้วยตัวเองจนกว่าจะมีขั้นต่อไปที่ใช้ hull containment อย่างมีผล
-- การ scan 20,001 directions เป็นเพียง sanity check ไม่ใช่ proof
-- numerical direction scan ห้ามใช้แทนการพิสูจน์ทุก real direction
+- IN-014 ไม่พิสูจน์ว่า \(N^*=24\), ไม่ได้ลด global upper bound 27 และไม่พิสูจน์ว่า \(N^*\le26\)
+- ใช้เฉพาะ threshold hole radius 1 ในโดเมนสี่เหลี่ยมขนาด 4×4 ตาม statement; ห้ามขยายไป parameter อื่นโดยไม่มี scaling/เรขาคณิตใหม่
+- ไม่ได้ให้ universal bound ของ cut-boundary perimeter; C24 มี cut contribution 8 ซึ่งมากกว่า \(2\pi\)
+- การตรวจ 20,001 ทิศทางไม่ใช่ส่วนที่ทำให้ผลเป็นสากล; ความเป็นสากลมาจากการพิสูจน์สองกรณีเชิงวิเคราะห์
 
-## 6. โปรแกรมหรือ exact certificate
+## 6. โปรแกรมและ exact certificate ที่ตรวจสอบ
 
-- ต้นฉบับ: STRUCTURAL_HULL_THEOREM_TH.md
-- numerical check: scan 20,001 directions (sanity check เท่านั้น)
-- proof certificate ที่ต้องแนบ: analytic direction-independent inequalities, case split และ Oler substitution
-- สคริปต์/พิกัด/ผลตรวจและ exact status ของ collinear branch ต้องตรวจจาก ZIP V0.16
+**ไฟล์ในแพ็กเกจ V0.16:**
+- STRUCTURAL_HULL_THEOREM_TH.md — proof text, 12,394 bytes
+- verify_v016.py — verifier, 6,812 bytes
+- witness24.csv — 24-point integer witness, 100 bytes
+- structural_bound_certificate.json — check result record, 1,423 bytes
+- CLAIM_STATUS.csv — claim scope/status, 723 bytes
+- SOURCE_REGISTER.csv — literature register, 458 bytes
+- V0_16_CHECK_LOG.txt — run log, 525 bytes
+- README_TH.md, run_all_checks.py, RUN_ALL_CHECKS.bat
+
+**ผลการรัน verifier logic จาก source ในแพ็กเกจซ้ำในรอบตรวจนี้:**
+- C24: 24 จุด, 276 คู่, minimum squared distance 1 — PASS
+- exact comparisons: \(175>169\), \(2592>2401\), \(100352<123201\) — PASS
+- 20,001 direction samples เทียบสูตร cap กับ polygon clipping — PASS
+- minimum cap area \(3.343145750508\)
+- maximum hull area \(12.656854249492\)
+- Oler upper bound \(23.614876416077<24\)
+- final log: ALL V0.16 CHECKS: PASS
+
+การรันนี้ยืนยัน witness check, exact integer comparisons และ numerical consistency test. โปรแกรมไม่ได้พิสูจน์ separating-hyperplane theorem, cap-area proof สำหรับทุก real direction หรือ Oler theorem; ส่วนสากลเหล่านั้นอยู่ในบทพิสูจน์เชิงวิเคราะห์และแหล่งภายนอก
+
+**Provenance ของแพ็กเกจ:** PAJAMY_EXP_MATH_007_V0_16_HULL_CONTAINMENT.zip, 20,627 bytes; GitHub blob SHA-1: 02369669d671fa58b285565b06f64c2671a29c02. ใช้ Git blob SHA-1 เป็น content identifier; ไม่เรียกว่า SHA-256.
 
 ## 7. แหล่งอ้างอิงและรุ่นแรก
 
-- รุ่นแรก: V0.16
-- แหล่ง: STRUCTURAL_HULL_THEOREM_TH.md
-- dependency: Oler (1961), EXT-01
-- **รายการที่ต้องทำต่อ:** เปิด ZIP V0.16 แล้วเทียบทุกบรรทัดก่อนยกระดับสถานะ open เป็น retained
+- รุ่นแรก: V0.16, STRUCTURAL_HULL_THEOREM_TH.md, Theorem V0.16
+- N. Oler (1961), “An inequality in the geometry of numbers,” Acta Mathematica 105, 19–48, DOI: 10.1007/BF02559533. Theorem 1, Definition 1 (weakly admissible pair)
+- J. H. Folkman and R. L. Graham (1969), “A packing inequality for compact convex subsets of the plane,” Canadian Mathematical Bulletin 12(6), 745–752, DOI: 10.4153/CMB-1969-096-7. Section 1 states the compact-convex Oler bound explicitly
+- Oler source PDF: https://projecteuclid.org/journals/acta-mathematica/volume-105/issue-1-2/An-inequality-in-the-geometry-of-numbers/10.1007/BF02559533.pdf
+- Folkman–Graham source: https://www.cambridge.org/core/journals/canadian-mathematical-bulletin/article/packing-inequality-for-compact-convex-subsets-of-the-plane/745BF5B96E3285103D53BCCE5D5B08AD
 
----
 
 # IN-015 — P25-UB: 25-point square upper bound
 
