@@ -107,6 +107,10 @@ The uploaded coordinate witness generates 1024 possible boundary tile assignment
 
 The user has identified five supplied files as material predating EXP-MATH-007 V0.1. They are registered separately in [PRE_V0_1_MATH007_HISTORICAL_LINEAGE_REGISTER_2026-12-06_TH.md](PRE_V0_1_MATH007_HISTORICAL_LINEAGE_REGISTER_2026-12-06_TH.md), with source SHA-256 identities and scope notes. The register preserves the PAJAMY FLP programme dossier, the REDLOG Validation Pack V0.1 specification, and the separate EXP-MATH-005 U-shaped experiment (16 ≤ N* ≤ 28). EXP-MATH-005 is not merged into EXP-MATH-007's theorem inventory, and no REDLOG run is claimed from README/expected-output files alone.
 
+## PAJAMY-wide master topic and proof-status register (working, 2026-12-06)
+
+The programme-wide register distinguishes the 1A Mathematics textbook lineage, its unrecovered MTH-FRC/CPM/POM/FSR/GOC audit labels, FLP and its EXP-MATH-001–004 records, the user-identified DLP non-flat-terrain direction, EXP-MATH-005 U-shape, EXP-MATH-007, and the REDLOG/PMC validation work. It records exact source-backed statuses and what remains unrecovered; it does not claim the full original PAJAMY TOC or DLP source has been recovered. See [PAJAMY_MASTER_TOPIC_AND_PROOF_STATUS_REGISTER_WORKING_2026-12-06_TH.md](PAJAMY_MASTER_TOPIC_AND_PROOF_STATUS_REGISTER_WORKING_2026-12-06_TH.md).
+
 ## Master Table of Contents and version crosswalk (working, 2026-12-06)
 
 The agreed seven-part structure is now mapped against the archived POND V0.1–V0.3 and EXP-MATH-007 V0.4–V0.23 packages. The crosswalk distinguishes current proofs, imported theorems, exact computational checks, historical routes, superseded arguments, and open reproduction work. It is a working editorial map, not the locked final table of contents. See [MASTER_TOC_VERSION_CROSSWALK_WORKING_2026-12-06_TH.md](MASTER_TOC_VERSION_CROSSWALK_WORKING_2026-12-06_TH.md).
