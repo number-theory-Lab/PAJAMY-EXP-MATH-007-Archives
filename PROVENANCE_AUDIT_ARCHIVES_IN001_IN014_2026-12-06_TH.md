@@ -548,15 +548,72 @@ The exact integer comparisons in verify_v016.py are 175>169, 2592>2401, and 1003
 
 The bundled V0_16_CHECK_LOG.txt reports PASS. This audit inspected the source and re-derived the integer comparisons; it does not claim that the V0.16 Python script was executed independently in this session.
 
-## 4. Certificate provenance crosswalk
+## 4. Certificate provenance and source-content audit
 
-- C24 witness: source CSV/certificate files in POND V0.1/V0.2 and witness24.csv in V0.16; their exact member hashes are in the manifests.
-- q=16 weighted clique certificate: V0.6 and V0.7 both carry the 44,918-byte exact_clique_cover_certificate_q16.json with matching Git blob SHA 13e84820fa5169e0a992df4722e5afe3b9f0c334; associated checker script and weight/vertex files are also listed. Scope remains q=16 finite-grid only.
-- V0.14 boundary certificate: archive includes verify_boundary_certificate_v014.py, boundary_audit_C24.json, edge_ledger_C24.csv, witness and triangulation files.
-- V0.15 triangulation/cycle certificates: archive includes one_flip_neighborhood.csv, shortest_cycle_certificate.json, eligible_separator_edges.csv, parent triangulation files and separate checkers for one-flip, shortest cycle and triangulation integrity.
-- V0.16 structural certificate: archive includes structural_bound_certificate.json, verify_v016.py, witness24.csv and bundled check log.
+### 4.1 C24 witness and early cover records
 
-**Execution boundary:** all member bytes and identities were verified in this provenance pass. This is not equivalent to executing every Python verifier. A packaged PASS log must not be relabelled as a fresh independent rerun unless the exact command is rerun in a controlled environment and the output is compared.
+- POND V0.1/V0.2 retain the integer-grid C24 witness and the 60-/32-cell diameter covers. The exact archive/member bytes are represented in Section 2.
+- The C24 witness is also included as witness24.csv in V0.16. Its source checker declares 24 distinct points, 276 pair checks, minimum squared pair distance 1 and minimum squared center distance 1.
+- These are witness/lower-bound records; they do not independently establish an upper bound on arbitrary continuous configurations.
+
+### 4.2 q=8, q=12 and q=16 are different evidence classes
+
+**q=8 and q=12 solver records:**
+- q=8: 896 candidate points, 58,032 conflict pairs; the archived HiGHS run reports OPTIMAL with objective 24 on that finite grid.
+- q=12: 1,964 candidates, 286,364 conflict pairs; the archived HiGHS run reports OPTIMAL, MIP gap 0 and dual bound 24 on that finite grid.
+- The q=8/q=12 status is solver-run evidence. No separate portable rational dual certificate for those two runs was identified in the audited package members; this report therefore does not relabel those solver outcomes as independently verified exact certificates or newly rerun results.
+
+**q=16 chronology:**
+- V0.4/V0.4 refinement: 3,432 candidates and 897,084 conflict pairs. Full MILP did not return final solver status; the target-25 run was terminated during presolve. The archived status is INCONCLUSIVE. A 24-point witness was checked, but that alone did not prove finite-grid optimality.
+- V0.6: the result was later closed by a different proof object: exact_clique_cover_certificate_q16.json, with 644 weighted midpoint cliques, total exact rational weight 24, 101,936 memberships, minimum exact coverage 1 and zero undercovered candidates. The corresponding exact verification result records upper bound 24 and a 24-point witness whose 276 pairs have minimum scaled squared distance 256. Thus N*_{q=16}=24 is certified **for the denominator-16 finite grid only**.
+- The V0.6 source checker is verify_exact_certificate.py (8,576 bytes; Git blob SHA-1 5627d44f440a93d1684d09d6ad3a5522957c7b56). The 44,918-byte certificate has Git blob SHA-1 13e84820fa5169e0a992df4722e5afe3b9f0c334 and is byte-identical in V0.6 and V0.7. The verifier's proof logic uses exact rational weights and Fraction arithmetic.
+- V0.7 records a rational point (7/10,7/10) whose coverage under the finite-grid certificate is below 1; this confirms that q=16 cover cannot be extended to a continuous cover by simply reusing those weights.
+
+### 4.3 V0.11 — the C24 annular complex
+
+The source builds a square annulus from 12 unit squares, each split into two triangles along the SW–NE diagonal. The exact counts are V=24, E=48, F=24, Euler characteristic 0 and area 12. The boundary has 24 unit edges, giving Folkman–Graham perimeter P=24. The resulting right-hand side is 12+8√3<26, hence the theorem gives alpha_0≤25 for this particular complex. This is a per-witness audit only; it is not a universal construction for arbitrary feasible point sets and does not rule out 25 points globally.
+
+Source identity: ANNULAR_COMPLEX_C24_TH.md and FOLKMAN_GRAHAM_AUDIT_TH.md are listed in the V0.11 manifest. The source audit explicitly warns that the annular support is tied to C24.
+
+### 4.4 V0.12 and V0.13 — universal construction and pure-complex checks
+
+- V0.12 UNIVERSAL_HOLE_AWARE_CONSTRUCTION_TH.md proves face-closure and support containment for a hole-aware subcomplex built from a parent triangulation. It explicitly does **not** guarantee connectedness, annular topology, or Euler characteristic 0.
+- V0.13 verify_pure_complex.py (10,408 bytes; Git blob SHA-1 044e93b4b8b28e28aae3d68c9255a73c748260ae) uses Fraction arithmetic to check witness points, parent triangulation validity, retained safe triangles, triangle-pair intersections, exact edge-face closure, and the absence of dangling edges. For C24, the archived example has 24 vertices, 24 retained triangles and 48 edges.
+- V0.13 verify_uniform_bounds.py (1,179 bytes; Git blob SHA-1 618d804ea23147eafe19530bdf5831a85280fc0d) checks rational coefficient/constant inequalities for the coarse uniform A/P/chi estimates. The corresponding result is deliberately too weak to improve Oler's bound 27.
+- Terminology caveat: the project's term “pure” means no dangling 1-simplex in this construction. Since singleton vertices are retained even when no safe 2-simplex meets them, isolated vertices can remain; this must not be presented as standard pure-2-dimensionality without an extra hypothesis.
+
+### 4.5 V0.14 — boundary decomposition, exact ledger and checker
+
+The V0.14 source defines the safe/unsafe parent triangles, separates incidence-1 edges into outer-boundary and pond-cut classes, and records the C24 data:
+- parent triangulation: 30 triangles, 53 edges, area 16;
+- safe/unsafe split: 24 / 6 triangles;
+- pure complex: V=24, E=48, F=24, A=12, chi=0;
+- boundary ledger: 16 outer unit edges and 8 pond-cut unit edges, so P_outer=16, P_cut=8 and P=24;
+- Archimedes' bound gives 2π<44/7<8, disproving the conjectured universal P_cut≤2π for this construction.
+
+The exact checker verify_boundary_certificate_v014.py uses Fraction and tests the 24-point witness, all 276 pairs, triangle intersection/area/incidence, safe/unsafe classification, boundary edge classes and Folkman–Graham instance arithmetic. Its Git blob SHA-1 is 60b4ad7008640e4e8f05a42691869be52178c006. The edge ledger edge_ledger_C24.csv is 2,672 bytes and has Git blob SHA-1 688cfd9925d5d3a1adccea3c3671b278bdbd192d; boundary_audit_C24.json has SHA-1 4d1b3bc3561069ae6e93ffe2e5bc2e0d6941ff04.
+
+### 4.6 V0.15 — one-flip neighborhood and shortest-cycle certificate
+
+**One-edge flip:**
+- core.py uses exact Fraction geometry and cross-product tests to enumerate legal flips of the C24 parent triangulation.
+- verify_one_flip_local_minimum.py checks 29 legal flips: 26 equal objective signatures, 3 worse signatures and 0 improving; for each worse neighbor A=23/2, P=24+√2 and chi=0. The objective increase is √2/2−1/√3>0 because 1/2>1/3 after squaring positive terms.
+- one_flip_neighborhood.csv (7,387 bytes) has Git blob SHA-1 21c79b0826dd8b54f4464ad3042bf4bacd70912f; checker verify_one_flip_local_minimum.py has SHA-1 cf34def612840697e880c101adcd7466ab4b210e; core.py has SHA-1 0a93bacebb422b323c97c89faebe082cef6e9e0b.
+
+**Shortest C24 separator:**
+- The proof reduces to convex cycles because convexification does not increase perimeter and retains a subset of C24 vertices.
+- core.py orders vertices by polar angle, allows directed edges only when the exact cross product is positive and exact segment-to-center distance squared is at least 1, and uses an exhaustive cyclic-DAG shortest-path dynamic program.
+- There are 160 eligible directed angular edges. Each edge receives the rational lower weight floor(10^9 sqrt(|e|^2))/10^9, computed by integer-square-root arithmetic. The DP lower bound is 8.
+- The expanded witness is the 8-edge square cycle around the unit disk; all eight edges have exact length 1, area is 4, and every edge has minimum squared distance 1 from the center. Hence the finite C24 separator optimum is exactly 8.
+- shortest_cycle_certificate.json (2,889 bytes) has Git blob SHA-1 d8468d867dcfdc6dd261e8ef4f5cb63ffd6f57b1; verify_shortest_cycle.py has SHA-1 fcb8cefbf1d33e3af07aa6aa833b982fd90ff8ba. The archived V0_15_CHECK_LOG.txt records PASS and explicitly says the local flip result is not a global triangulation minimum.
+
+### 4.7 V0.16 — structural hull certificate
+
+V0.16 source contents, proof and checks are detailed in Section 3 above. Its exact member hashes are in the V0.16 manifest. Important distinction: source and log were inspected, and the exact integer comparisons were re-derived in this pass; the packaged Python verifier was not executed in a new runtime.
+
+### 4.8 Execution and evidence boundary
+
+All 18 complete ZIPs and all 308 non-directory members passed byte-integrity checks in Section 2. The source code, certificate files and archived logs identified above were inspected. This does **not** mean every Python checker was executed again in this session. A packaged PASS log remains an archived run record; it must not be relabelled as a fresh independent rerun. The mathematical claims are closed only to the extent supported by their proof text and exact certificate logic, with scopes stated above.
 
 ## 5. Remaining items before IN-019–IN-032
 
