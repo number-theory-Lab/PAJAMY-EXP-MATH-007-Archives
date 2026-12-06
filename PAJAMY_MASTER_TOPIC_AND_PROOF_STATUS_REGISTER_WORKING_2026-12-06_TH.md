@@ -177,3 +177,20 @@ A theorem should be labelled “proved” only when the statement, assumptions, 
 The repository contains a file named PAJAMY_Development_History_Package_2026-11-28.zip and further historical ZIP packages. Their presence is recorded, but no claim is made that the contents have been inspected in this pass. The next source package should be opened and indexed before claiming that Gate A is complete.
 
 This register is therefore a reliable first recovery index, **not a final statement that all PAJAMY mathematics has been found or audited**.
+
+
+## 3.1 EXP-MATH-007 mathematical status snapshot (cross-reference to its dedicated archive)
+
+The current EXP-MATH-007 source register and theorem inventory record the following, with scope limits:
+
+- **Finite-grid result:** V0.6 has an exact weighted-clique-cover certificate with optimum 24 on the specified q=16 finite grid. This is not a continuous-domain proof.
+- **Continuous base interval:** \(N^*(t)=24\) for \(0<t\le1\), using the C24 witness and the P25-EQ equality-rigidity fact from Nurmela–Östergård (1999). P25-EQ is an imported published computer-assisted proof dependency; the project has not reproduced the original exhaustive search.
+- **Parameter scaling family:** for square \([0,4s]^2\), separation \(s\), and excluded-hole radius \(r\), the archive records \(N^*(s,r)=24\) when \(s>0\) and \(0<r\le s\), by normalization to the base case.
+- **Exact case \(t=2\):** V0.23 records a domain-specific proof of \(N^*(2)=16\) using lobe/seam decomposition, clearance-capacity lemmas, case analysis and a matching witness.
+- **Exact case \(t=\sqrt8\):** the archive records \(N^*(\sqrt8)=4\).
+- **Empty-domain threshold:** the archive records \(N^*(t)=0\) for \(t>\sqrt8\).
+- **Other parameter ranges:** most are not established exactly; keep their lower/upper bounds as bounds rather than assigning an optimum.
+- **Continuous general bound:** Oler's 1961 result gives an upper bound of 27 in the recorded setting; it does not by itself close the general optimum.
+- **NO99 reproduction limit:** reconstruction/verifier checks over 136 D4 orbit records are not equivalent to reproducing the original 75,112,674-combination elimination.
+
+Every one of these claims remains governed by the EXP-MATH-007 archive's detailed theorem, dependency and provenance audits. Do not transfer these packing results to FLP or DLP without a separate theorem proving that transfer.
