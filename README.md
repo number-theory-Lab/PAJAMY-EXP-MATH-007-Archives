@@ -66,14 +66,14 @@ The uploaded 25-point coordinate snapshot has an exact-rational verifier and sav
 
 ## PAJAMY programme scope and separation of research lines
 
-**PAJAMY is the broader mathematics/research programme; this GitHub repository is only the EXP-MATH-007 sub-archive.** The wider mathematics volume has included multiple directions, earlier problems and proof work—not only FLP and not only the square-with-circular-hole packing problem. The user has also identified **DLP** as a distinct mathematical direction involving non-flat terrain/gradient structures (examples given: mountains, sloped channels/valleys and plateau-like terrain). Its exact formal definition, model, theorem inventory and proof status must be recovered from original source documents before it can be written as a mathematical chapter or classified as proved.
+**PAJAMY is the broader mathematics/research programme; this GitHub repository is only the EXP-MATH-007 sub-archive.** The wider mathematics volume has included multiple directions, earlier problems and proof work—not only FLP and not only the square-with-circular-hole packing problem. The PAJAMY source conversation identifies **CTP** as the non-flat terrain/contour extension (including the M9 extension step). The user's examples include mountains, sloped channels/valleys and plateau-like terrain. The user has clarified that CTP is the correct name and that the earlier DLP mention was only a verbal slip, not a separate topic. Its exact full acronym expansion, formal model, theorem inventory and proof status must still be recovered from original CTP sources.
 
 Current source-backed crosswalks cover the materials available in this archive, including the FLP dossier, earlier EXP-MATH-001–004 status records, EXP-MATH-005 U-shaped geometry, and EXP-MATH-007 V0.1–V0.23. This is not yet a complete inventory of every historical PAJAMY mathematics topic. The earlier FLP dossier itself is a working consolidation from prior conversations, not a complete raw transcript or the full original mathematics table of contents.
 
 Keep separate theorem inventories and proof statuses for each line:
 - **EXP-MATH-007:** square with circular excluded region; its own proof/version archive.
 - **FLP:** flat-land planning / point placement under geometry, spacing, boundary and obstacle constraints.
-- **DLP:** user-identified non-flat terrain/gradient direction; source recovery and formalization pending.
+- **CTP:** user-identified non-flat terrain/gradient direction; source recovery and formalization pending.
 - **EXP-MATH-005 U-shape:** separate geometric packing experiment; current historical record gives a 16-point witness and 28-cell cover, with \(16\le N^*\le28\), not a certified optimum.
 - **EXP-MATH-001–004:** earlier problem records with their original conditional, open or unverified status preserved.
 - **PROUVÉ Spatial:** separate agricultural software-development line; software outputs are not automatically mathematical proofs.
@@ -109,7 +109,7 @@ The user has identified five supplied files as material predating EXP-MATH-007 V
 
 ## PAJAMY-wide master topic and proof-status register (working, 2026-12-06)
 
-The programme-wide register distinguishes the 1A Mathematics textbook lineage, its unrecovered MTH-FRC/CPM/POM/FSR/GOC audit labels, FLP and its EXP-MATH-001–004 records, the user-identified DLP non-flat-terrain direction, EXP-MATH-005 U-shape, EXP-MATH-007, and the REDLOG/PMC validation work. It records exact source-backed statuses and what remains unrecovered; it does not claim the full original PAJAMY TOC or DLP source has been recovered. See [PAJAMY_MASTER_TOPIC_AND_PROOF_STATUS_REGISTER_WORKING_2026-12-06_TH.md](PAJAMY_MASTER_TOPIC_AND_PROOF_STATUS_REGISTER_WORKING_2026-12-06_TH.md).
+The programme-wide register distinguishes the 1A Mathematics textbook lineage, its unrecovered MTH-FRC/CPM/POM/FSR/GOC audit labels, FLP and its EXP-MATH-001–004 records, the user-identified CTP non-flat-terrain direction, EXP-MATH-005 U-shape, EXP-MATH-007, and the REDLOG/PMC validation work. It records exact source-backed statuses and what remains unrecovered; it does not claim the full original PAJAMY TOC or CTP source has been recovered. See [PAJAMY_MASTER_TOPIC_AND_PROOF_STATUS_REGISTER_WORKING_2026-12-06_TH.md](PAJAMY_MASTER_TOPIC_AND_PROOF_STATUS_REGISTER_WORKING_2026-12-06_TH.md).
 
 ## Master Table of Contents and version crosswalk (working, 2026-12-06)
 
@@ -135,7 +135,7 @@ A historical PAJAMY conversation excerpt supplied by the user has now been recor
 
 **Important evidence limit:** this recovery is based on pasted historical conversation text. The original DOCX, Markdown, CSV, ZIP packages and raw source files named there have not thereby been restored as binary files or independently rerun. See the recovery record for exact filenames and limitations.
 
-The historical excerpt uses **CTP** for the non-flat terrain extension, while the user's current recollection uses **DLP** for a non-flat terrain mathematics topic. These labels are preserved separately; their relationship remains unresolved pending the original Mathematics TOC and terrain source documents.
+The user has clarified that **CTP** is the only correct topic label; DLP was a verbal mistake and is not a separate PAJAMY topic. The CTP source manuscript and full Mathematics TOC are still required to recover the exact formal content.
 
 The programme-wide register has been updated accordingly: [PAJAMY Master Topic & Proof-Status Register](PAJAMY_MASTER_TOPIC_AND_PROOF_STATUS_REGISTER_WORKING_2026-12-06_TH.md).
 
@@ -143,3 +143,8 @@ The programme-wide register has been updated accordingly: [PAJAMY Master Topic &
 ## PS-FU01 source recovery and evidence audit (2026-12-07)
 
 The Library contains the PS-FU01 release archives V0.1–V0.5.2 and readable standalone text for key geometry/optimizer/verifier modules and reports. The detailed inventory records archive IDs/sizes, extraction limits, V0.4/V0.4.1 results, the unresolved 1,000-row rendered-CSV versus 1,754-point verification discrepancy, and a static upper-bound rounding issue in V0.4 imported by V0.4.1. **The ZIP raw bytes have not been extracted, and the historical tests have not been freshly rerun in this recovery pass.** See [PS-FU01 Source Recovery Index & Evidence Audit](PS_FU01_SOURCE_RECOVERY_INDEX_AND_AUDIT_2026-12-07_TH.md).
+
+
+## CTP naming clarification (2026-12-07)
+
+The user explicitly confirmed that **CTP** is the correct name of the non-flat terrain/contour topic. “DLP” was a spoken mistake and should not appear as a separate topic ID, chapter or research direction. The full expansion of CTP and its original mathematical content remain to be recovered from the source manuscript.
