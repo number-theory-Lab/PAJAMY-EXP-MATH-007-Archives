@@ -281,19 +281,19 @@ The historical instruction was to obtain the exact `PROUVE_SPATIAL_V0.4.1_PS-FU0
 
 ---
 
-## 9. FLP and terrain direction: retain the CTP / DLP naming discrepancy
+## 9. FLP and terrain direction: retain the CTP / CTP naming discrepancy
 
 The pasted historical conversation uses the label **CTP** for the non-flat terrain extension and says “CTP — ส่วนพื้นที่ลาดชัน” / “CTP Mathematical Extension.” It mentions contour-related terrain, slopes and non-flat surfaces.
 
-In the current conversation, the user separately referred to **DLP** as a mathematics topic involving non-flat terrain such as mountains, sloped channels/valleys and plateau-like land.
+In the current conversation, the user separately referred to **CTP** as a mathematics topic involving non-flat terrain such as mountains, sloped channels/valleys and plateau-like land.
 
 At present, the correct archival treatment is:
 - retain **FLP** as the flat-land line;
 - preserve **CTP** exactly as used in the pasted historical chat;
-- preserve **DLP** exactly as used in the user's current recollection;
-- mark the relationship between CTP and DLP as **unresolved** until the original full Mathematics TOC or DLP/CTP manuscript is recovered.
+- preserve **CTP** exactly as used in the user's current recollection;
+- mark the relationship between CTP as **unresolved** until the original full Mathematics TOC or CTP manuscript is recovered.
 
-Do not silently rename CTP to DLP, assume that CTP and DLP are synonyms, or merge them. The original full Mathematics volume may contain more mathematical topics beyond these labels.
+Do not silently rename CTP to CTP, assume that CTP are synonyms, or merge them. The original full Mathematics volume may contain more mathematical topics beyond these labels.
 
 ---
 
@@ -301,7 +301,7 @@ Do not silently rename CTP to DLP, assume that CTP and DLP are synonyms, or merg
 
 The current three-volume direction remains:
 
-1. **Mathematics volume:** foundational self-study material, formal models, definitions, assumptions, lemmas, theorems, full proofs, conditions of use, limitations, counterexamples and open problems. FLP, CTP/DLP (after name reconciliation), and other recovered mathematical topics belong here.
+1. **Mathematics volume:** foundational self-study material, formal models, definitions, assumptions, lemmas, theorems, full proofs, conditions of use, limitations, counterexamples and open problems. FLP, CTP (after name reconciliation), and other recovered mathematical topics belong here.
 2. **Research volume:** problem origins, literature, research questions, experiments, datasets, baselines, computational evidence, failures, reproducibility and novelty assessment.
 3. **Innovation volume:** system architecture, Geometry Engine, Optimizer, Verifier, GIS, data import, offline operation, implementation, release history, validation and deployment.
 
@@ -316,7 +316,7 @@ This three-volume arrangement is the current editorial direction. The 28 Novembe
 - FLP mathematical notebooks V0.1 and V0.2.
 - V0.2.1–V0.3 audit findings, including defects and negative results.
 - All PS-FU01 archives, inputs, source code, outputs, verifier records and checksums.
-- CTP and DLP as separate unresolved historical identifiers until clarified.
+- CTP as separate unresolved historical identifiers until clarified.
 - Earlier mathematical directions, proof attempts and counterexamples; absence of current proof is not a reason to erase them.
 
 ### Supersede but never erase
@@ -331,7 +331,7 @@ Each correction should record the older claim, the new evidence, and the reason 
 - The 1,754-point reports until exact inputs and outputs are matched and rerun.
 - The 19/19, 37/43 and other historic test summaries until original package/log recovery and rerun.
 - Any theorem label in V0.1 until its actual proof pages have been inspected.
-- The CTP/DLP relationship until the original TOC/source is found.
+- The CTP relationship until the original TOC/source is found.
 
 ### Exclude from theorem claims (but retain as project history)
 - Successful software tests as proof of a mathematical theorem.
@@ -347,7 +347,7 @@ Each correction should record the older claim, the new evidence, and the reason 
 1. **Recover the original package bytes:** obtain the V1.0 ZIP, DOCX, Markdown, timeline CSV, FLP V0.1/V0.2 notebooks, audit packages and PS-FU01 V0.4.1 ZIP.
 2. **Inventory every file:** list internal members, byte sizes, SHA-256, version tags, creation dates and dependencies.
 3. **Recover the complete mathematics TOC:** capture every heading/topic in original order, including all sections not mentioned in this chat excerpt.
-4. **Resolve FLP / CTP / DLP:** compare exact labels, problem statements, diagrams and formulas; do not infer acronym expansions.
+4. **Resolve FLP / CTP:** compare exact labels, problem statements, diagrams and formulas; do not infer acronym expansions.
 5. **Rebuild claim lineage:** map each claim to source document, page, version, code, input, output and checker.
 6. **Rerun PS-FU01:** only with exact matching release inputs and dependencies; preserve run logs and hashes.
 7. **Audit the notebooks:** inspect all theorem statements and proofs in V0.1/V0.2; correct mathematical gaps in a new version without overwriting old records.
@@ -377,3 +377,8 @@ These statements must be preserved together rather than “corrected” by assum
 - the exact organizational/technical relationship between the PAJAMY history, the FLP implementation line and the PROUVE_SPATIAL-named PS-FU01 packages requires inspection of the actual V1.0 document and ZIP manifests.
 
 Do not infer that the distinct PROUVÉ mathematics research line is part of PAJAMY merely from the software archive filename, and do not rename or discard the PS-FU01 artifacts. Preserve their exact names until the archive manifests and original documentation clarify the relationship.
+
+
+## 15. User correction recorded — CTP is the intended acronym
+
+On 7 December 2026 the user clarified directly: “มันคือ CTP ครับผมพูดผมผิดเป็น DLP” (“It is CTP; I spoke DLP by mistake”). This correction supersedes the earlier mistaken DLP mentions. All current programme indexes should use **CTP** as the sole terrain-related topic. The historical mistaken utterance may be mentioned only in this provenance note; it must not be treated as a topic ID.
