@@ -6,7 +6,7 @@
 
 PAJAMY is a broader mathematical research programme with multiple topics, models, proofs, experiments and open problems. EXP-MATH-007 is **one topic in that programme**. It is a continuation of an older important geometry/packing problem that was previously treated but not fully resolved; the current Math 007 line has made substantial progress, including exact results in specified cases, and remains open to further extension. It must not be presented as PAJAMY's origin, sole mathematical idea, or only proved work.
 
-The user has specifically recalled another direction, **DLP**, concerned with non-flat terrain/gradient structures—for example mountain-like surfaces, sloped channels/valleys and plateau-like terrain. This draft records that direction as a real historical topic, but does not invent its formal mathematical definition, variables, theorem statements or proof status. Those must be recovered from source documents.
+The user has specifically recalled another direction, **CTP**, concerned with non-flat terrain/gradient structures—for example mountain-like surfaces, sloped channels/valleys and plateau-like terrain. This draft records that direction as a real historical topic, but does not invent its formal mathematical definition, variables, theorem statements or proof status. Those must be recovered from source documents.
 
 ## 2. Three-volume structure
 
@@ -43,8 +43,8 @@ This is a provisional structure designed to accommodate the recovered lines with
 13. Grid methods, interval Branch-and-Bound and CAD/REDLOG: mathematical scope and evidence
 14. Historical EXP-MATH-001–004: statements, conditions, unresolved deductions and status
 
-### Part III — Non-flat terrain / gradient direction (DLP; source recovery required)
-15. DLP historical motivation and original problem statement
+### Part III — Non-flat terrain / gradient direction (CTP; source recovery required)
+15. CTP historical motivation and original problem statement
 16. Formal terrain representation: surface, elevation, slope/gradient and admissible region (to be defined from original source)
 17. Mountain, sloped-channel/valley and plateau examples (only after source/model verification)
 18. Constraints, objective and candidate mathematical invariants
@@ -95,7 +95,7 @@ H. Source register: original TOCs, conversation dossiers, documents, archives an
 |---|---|---|
 | PAJAMY programme | Multiple mathematical directions; earlier work is broader than Math 007 | Programme-wide master TOC still needs source recovery |
 | FLP | Point placement / planting layout with geometry, spacing, boundaries and obstacles; historical dossier and validation specification | Keep; separate theorem and implementation status |
-| DLP | User recalls non-flat terrain/gradient mathematics with mountain, sloped channel and plateau examples | Keep as a named historical line; formal source audit pending |
+| CTP | User recalls non-flat terrain/gradient mathematics with mountain, sloped channel and plateau examples | Keep as a named historical line; formal source audit pending |
 | EXP-MATH-001 | Thin rectangle; conditional upper-bound argument and 5-point witness | Preserve as conditional until source inputs/units are reconciled |
 | EXP-MATH-002 | L-shaped domain, reported count 9 | Open; overlap/common-corner deduction not proved in dossier |
 | EXP-MATH-003 | Irregular domain with obstacles; conditional diameter argument | Conditional; actual diameter and feasible point not source-verified |
@@ -109,18 +109,18 @@ H. Source register: original TOCs, conversation dossiers, documents, archives an
 ### Keep in the mathematical archive
 - Every original problem statement, theorem, proof, counterexample, witness, certificate and version record.
 - Results even when later superseded, but label them as historical or invalidated rather than presenting them as current.
-- FLP, DLP, EXP-MATH-001–005 and EXP-MATH-007 as distinct topic records.
+- FLP, CTP, EXP-MATH-001–005 and EXP-MATH-007 as distinct topic records.
 - Negative results, proof gaps and conditional conclusions: they preserve the real research trail.
 
 ### Develop next
 1. Recover the **original complete PAJAMY mathematics table of contents** and any earlier mathematics book/document, not just the FLP dossier.
-2. Recover DLP's source document(s): exact acronym expansion, model, variables, hypotheses, diagrams/examples, theorem statements, proofs and experiment results.
+2. Recover CTP's source document(s): exact acronym expansion, model, variables, hypotheses, diagrams/examples, theorem statements, proofs and experiment results.
 3. Create a programme-wide Topic Register: topic ID, original title, source, mathematical model, results, proof status, current value, next task and destination volume.
 4. Audit earlier proved concepts topic by topic, separating complete proof, partial proof, solver evidence, conjecture and superseded result.
 5. Reconcile the three volumes and use Volume I as the common formal mathematical reference.
 6. Complete line-by-line audits of scripts, CSVs, JSON certificates and source dependencies before locking the mathematics book.
 7. For Math 007, retain its current theorem inventory and continue the open NO99 reproduction/source tasks and parameter-range research without inflating its scope.
-8. For FLP and DLP, formalize the mathematical models first; then test whether existing proofs actually cover the intended geometry/terrain classes.
+8. For FLP and CTP, formalize the mathematical models first; then test whether existing proofs actually cover the intended geometry/terrain classes.
 
 ### Park, do not discard
 - Unverified solver results, proposed algorithms and incomplete proof routes: retain in a clearly labelled evidence/history section until checked.
@@ -136,7 +136,7 @@ No mathematical topic should be permanently “discarded” at this stage. The r
 
 ## 6. Priority work plan
 
-**Gate 1 — Recover history:** full original TOC, mathematics volume drafts, DLP materials, earlier proof documents and attachments.  
+**Gate 1 — Recover history:** full original TOC, mathematics volume drafts, CTP materials, earlier proof documents and attachments.  
 **Gate 2 — Build master topic register:** list every topic before choosing final chapter placement.  
 **Gate 3 — Proof-status audit:** inspect each topic's exact source and mark theorem/proof/evidence/open status.  
 **Gate 4 — Lock three-volume architecture:** confirm what belongs in Mathematics, Research and Innovation; assign cross-references.  
@@ -148,10 +148,10 @@ No mathematical topic should be permanently “discarded” at this stage. The r
 
 This document combines:
 - repository-backed facts from the EXP-MATH-007 archive and its current historical register/crosswalk;
-- user-provided clarification that PAJAMY mathematics includes other directions such as DLP and broader earlier proved concepts;
+- user-provided clarification that PAJAMY mathematics includes other directions such as CTP and broader earlier proved concepts;
 - editorial recommendations for a three-volume structure.
 
-It does **not** claim to have recovered the complete original PAJAMY TOC or all DLP proof content. The next correct step is to ingest and audit those original sources, then replace the placeholder chapters with exact source-grounded titles and theorem records.
+It does **not** claim to have recovered the complete original PAJAMY TOC or all CTP proof content. The next correct step is to ingest and audit those original sources, then replace the placeholder chapters with exact source-grounded titles and theorem records.
 
 
 
@@ -167,7 +167,7 @@ The PAJAMY FLP V0.1 dossier records four earlier document roles: (1) the 1A Math
 
 This is an editorial consolidation, not proof that the former four documents were completed. The old dossier confirms that the original 1A full TOC was not present in the recovery context. It only preserves structural clues: the mathematical core spans chapters 5–10, with deeper audits on chapters 5, 7, 9 and 10, and five audit identifiers MTH-FRC, MTH-CPM, MTH-POM, MTH-FSR and MTH-GOC. The full titles and acronym expansions remain unrecovered.
 
-The programme-wide topic and proof status register is maintained separately at [PAJAMY_MASTER_TOPIC_AND_PROOF_STATUS_REGISTER_WORKING_2026-12-06_TH.md](PAJAMY_MASTER_TOPIC_AND_PROOF_STATUS_REGISTER_WORKING_2026-12-06_TH.md). Until the original 1A manuscript/TOC and DLP sources are recovered, this contents proposal must remain a working architecture, not a reconstruction of the exact historical TOC.
+The programme-wide topic and proof status register is maintained separately at [PAJAMY_MASTER_TOPIC_AND_PROOF_STATUS_REGISTER_WORKING_2026-12-06_TH.md](PAJAMY_MASTER_TOPIC_AND_PROOF_STATUS_REGISTER_WORKING_2026-12-06_TH.md). Until the original 1A manuscript/TOC and CTP sources are recovered, this contents proposal must remain a working architecture, not a reconstruction of the exact historical TOC.
 
 
 ## 9. Historical chat recovery update — 7 December 2026
@@ -183,13 +183,17 @@ The excerpt establishes a historical development sequence for the FLP line:
 
 This history strengthens the source lineage for the FLP chapter sequence and for the separation between mathematical proof, computational evidence and software readiness. It does not recover all binary documents or the complete original Mathematics TOC.
 
-### 9.1 CTP and DLP must remain distinct until reconciled
+### 9.1 CTP terminology correction
 
-The recovered historical chat uses **CTP** to identify the non-flat terrain/contour extension. The user's current recollection identifies **DLP** as a mathematics topic involving non-flat terrain such as mountains, sloped valleys/channels and plateaus. The final TOC must not silently treat these as interchangeable. Preserve both labels and recover the original heading, acronym expansion, mathematical definitions and theorem records before deciding whether they denote:
-1. one topic with changed naming;
-2. two related but distinct topics; or
-3. a parent/child relationship.
+The user has clarified that the correct topic name is **CTP**. The earlier use of “DLP” was a verbal slip, not a separate project or alternative acronym. The Mathematics volume should contain one CTP terrain/contour line, not separate CTP and DLP topics.
+
+The original historical chat confirms the CTP label and its role as the M9 terrain extension. The user's examples include mountain-like terrain, sloped channels/valleys and plateau-like land. The exact full expansion, original model, equations, assumptions, theorem statements and proof status still require the primary CTP source. Do not invent the acronym expansion or formal model.
 
 ### 9.2 TOC consequence
 
-The Mathematics volume must not be reduced to the FLP notebook sequence. FLP is a source-supported mathematical direction with a partially recovered proof-development history. CTP/DLP is another terrain-related historical direction whose exact classification is pending. The other original mathematics headings and earlier proved ideas must be recovered from the complete 1A TOC and manuscript before the chapter order is locked.
+The Mathematics volume must not be reduced to the FLP notebook sequence. FLP is a source-supported mathematical direction with a partially recovered proof-development history. CTP is another terrain-related historical direction whose exact classification is pending. The other original mathematics headings and earlier proved ideas must be recovered from the complete 1A TOC and manuscript before the chapter order is locked.
+
+
+## 9.3 User-confirmed correction — CTP only
+
+On 7 December 2026, the user corrected the acronym: **CTP is the correct name; DLP was a spoken mistake**. This TOC treats CTP as the sole non-flat terrain/contour topic. No DLP chapter or separate DLP record should be created. The CTP chapter titles in this document remain placeholders until the original source manuscript and full historical TOC are recovered.
