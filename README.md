@@ -138,3 +138,8 @@ A historical PAJAMY conversation excerpt supplied by the user has now been recor
 The historical excerpt uses **CTP** for the non-flat terrain extension, while the user's current recollection uses **DLP** for a non-flat terrain mathematics topic. These labels are preserved separately; their relationship remains unresolved pending the original Mathematics TOC and terrain source documents.
 
 The programme-wide register has been updated accordingly: [PAJAMY Master Topic & Proof-Status Register](PAJAMY_MASTER_TOPIC_AND_PROOF_STATUS_REGISTER_WORKING_2026-12-06_TH.md).
+
+
+## PS-FU01 source recovery and evidence audit (2026-12-07)
+
+The Library contains the PS-FU01 release archives V0.1–V0.5.2 and readable standalone text for key geometry/optimizer/verifier modules and reports. The detailed inventory records archive IDs/sizes, extraction limits, V0.4/V0.4.1 results, the unresolved 1,000-row rendered-CSV versus 1,754-point verification discrepancy, and a static upper-bound rounding issue in V0.4 imported by V0.4.1. **The ZIP raw bytes have not been extracted, and the historical tests have not been freshly rerun in this recovery pass.** See [PS-FU01 Source Recovery Index & Evidence Audit](PS_FU01_SOURCE_RECOVERY_INDEX_AND_AUDIT_2026-12-07_TH.md).
