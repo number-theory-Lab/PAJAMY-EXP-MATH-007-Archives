@@ -228,3 +228,12 @@ The original conversation substantially improves recovery of the FLP/system chro
 ### 10.3 PAJAMY / PROUVE_SPATIAL filename relationship
 
 The recovered original-chat excerpt states that the PAJAMY V1.0 history excluded the separate PROUVÉ mathematics project. The same excerpt later names PS-FU01 implementation archives with a `PROUVE_SPATIAL_V0.x` prefix. Preserve this apparent naming overlap as an unresolved provenance issue. It does not justify merging the separate PROUVÉ mathematics research line into PAJAMY, nor does it justify renaming the PS-FU01 files. Inspect the original V1.0 document and ZIP manifests before deciding how the system/archive naming is related.
+
+
+### 10.4 PS-FU01 source-recovery pass — 7 December 2026
+
+The PS-FU01 Library release archives V0.1–V0.5.2 and standalone V0.2/V0.3 geometry engines, V0.4/V0.4.1 optimizers, and two verifier implementations have been located. Readable source/report text is now inventoried in [PS_FU01_SOURCE_RECOVERY_INDEX_AND_AUDIT_2026-12-07_TH.md](PS_FU01_SOURCE_RECOVERY_INDEX_AND_AUDIT_2026-12-07_TH.md).
+
+The V0.4.1 report records a best-found 1,754-point feasible layout, 64/64 archived tests, two verifier passes and a family-specific upper bound of 1,880. These are historical report claims, not freshly rerun results. The currently rendered V0.4.1 CSV preview exposes 1,000 point rows, so it is not yet reconciled with the 1,754-point verifier report. The raw ZIPs are listed in Library but raw-byte materialization was denied.
+
+A static source review also finds that V0.4's `lattice_upper_bound` uses `ceil(quotient - 1e-12)`; V0.4.1 imports that same routine. A fixed epsilon subtraction can understate the exact ceiling for quotients just above an integer. Therefore the reported 1,880 bound needs a rigorous outward-rounding audit before it is treated as a certified integer upper bound. No source was modified and no fresh optimizer/verifier run is claimed.
