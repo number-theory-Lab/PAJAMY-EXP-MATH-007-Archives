@@ -168,3 +168,28 @@ The PAJAMY FLP V0.1 dossier records four earlier document roles: (1) the 1A Math
 This is an editorial consolidation, not proof that the former four documents were completed. The old dossier confirms that the original 1A full TOC was not present in the recovery context. It only preserves structural clues: the mathematical core spans chapters 5–10, with deeper audits on chapters 5, 7, 9 and 10, and five audit identifiers MTH-FRC, MTH-CPM, MTH-POM, MTH-FSR and MTH-GOC. The full titles and acronym expansions remain unrecovered.
 
 The programme-wide topic and proof status register is maintained separately at [PAJAMY_MASTER_TOPIC_AND_PROOF_STATUS_REGISTER_WORKING_2026-12-06_TH.md](PAJAMY_MASTER_TOPIC_AND_PROOF_STATUS_REGISTER_WORKING_2026-12-06_TH.md). Until the original 1A manuscript/TOC and DLP sources are recovered, this contents proposal must remain a working architecture, not a reconstruction of the exact historical TOC.
+
+
+## 9. Historical chat recovery update — 7 December 2026
+
+The user supplied a substantial excerpt from the original PAJAMY conversation. The extraction is recorded in [PAJAMY_ORIGINAL_CHAT_RECOVERY_AND_FLp_MATHEMATICAL_LINEAGE_2026-12-07_TH.md](PAJAMY_ORIGINAL_CHAT_RECOVERY_AND_FLp_MATHEMATICAL_LINEAGE_2026-12-07_TH.md).
+
+The excerpt establishes a historical development sequence for the FLP line:
+- PAJAMY Master Development History V1.0, dated 28 November 2026, described as a 19-page development-history document covering the system/innovation progression V0.1–V0.5.2, FLP and CTP, Geometry Engine, Optimizer, Verifier, GIS, import and offline work;
+- FLP Mathematical Foundation & Proof Notebook V0.1;
+- FLP Implementation-to-Proof Notebook V0.2;
+- FLP Reproducibility / Bound / Search Audit V0.2.1–V0.3;
+- subsequent discovery of PS-FU01 version archives and unresolved source/output count matching.
+
+This history strengthens the source lineage for the FLP chapter sequence and for the separation between mathematical proof, computational evidence and software readiness. It does not recover all binary documents or the complete original Mathematics TOC.
+
+### 9.1 CTP and DLP must remain distinct until reconciled
+
+The recovered historical chat uses **CTP** to identify the non-flat terrain/contour extension. The user's current recollection identifies **DLP** as a mathematics topic involving non-flat terrain such as mountains, sloped valleys/channels and plateaus. The final TOC must not silently treat these as interchangeable. Preserve both labels and recover the original heading, acronym expansion, mathematical definitions and theorem records before deciding whether they denote:
+1. one topic with changed naming;
+2. two related but distinct topics; or
+3. a parent/child relationship.
+
+### 9.2 TOC consequence
+
+The Mathematics volume must not be reduced to the FLP notebook sequence. FLP is a source-supported mathematical direction with a partially recovered proof-development history. CTP/DLP is another terrain-related historical direction whose exact classification is pending. The other original mathematics headings and earlier proved ideas must be recovered from the complete 1A TOC and manuscript before the chapter order is locked.
