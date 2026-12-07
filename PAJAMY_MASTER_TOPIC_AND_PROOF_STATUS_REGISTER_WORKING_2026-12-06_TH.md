@@ -51,7 +51,7 @@ Consequently, the current register must preserve the identifiers exactly and lea
 | MTH-FSR | Historical mathematics audit topic | Identifier appears in source; expansion/title not present | U | Keep exact code; recover canonical source |
 | MTH-GOC | Historical mathematics audit topic | Identifier appears in source; expansion/title not present | U | Keep exact code; recover canonical source |
 | FLP | Flat-Land Planning | Source defines the direction as placement of planting points in flat plots under geometry, spacing, boundaries and obstacles; considers concave, holes and multipart regions | S for programme direction; individual experiments vary from C/R/O | Keep as its own mathematical line |
-| CTP | Non-flat terrain / contour planning or modelling (working description only) | The original PAJAMY chat identifies CTP as the terrain/contour extension, including the M9 extension step; the user has now confirmed that “CTP” was a verbal mistake and the correct label is CTP | U — existence and label are confirmed; full acronym expansion, formal model, variables, theorems and proofs still require the original CTP manuscript | **Keep as the single terrain topic ID.** Do not create a separate CTP line or invent the acronym expansion |
+| CTP | Non-flat terrain / contour planning or modelling (working description only) | The original PAJAMY chat identifies CTP as the terrain/contour extension, including the M9 extension step; the user has confirmed that CTP is the correct label and that the earlier “DLP” mention was a verbal slip | U — existence and label are confirmed; full acronym expansion, formal model, variables, theorems and proofs still require the original CTP manuscript | **Keep as the single terrain topic ID.** Do not create a separate DLP line or invent the acronym expansion |
 | EXP-MATH-001 | Thin rectangular domain | Dossier gives a conditional proof for rectangle [0,4] × [0,0.1], spacing 1, with 5-point witness | C; must match original experiment input/units | Keep; compare original geometry and units |
 | EXP-MATH-002 | L-shaped domain | Dossier reports 9 from 5+5−1 | R/O; overlap/common-corner deduction not proved | Keep; repair or reject the counting argument only after full case analysis |
 | EXP-MATH-003 | Irregular domain with obstacles | Dossier contains a conditional diameter-based argument when diameter(D)<d | C; actual diameter and admissible-point existence not verified | Keep; recover geometry, input and feasible witness |
@@ -211,13 +211,11 @@ The same conversation excerpt supplies a chronological account of:
 
 **Evidence rule:** the user's pasted chat is a direct historical conversational source for what was said. It does not provide the raw DOCX/ZIP/CSV/source bytes or independently verify the old test summaries. The named artifacts remain listed as awaiting binary recovery and forensic/rerun audit.
 
-### 10.1 CTP naming discrepancy
+### 10.1 CTP terminology correction
 
-The newly recovered historical conversation uses **CTP** for the non-flat/terrain extension (including the M1–M9 plan's CTP extension step). In the current conversation, the user calls the non-flat terrain mathematics topic **CTP**. Until the original full mathematics table of contents and terrain manuscript are recovered:
-- preserve FLP, CTP and CTP as exact historical labels;
-- do not assume CTP and CTP are synonyms;
-- do not rename one to the other;
-- add a reconciliation record only when primary source headings/definitions establish whether they are one topic, two topics or parent/child topics.
+The original PAJAMY conversation uses **CTP** for the non-flat/terrain and contour extension, including the M9 extension step. The user has explicitly clarified that CTP is the intended and correct topic name; the earlier use of “DLP” was a verbal slip, not a separate research line.
+
+Therefore the programme has one terrain-related topic ID: **CTP**. Do not preserve DLP as a separate line, synonym, alternate acronym, or unresolved second topic. The exact full expansion of CTP, formal problem statement, variables, mathematical model, theorem statements and proof status still require the original CTP source manuscript. This correction resolves the label only, not the mathematical content.
 
 ### 10.2 Effect on the programme-wide recovery status
 
