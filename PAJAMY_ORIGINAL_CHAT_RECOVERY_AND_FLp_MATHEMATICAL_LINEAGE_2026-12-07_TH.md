@@ -365,3 +365,15 @@ It does **not** by itself supply the raw files, complete original Mathematics TO
 The correct conclusion is therefore:
 
 **PAJAMY's development and FLP mathematical lineage are now substantially better reconstructed from the original chat, but the complete PAJAMY mathematics archive and binary evidence set are still under recovery.**
+
+
+## 14. Naming note: PAJAMY history vs PROUVE_SPATIAL PS-FU01 artifact names
+
+The original 28 November history description says that the PAJAMY history document did not combine the separate **PROUVÉ mathematics** project with PAJAMY or the seagrass line. Later in the same recovered conversation, however, the PS-FU01 software archives are named `PROUVE_SPATIAL_V0.x_PS-FU01.zip`.
+
+These statements must be preserved together rather than “corrected” by assumption:
+- the historical FLP implementation evidence includes artifacts whose filenames use the PROUVE_SPATIAL prefix;
+- the original history description explicitly excludes the separate PROUVÉ mathematics project;
+- the exact organizational/technical relationship between the PAJAMY history, the FLP implementation line and the PROUVE_SPATIAL-named PS-FU01 packages requires inspection of the actual V1.0 document and ZIP manifests.
+
+Do not infer that the distinct PROUVÉ mathematics research line is part of PAJAMY merely from the software archive filename, and do not rename or discard the PS-FU01 artifacts. Preserve their exact names until the archive manifests and original documentation clarify the relationship.
