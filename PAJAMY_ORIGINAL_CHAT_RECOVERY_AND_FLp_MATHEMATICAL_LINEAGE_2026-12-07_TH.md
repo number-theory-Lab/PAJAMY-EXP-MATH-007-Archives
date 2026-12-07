@@ -281,19 +281,16 @@ The historical instruction was to obtain the exact `PROUVE_SPATIAL_V0.4.1_PS-FU0
 
 ---
 
-## 9. FLP and terrain direction: retain the CTP / CTP naming discrepancy
+## 9. FLP and CTP terrain direction
 
-The pasted historical conversation uses the label **CTP** for the non-flat terrain extension and says “CTP — ส่วนพื้นที่ลาดชัน” / “CTP Mathematical Extension.” It mentions contour-related terrain, slopes and non-flat surfaces.
+The pasted historical conversation uses the label **CTP** for the non-flat terrain extension and says “CTP — ส่วนพื้นที่ลาดชัน” / “CTP Mathematical Extension.” It mentions contour-related terrain, slopes and non-flat surfaces. The user's examples in the current conversation include mountain-like terrain, sloped channels/valleys and plateau-like land.
 
-In the current conversation, the user separately referred to **CTP** as a mathematics topic involving non-flat terrain such as mountains, sloped channels/valleys and plateau-like land.
-
-At present, the correct archival treatment is:
+The user has explicitly clarified that **CTP is the correct topic name**. The earlier use of “DLP” was only a verbal mistake, not a separate mathematical line or alternate acronym. Therefore:
 - retain **FLP** as the flat-land line;
-- preserve **CTP** exactly as used in the pasted historical chat;
-- preserve **CTP** exactly as used in the user's current recollection;
-- mark the relationship between CTP as **unresolved** until the original full Mathematics TOC or CTP manuscript is recovered.
+- retain **CTP** as the sole non-flat terrain/contour line;
+- do not create a separate DLP topic, chapter or proof-status entry.
 
-Do not silently rename CTP to CTP, assume that CTP are synonyms, or merge them. The original full Mathematics volume may contain more mathematical topics beyond these labels.
+The exact full expansion of CTP, its original problem statement, formal model, variables, theorems and proof status remain to be recovered from primary source documents. This correction resolves the label only; it does not claim that the CTP mathematics is already fully known.
 
 ---
 
@@ -301,7 +298,7 @@ Do not silently rename CTP to CTP, assume that CTP are synonyms, or merge them. 
 
 The current three-volume direction remains:
 
-1. **Mathematics volume:** foundational self-study material, formal models, definitions, assumptions, lemmas, theorems, full proofs, conditions of use, limitations, counterexamples and open problems. FLP, CTP (after name reconciliation), and other recovered mathematical topics belong here.
+1. **Mathematics volume:** foundational self-study material, formal models, definitions, assumptions, lemmas, theorems, full proofs, conditions of use, limitations, counterexamples and open problems. FLP, CTP, and other recovered mathematical topics belong here.
 2. **Research volume:** problem origins, literature, research questions, experiments, datasets, baselines, computational evidence, failures, reproducibility and novelty assessment.
 3. **Innovation volume:** system architecture, Geometry Engine, Optimizer, Verifier, GIS, data import, offline operation, implementation, release history, validation and deployment.
 
@@ -316,7 +313,7 @@ This three-volume arrangement is the current editorial direction. The 28 Novembe
 - FLP mathematical notebooks V0.1 and V0.2.
 - V0.2.1–V0.3 audit findings, including defects and negative results.
 - All PS-FU01 archives, inputs, source code, outputs, verifier records and checksums.
-- CTP as separate unresolved historical identifiers until clarified.
+- CTP as the sole terrain-related historical topic; formal content and proof status remain pending source recovery.
 - Earlier mathematical directions, proof attempts and counterexamples; absence of current proof is not a reason to erase them.
 
 ### Supersede but never erase
@@ -331,7 +328,7 @@ Each correction should record the older claim, the new evidence, and the reason 
 - The 1,754-point reports until exact inputs and outputs are matched and rerun.
 - The 19/19, 37/43 and other historic test summaries until original package/log recovery and rerun.
 - Any theorem label in V0.1 until its actual proof pages have been inspected.
-- The CTP relationship until the original TOC/source is found.
+- The original CTP source and full Mathematics TOC until recovered.
 
 ### Exclude from theorem claims (but retain as project history)
 - Successful software tests as proof of a mathematical theorem.
@@ -347,7 +344,7 @@ Each correction should record the older claim, the new evidence, and the reason 
 1. **Recover the original package bytes:** obtain the V1.0 ZIP, DOCX, Markdown, timeline CSV, FLP V0.1/V0.2 notebooks, audit packages and PS-FU01 V0.4.1 ZIP.
 2. **Inventory every file:** list internal members, byte sizes, SHA-256, version tags, creation dates and dependencies.
 3. **Recover the complete mathematics TOC:** capture every heading/topic in original order, including all sections not mentioned in this chat excerpt.
-4. **Resolve FLP / CTP:** compare exact labels, problem statements, diagrams and formulas; do not infer acronym expansions.
+4. **Recover and audit CTP:** obtain the original source, exact problem statement, diagrams, variables, formulas and proofs; do not infer the acronym expansion.
 5. **Rebuild claim lineage:** map each claim to source document, page, version, code, input, output and checker.
 6. **Rerun PS-FU01:** only with exact matching release inputs and dependencies; preserve run logs and hashes.
 7. **Audit the notebooks:** inspect all theorem statements and proofs in V0.1/V0.2; correct mathematical gaps in a new version without overwriting old records.
