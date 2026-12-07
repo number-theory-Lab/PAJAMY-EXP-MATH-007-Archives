@@ -194,3 +194,30 @@ The current EXP-MATH-007 source register and theorem inventory record the follow
 - **NO99 reproduction limit:** reconstruction/verifier checks over 136 D4 orbit records are not equivalent to reproducing the original 75,112,674-combination elimination.
 
 Every one of these claims remains governed by the EXP-MATH-007 archive's detailed theorem, dependency and provenance audits. Do not transfer these packing results to FLP or DLP without a separate theorem proving that transfer.
+
+
+## 10. Original PAJAMY chat recovery update — 7 December 2026
+
+A substantial historical conversation excerpt was supplied directly by the user on 7 December 2026 and registered as [PAJAMY_ORIGINAL_CHAT_RECOVERY_AND_FLp_MATHEMATICAL_LINEAGE_2026-12-07_TH.md](PAJAMY_ORIGINAL_CHAT_RECOVERY_AND_FLp_MATHEMATICAL_LINEAGE_2026-12-07_TH.md).
+
+The excerpt recovers the described scope of **PAJAMY — Master Development History V1.0**, dated 28 November 2026, 19 pages. It records that this history covered the original innovation/system direction, FLP and CTP, Geometry Engine, Optimizer, Verifier, GIS, data import, Offline operation, versions V0.1–V0.5.2, defect/correction history, readiness and first real-plot test planning. It explicitly did not claim to be a complete raw transcript or complete source-code archive and stated that separate PROUVÉ mathematics and seagrass work were excluded.
+
+The same conversation excerpt supplies a chronological account of:
+- FLP Mathematical Foundation & Proof Notebook V0.1 (24 pages; theorem headings and chapter plan recovered, proofs still require the actual DOCX);
+- FLP Implementation-to-Proof Notebook V0.2 (25 pages; source-reference transcription, not byte-identical production source; 19/19 reported assertions; a defect-detection case and verifier limitations);
+- FLP audit V0.2.1–V0.3 (reported BLOCKED reproducibility, fixture-level bound tests, adversarial geometry findings, conditional finite-search coverage; reported 37 PASS, 6 DETECTED, 0 FAIL);
+- later discovery of PS-FU01 archives and source files, with unresolved matching of 1,742, 1,000 and 1,754 point counts and no verified fresh rerun recorded in the pasted history.
+
+**Evidence rule:** the user's pasted chat is a direct historical conversational source for what was said. It does not provide the raw DOCX/ZIP/CSV/source bytes or independently verify the old test summaries. The named artifacts remain listed as awaiting binary recovery and forensic/rerun audit.
+
+### 10.1 CTP / DLP naming discrepancy
+
+The newly recovered historical conversation uses **CTP** for the non-flat/terrain extension (including the M1–M9 plan's CTP extension step). In the current conversation, the user calls the non-flat terrain mathematics topic **DLP**. Until the original full mathematics table of contents and terrain manuscript are recovered:
+- preserve FLP, CTP and DLP as exact historical labels;
+- do not assume CTP and DLP are synonyms;
+- do not rename one to the other;
+- add a reconciliation record only when primary source headings/definitions establish whether they are one topic, two topics or parent/child topics.
+
+### 10.2 Effect on the programme-wide recovery status
+
+The original conversation substantially improves recovery of the FLP/system chronology and the evolution of its mathematical closure work. It does **not** yet recover the complete Mathematics TOC, all prior mathematical topics, all theorem proofs, or the raw files named in the chat. The programme-wide inventory therefore remains open. No topic is to be discarded on the basis of missing files or incomplete proof status.
