@@ -174,3 +174,23 @@ The original-chat excerpt supplied by the user remains a primary conversational 
 ## 9. Recovered workspace export
 
 A separate downloadable text-recovery package may contain extracted text snapshots of source code, reports and data. Those snapshots must be labelled as Files text exports, not byte-identical copies of the ZIP/source originals. Their SHA-256 values identify the local recovered text snapshots only.
+
+
+## 10. Local text-recovery bundle created
+
+A ZIP package of the readable text exports was assembled and its compressed archive integrity was checked successfully:
+
+- File: `PAJAMY_PS_FU01_TEXT_RECOVERY_2026-12-07.zip`
+- Size: 71 KB (approximately)
+- SHA-256 of this delivered ZIP: `e651dc483b94f004986cfb3ee12bb564c4bce0d2c553969b4b93b76f8506c4b0`
+- Contents: six source text exports, V0.4/V0.4.1 research and test reports, field-validation protocol, benchmark tables, rendered CSV previews, partial V0.3 JSON text and verifier JSON/fault-injection reports.
+- The ZIP's internal `metadata/SHA256_TEXT_EXPORTS.txt` records checksums for the text exports inside this package.
+
+The following static syntax check was executed on the six recovered Python source text exports using Python's AST parser: all six parsed successfully. This is only a syntax check on extracted text snapshots; it is not an execution of the optimizer/verifiers and does not certify source-byte identity.
+
+The upper-bound arithmetic counterexample was also evaluated directly:
+- (q=1.0000000000005)
+- (lceil qceil=2)
+- (lceil q-10^{-12}\rceil=1)
+
+This confirms that subtracting the fixed (10^{-12}) epsilon can lower the ceiling in this constructed case. No production source was modified.
