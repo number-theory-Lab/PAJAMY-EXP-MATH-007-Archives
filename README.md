@@ -127,3 +127,14 @@ The first proof-level audit set applies the same seven-part template to IN-001�
 ## Certificate provenance audit — IN-001 to IN-014 (2026-12-06)
 
 The provenance report inventories all original V0.1–V0.16 archives and their 308 non-directory members, checking ZIP/member sizes and CRC-32 and recomputing Git blob SHA-1 values. All 18 archive hashes matched. It separates byte-level provenance from independent program execution: IN-014 proof audit is closed; packaged Python checker suites have not all been independently rerun. See [PROVENANCE_AUDIT_ARCHIVES_IN001_IN014_2026-12-06_TH.md](PROVENANCE_AUDIT_ARCHIVES_IN001_IN014_2026-12-06_TH.md).
+
+
+## Original PAJAMY chat recovery and FLP mathematical lineage (2026-12-07)
+
+A historical PAJAMY conversation excerpt supplied by the user has now been recorded in [PAJAMY_ORIGINAL_CHAT_RECOVERY_AND_FLp_MATHEMATICAL_LINEAGE_2026-12-07_TH.md](PAJAMY_ORIGINAL_CHAT_RECOVERY_AND_FLp_MATHEMATICAL_LINEAGE_2026-12-07_TH.md). It documents the described scope of the 28 November 2026 PAJAMY Master Development History V1.0, the FLP Mathematical Closure Program M1–M9, FLP notebooks V0.1/V0.2, the V0.2.1–V0.3 audit sequence, and the later PS-FU01 source-discovery and count-reconciliation history.
+
+**Important evidence limit:** this recovery is based on pasted historical conversation text. The original DOCX, Markdown, CSV, ZIP packages and raw source files named there have not thereby been restored as binary files or independently rerun. See the recovery record for exact filenames and limitations.
+
+The historical excerpt uses **CTP** for the non-flat terrain extension, while the user's current recollection uses **DLP** for a non-flat terrain mathematics topic. These labels are preserved separately; their relationship remains unresolved pending the original Mathematics TOC and terrain source documents.
+
+The programme-wide register has been updated accordingly: [PAJAMY Master Topic & Proof-Status Register](PAJAMY_MASTER_TOPIC_AND_PROOF_STATUS_REGISTER_WORKING_2026-12-06_TH.md).
