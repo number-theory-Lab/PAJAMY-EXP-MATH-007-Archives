@@ -1,5 +1,6 @@
 # PAJAMY — Master Topic & Proof-Status Register (Working Recovery Edition)
-**Register date:** 6 December 2026  
+**Created:** 6 December 2026  
+**Last updated:** 7 December 2026  
 **Status:** First evidence-grounded recovery pass; not a complete historical inventory and not a final proof certification.
 
 ## 0. Purpose and evidence rule
@@ -221,3 +222,8 @@ The newly recovered historical conversation uses **CTP** for the non-flat/terrai
 ### 10.2 Effect on the programme-wide recovery status
 
 The original conversation substantially improves recovery of the FLP/system chronology and the evolution of its mathematical closure work. It does **not** yet recover the complete Mathematics TOC, all prior mathematical topics, all theorem proofs, or the raw files named in the chat. The programme-wide inventory therefore remains open. No topic is to be discarded on the basis of missing files or incomplete proof status.
+
+
+### 10.3 PAJAMY / PROUVE_SPATIAL filename relationship
+
+The recovered original-chat excerpt states that the PAJAMY V1.0 history excluded the separate PROUVÉ mathematics project. The same excerpt later names PS-FU01 implementation archives with a `PROUVE_SPATIAL_V0.x` prefix. Preserve this apparent naming overlap as an unresolved provenance issue. It does not justify merging the separate PROUVÉ mathematics research line into PAJAMY, nor does it justify renaming the PS-FU01 files. Inspect the original V1.0 document and ZIP manifests before deciding how the system/archive naming is related.
